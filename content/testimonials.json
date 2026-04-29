@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Mira Chen",
+    "role": "Creative Producer",
+    "company": "Northlight Games",
+    "quote": "The prototype felt like a finished pitch within days. The visuals were sharp, but the real value was how clearly the systems were structured."
+  },
+  {
+    "name": "Arjun Mehta",
+    "role": "Founder",
+    "company": "Glyph Forge Studio",
+    "quote": "We needed an asset store that looked premium without a heavy backend. The file-based approach made it easy for our artists to update listings."
+  },
+  {
+    "name": "Elena Park",
+    "role": "Product Lead",
+    "company": "Volt Arcade",
+    "quote": "The UI direction immediately gave the project a stronger identity. Motion, sound, and layout finally felt like one system."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "order_demo_001",
+    "email": "buyer@example.com",
+    "productSlug": "arcade-fiesta-props-pack",
+    "productTitle": "Arcade Fiesta Props Pack",
+    "totalCents": 1900,
+    "currency": "usd",
+    "stripeCheckoutSession": "cs_demo_001",
+    "status": "DEMO",
+    "createdAt": "2026-04-26T12:00:00.000Z"
+  }
+]

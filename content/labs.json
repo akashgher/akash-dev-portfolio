@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "singularity-observatory",
+    "title": "Singularity Observatory",
+    "summary": "A cinematic control deck for monitoring a dense gravity well, visualizing frame dragging, and converting orbital data into elegant sci-fi UI choreography.",
+    "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80",
+    "status": "interactive system",
+    "focus": "Gravity well simulation",
+    "tags": ["Spacetime", "UI Systems", "PixiJS", "Interactive"],
+    "metrics": [
+      { "label": "orbital probes", "value": "6" },
+      { "label": "sim modes", "value": "3" },
+      { "label": "telemetry cards", "value": "12" }
+    ]
+  },
+  {
+    "slug": "relativity-playground",
+    "title": "Relativity Playground",
+    "summary": "A concept demo for time dilation, signal delay, and geodesic drift shown through layered HUD feedback and cinematic transitions.",
+    "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80",
+    "status": "theory prototype",
+    "focus": "General relativity",
+    "tags": ["Spacetime", "Signals", "Simulation", "HUD"],
+    "metrics": [
+      { "label": "simulated bodies", "value": "128" },
+      { "label": "frame target", "value": "60 fps" },
+      { "label": "timeline layers", "value": "4" }
+    ]
+  },
+  {
+    "slug": "gravity-garden",
+    "title": "Gravity Garden",
+    "summary": "Particles orbit multiple attractors like a kinetic sculpture, demonstrating how mass, drag, and distance can shape playful browser-game motion.",
+    "image": "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1600&q=80",
+    "status": "sandbox",
+    "focus": "Orbital resonance",
+    "tags": ["Particles", "Attractors", "Creative Coding"],
+    "metrics": [
+      { "label": "attractors", "value": "9" },
+      { "label": "particle count", "value": "4.5k" },
+      { "label": "modes", "value": "3" }
+    ]
+  },
+  {
+    "slug": "lensing-atlas",
+    "title": "Lensing Atlas",
+    "summary": "A stylized gravitational lensing visualizer with curved light trails, Einstein-ring framing, and metadata-rich observation plates.",
+    "image": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=1600&q=80",
+    "status": "visual study",
+    "focus": "Gravitational lensing",
+    "tags": ["Light Bending", "Data Viz", "Sci-Fi UI"],
+    "metrics": [
+      { "label": "lens presets", "value": "12" },
+      { "label": "annotation states", "value": "18" },
+      { "label": "hero scenes", "value": "6" }
+    ]
+  },
+  {
+    "slug": "tidal-distortion-lab",
+    "title": "Tidal Distortion Lab",
+    "summary": "A visual toy that stretches sprites and interface components based on local gravity gradients, turning tidal force into a motion design mechanic.",
+    "image": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80",
+    "status": "motion study",
+    "focus": "Tidal force",
+    "tags": ["Distortion", "Shaders", "Motion"],
+    "metrics": [
+      { "label": "warp zones", "value": "7" },
+      { "label": "shader passes", "value": "5" },
+      { "label": "debug overlays", "value": "9" }
+    ]
+  },
+  {
+    "slug": "orbital-score-composer",
+    "title": "Orbital Score Composer",
+    "summary": "A music-driven orbital interface where each planet modulates pitch, timing, and velocity across concentric tracks like a miniature solar sequencer.",
+    "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80",
+    "status": "experience concept",
+    "focus": "Orbital mechanics",
+    "tags": ["Music", "Motion", "Creative Coding"],
+    "metrics": [
+      { "label": "tracks", "value": "8" },
+      { "label": "tempo states", "value": "5" },
+      { "label": "gesture inputs", "value": "11" }
+    ]
+  },
+  {
+    "slug": "deep-space-signal-array",
+    "title": "Deep Space Signal Array",
+    "summary": "An immersive dashboard concept for delayed transmissions, noisy spectrum bands, and communication latency from probes scattered across the outer system.",
+    "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80",
+    "status": "dashboard prototype",
+    "focus": "Signal delay",
+    "tags": ["Telemetry", "Dashboard", "Sci-Fi UX"],
+    "metrics": [
+      { "label": "channels", "value": "24" },
+      { "label": "latency tiers", "value": "6" },
+      { "label": "alert states", "value": "14" }
+    ]
+  }
+]

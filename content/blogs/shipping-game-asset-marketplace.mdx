@@ -1,0 +1,42 @@
+---
+title: "Shipping a Small Game Asset Marketplace"
+slug: "shipping-game-asset-marketplace"
+summary: "A practical checklist for building a creator-owned asset storefront without overengineering the first version."
+coverImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80"
+excerpt: "The first marketplace version should prove trust, payment, and delivery before adding complex marketplace features."
+tags:
+  - Marketplace
+  - Stripe
+  - Creator Business
+status: "published"
+publishedAt: "2026-04-06"
+featured: false
+---
+
+## Start with trust
+
+A small asset marketplace does not need every feature from a large platform. It needs to prove that the buyer can understand the product, pay safely, and receive the file reliably.
+
+## Required sections
+
+A strong product page should include:
+
+- a clear hero preview
+- what is included
+- compatible engines and tools
+- license terms
+- update policy
+- support contact
+- secure download behavior
+
+## Pricing structure
+
+License tiers are useful because solo creators and studios have different needs. Start with personal, indie, and studio tiers. Keep the language simple.
+
+## Delivery model
+
+Store large ZIP files in S3 or Supabase Storage. Only create signed download URLs after payment is confirmed. Avoid putting paid files directly in the public folder.
+
+## Keep content simple
+
+JSON products are enough for a small catalog. Once the store has frequent purchases, support requests, bundles, and discount codes, then it may be time to add a database.

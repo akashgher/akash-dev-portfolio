@@ -1,0 +1,48 @@
+{
+  "siteName": "SKY Interactive",
+  "tagline": "HTML5 / PixiJS game developer portfolio",
+  "footerText": "SKY Interactive - HTML5 games, PixiJS interfaces, playful web experiences, and creator assets.",
+  "adminNote": "MDX + JSON control center",
+  "appearance": "dark",
+  "navStyle": "pill",
+  "containerWidth": "wide",
+  "cardStyle": "glass",
+  "animationLevel": "rich",
+  "showAdminLink": true,
+  "routeThemes": {
+    "home": "fiesta",
+    "projects": "doodle",
+    "blogs": "earth",
+    "writings": "paper",
+    "studio": "studio",
+    "store": "market",
+    "labs": "cosmos",
+    "about": "aurora"
+  },
+  "icons": {
+    "navbar": {
+      "enabled": true,
+      "style": "minimal",
+      "items": {
+        "home": "Home",
+        "projects": "LayoutGrid",
+        "blogs": "BookOpen",
+        "writings": "PenLine",
+        "studio": "Sparkles",
+        "store": "ShoppingBag",
+        "labs": "Atom",
+        "about": "UserRound"
+      }
+    },
+    "sections": {
+      "enabled": true,
+      "style": "badge",
+      "homeCards": true,
+      "projectCards": true,
+      "blogCards": true,
+      "storeCards": true,
+      "labsCards": true,
+      "studioCards": true
+    }
+  }
+}

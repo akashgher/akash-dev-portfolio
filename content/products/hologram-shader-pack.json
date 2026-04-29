@@ -1,0 +1,57 @@
+{
+  "id": "hologram-shader-pack",
+  "title": "Hologram Shader Pack",
+  "slug": "hologram-shader-pack",
+  "headline": "Stylized scanlines, dissolves, projection flicker, and volumetric UI effects.",
+  "shortDesc": "A shader-focused pack for hologram NPCs, signage, UI projections, and sci-fi scene dressing.",
+  "description": "A practical shader pack for adding controlled hologram effects to game scenes and product demos. Includes look presets for scanlines, noisy projection, edge glow, signal breakup, and reveal transitions.",
+  "category": [
+    "Shaders",
+    "VFX",
+    "Arcade"
+  ],
+  "priceCents": 2400,
+  "currency": "usd",
+  "previewImages": [
+    "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "previewVideo": "/previews/hologram-shader-demo.mp4",
+  "modelPreviewUrl": "/models/hologram-preview.glb",
+  "licenseTiers": [
+    {
+      "name": "Personal",
+      "priceCents": 2400,
+      "terms": "For prototypes, learning, and non-commercial scenes."
+    },
+    {
+      "name": "Commercial",
+      "priceCents": 5900,
+      "terms": "For one commercial release or client project."
+    }
+  ],
+  "assetFileKey": "store-assets/hologram-shader-pack.zip",
+  "assetFileName": "hologram-shader-pack.zip",
+  "status": "active",
+  "featured": false,
+  "sortOrder": 4,
+  "stripePriceId": "price_demo_hologram_shader",
+  "features": [
+    "Multiple hologram looks with adjustable intensity.",
+    "Dissolve, scanline, edge glow, and glitch controls.",
+    "Includes demo material values and setup notes.",
+    "Designed for cinematic previews and gameplay props."
+  ],
+  "filesIncluded": [
+    "Shader graphs",
+    "HLSL snippets",
+    "demo materials",
+    "setup notes"
+  ],
+  "compatibleWith": [
+    "Unity URP",
+    "Unity HDRP",
+    "Unreal Material Graph"
+  ],
+  "version": "v1.0",
+  "difficulty": "Advanced"
+}

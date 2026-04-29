@@ -1,0 +1,57 @@
+{
+  "id": "arcade-combat-vfx-bundle",
+  "title": "Arcade Combat VFX Bundle",
+  "slug": "arcade-combat-vfx-bundle",
+  "headline": "Impact bursts, dash trails, damage sparks, and stylized combat feedback effects.",
+  "shortDesc": "A compact VFX bundle for action prototypes, arena games, and animated combat reels.",
+  "description": "A punchy VFX bundle designed around readable combat feedback. Use it for hit confirms, dash trails, parry flashes, enemy alerts, charge-ups, and reward moments.",
+  "category": [
+    "VFX",
+    "Combat",
+    "Game Feel"
+  ],
+  "priceCents": 2200,
+  "currency": "usd",
+  "previewImages": [
+    "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "previewVideo": "/previews/combat-vfx-demo.mp4",
+  "modelPreviewUrl": "",
+  "licenseTiers": [
+    {
+      "name": "Personal",
+      "priceCents": 2200,
+      "terms": "For personal prototypes and learning."
+    },
+    {
+      "name": "Commercial",
+      "priceCents": 5400,
+      "terms": "For one commercial product or client build."
+    }
+  ],
+  "assetFileKey": "store-assets/arcade-combat-vfx-bundle.zip",
+  "assetFileName": "arcade-combat-vfx-bundle.zip",
+  "status": "active",
+  "featured": false,
+  "sortOrder": 5,
+  "stripePriceId": "price_demo_combat_vfx",
+  "features": [
+    "Impact, parry, dash, charge, warning, and reward effects.",
+    "Color-coded variants for player, enemy, and hazard states.",
+    "Built around readability and quick implementation.",
+    "Includes timing notes for animation and hit-stop pairing."
+  ],
+  "filesIncluded": [
+    "VFX textures",
+    "sprite sheets",
+    "timing notes",
+    "engine import guide"
+  ],
+  "compatibleWith": [
+    "Unity",
+    "Unreal Engine",
+    "Godot"
+  ],
+  "version": "v1.0",
+  "difficulty": "Intermediate"
+}

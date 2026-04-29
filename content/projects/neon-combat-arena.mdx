@@ -1,0 +1,72 @@
+---
+title: "Neon Combat Arena"
+slug: "neon-combat-arena"
+summary: "A high-contrast third-person arena prototype focused on readable combat, responsive impact, and a vibrant arcade presentation."
+coverImage: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80"
+client: "Internal R&D"
+role: "Gameplay Developer / Technical Artist"
+year: "2026"
+discipline: "Playable prototype"
+impact: "Built a vertical slice combat loop with strong visual feedback and modular encounter pacing."
+techStack:
+  - Unreal Engine
+  - Blueprints
+  - Niagara VFX
+  - Blender
+  - Substance Painter
+tags:
+  - Combat
+  - VFX
+  - Systems
+metrics:
+  - label: Prototype scope
+    value: "4 arenas"
+  - label: Feedback states
+    value: "18 cues"
+  - label: Iteration loop
+    value: "2 days"
+status: "published"
+publishedAt: "2026-04-18"
+featured: true
+---
+
+## Brief
+
+Neon Combat Arena is a focused vertical slice for a fast third-person combat concept. The goal was not to build a huge game. The goal was to prove the moment-to-moment feel: movement, targeting, hit confirmation, enemy pressure, and the visual language of the world.
+
+The prototype treats readability as a design requirement. Every hit, dodge, interrupt, and enemy wind-up has a clear timing cue so the player can react without needing UI clutter.
+
+## Core design goals
+
+- Create a combat loop that feels quick, physical, and readable.
+- Build a modular arena language that supports fast layout iteration.
+- Use lighting and VFX to separate player actions, enemy states, and hazards.
+- Keep the prototype small enough to refine repeatedly.
+
+## Systems built
+
+### Combat controller
+
+The player controller combines directional dashes, light and heavy strikes, lock-on orientation, short invulnerability windows, and hit-stop. The result is a responsive base that can support larger ability systems later.
+
+### Enemy pressure model
+
+Instead of every enemy attacking randomly, the encounter uses pressure windows. Only a limited number of enemies are allowed to commit to high-risk attacks at once. This keeps the arena tense without becoming unreadable.
+
+### Visual feedback stack
+
+Every important action uses three feedback layers:
+
+1. animation response
+2. camera impulse or hit-stop
+3. color-coded VFX event
+
+This layered approach makes each action feel more expensive and intentional without requiring complex assets.
+
+## Art direction
+
+The arena uses a clean arcade palette: aqua for navigation, coral for threat, and warm amber for reward signals. Materials are intentionally simple so lighting and post-processing can carry the mood.
+
+## Outcome
+
+The project became a strong portfolio case study because it shows both design taste and production thinking. The prototype can be extended into a roguelite arena game, a combat design reel, or a store-ready sample project.

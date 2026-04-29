@@ -1,0 +1,57 @@
+{
+  "id": "arcade-fiesta-props-pack",
+  "title": "Arcade Fiesta Props Pack",
+  "slug": "arcade-fiesta-props-pack",
+  "headline": "Bright props for browser games and playful worlds.",
+  "shortDesc": "Booths, banners, signs, kiosks, confetti cannons, crates, and decorative set pieces for colorful arcade or festival scenes.",
+  "description": "A cheerful environment pack designed for stylized HTML5 games, event microsites, and playful storefront mockups. Includes signage, kiosks, props, decorative accents, and modular detail pieces with a more vibrant visual tone.",
+  "category": [
+    "3D Assets",
+    "Arcade",
+    "Environment"
+  ],
+  "priceCents": 2900,
+  "currency": "usd",
+  "previewImages": [
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "previewVideo": "/previews/arcade-fiesta-props-demo.mp4",
+  "modelPreviewUrl": "/models/arcade-fiesta-props-preview.glb",
+  "licenseTiers": [
+    {
+      "name": "Personal",
+      "priceCents": 2900,
+      "terms": "Single creator use"
+    },
+    {
+      "name": "Commercial",
+      "priceCents": 7900,
+      "terms": "One shipped commercial product"
+    }
+  ],
+  "assetFileKey": "store-assets/arcade-fiesta-props-pack.zip",
+  "assetFileName": "arcade-fiesta-props-pack.zip",
+  "status": "active",
+  "featured": true,
+  "sortOrder": 1,
+  "stripePriceId": "price_demo_arcade_fiesta_props",
+  "features": [
+    "Festival props",
+    "Modular signage",
+    "Colorful kiosks",
+    "Ready for stylized lighting"
+  ],
+  "filesIncluded": [
+    "FBX meshes",
+    "Texture set",
+    "Overview PDF"
+  ],
+  "compatibleWith": [
+    "Unity",
+    "Unreal",
+    "Blender"
+  ],
+  "version": "v1.2",
+  "difficulty": "easy"
+}

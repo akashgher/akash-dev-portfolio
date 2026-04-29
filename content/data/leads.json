@@ -1,0 +1,13 @@
+[
+  {
+    "id": "lead_demo_001",
+    "name": "Demo Lead",
+    "email": "producer@example.com",
+    "company": "Example Studio",
+    "budget": "$5k-$10k",
+    "message": "Interested in a playable prototype sprint and storefront showcase.",
+    "source": "studio.sky.in",
+    "status": "NEW",
+    "createdAt": "2026-04-26T10:30:00.000Z"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": "industrial-mech-crate-set",
+  "title": "Industrial Mech Crate Set",
+  "slug": "industrial-mech-crate-set",
+  "headline": "Hard-surface storage props for hangars, workshops, and sci-fi outposts.",
+  "shortDesc": "A compact collection of crates, lockers, clamps, panels, and utility cases for industrial scene dressing.",
+  "description": "A hard-surface prop set with clean bevels, readable silhouettes, and flexible material IDs. Ideal for hangars, workshops, loading bays, and tactical sci-fi levels.",
+  "category": [
+    "3D Assets",
+    "Hard Surface",
+    "Props"
+  ],
+  "priceCents": 1400,
+  "currency": "usd",
+  "previewImages": [
+    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "previewVideo": "/previews/mech-crate-demo.mp4",
+  "modelPreviewUrl": "/models/mech-crate-preview.glb",
+  "licenseTiers": [
+    {
+      "name": "Personal",
+      "priceCents": 1400,
+      "terms": "For personal and prototype use."
+    },
+    {
+      "name": "Commercial",
+      "priceCents": 3900,
+      "terms": "For one commercial game, scene, or client project."
+    }
+  ],
+  "assetFileKey": "store-assets/industrial-mech-crate-set.zip",
+  "assetFileName": "industrial-mech-crate-set.zip",
+  "status": "active",
+  "featured": false,
+  "sortOrder": 6,
+  "stripePriceId": "price_demo_mech_crate",
+  "features": [
+    "Low-noise industrial silhouettes for repeated placement.",
+    "Material IDs for quick color and wear variation.",
+    "GLB preview mesh included for storefront display.",
+    "Works well with sci-fi corridor and hangar kits."
+  ],
+  "filesIncluded": [
+    "FBX",
+    "OBJ",
+    "GLB preview",
+    "PNG textures"
+  ],
+  "compatibleWith": [
+    "Unity",
+    "Unreal Engine",
+    "Blender",
+    "Godot"
+  ],
+  "version": "v1.0",
+  "difficulty": "Beginner"
+}

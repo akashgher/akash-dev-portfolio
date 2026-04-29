@@ -1,0 +1,51 @@
+---
+title: "Lumen Asset Showcase"
+slug: "lumen-asset-showcase"
+summary: "A premium product-detail system for presenting 3D asset packs with license tiers, GLB previews, and purchase-ready metadata."
+coverImage: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=80"
+client: "Storefront Demo"
+role: "Full-stack UI Developer"
+year: "2026"
+discipline: "Marketplace experience"
+impact: "Converted static asset listings into a polished product storytelling format for creators and studios."
+techStack:
+  - Next.js
+  - MDX
+  - JSON
+  - Stripe
+  - AWS S3
+tags:
+  - Marketplace
+  - Product UX
+  - Assets
+metrics:
+  - label: Product sections
+    value: "7"
+  - label: License tiers
+    value: "3"
+  - label: DB required
+    value: "No"
+status: "published"
+publishedAt: "2026-03-18"
+featured: false
+---
+
+## Goal
+
+The goal of Lumen Asset Showcase was to make every store item feel like a premium product launch page instead of a simple grid card.
+
+## Product story
+
+Each product page includes a hero preview, pricing block, features, licensing, files included, compatibility, and a secure asset key. This gives buyers enough confidence before checkout.
+
+## File-based model
+
+The product data lives in JSON. This keeps the catalog portable and easy to review in Git. For a small store, this is faster than a full database and avoids ORM setup.
+
+## Checkout and delivery
+
+The route is designed for Stripe Checkout. After payment, orders can be checked before generating a signed download URL from S3 or Supabase Storage.
+
+## Result
+
+The showcase pattern can power a real marketplace with only a few production integrations added later.

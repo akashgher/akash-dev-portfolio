@@ -1,0 +1,51 @@
+---
+title: "A File-Based CMS for a Next.js Portfolio"
+slug: "file-based-cms-nextjs"
+summary: "Why MDX plus JSON is enough for many creator portfolios, especially before you need live multi-user editing."
+coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80"
+excerpt: "A database is powerful, but a portfolio often moves faster with files, Git, and a clear content folder."
+tags:
+  - Next.js
+  - MDX
+  - Architecture
+status: "published"
+publishedAt: "2026-04-11"
+featured: false
+---
+
+## Why use files
+
+For a portfolio, most content is authored by one person and changes intentionally. Projects, blogs, writings, services, testimonials, and products can all be represented as files.
+
+That means you can avoid migrations, local database setup, generated ORM clients, and hosting complexity.
+
+## What goes where
+
+Use MDX for narrative content:
+
+- case studies
+- blog posts
+- design notes
+
+Use JSON for structured catalog content:
+
+- products
+- services
+- testimonials
+- sample leads or orders
+
+## Benefits
+
+- easy to review in Git
+- simple to copy, backup, and deploy
+- no Prisma generate step
+- no local PostgreSQL requirement
+- content can be edited in any code editor
+
+## Limits
+
+File-based content is not ideal for high-volume runtime data. Real order history, analytics, comments, user accounts, and production lead management should eventually move to dedicated services.
+
+## Best hybrid
+
+Keep portfolio content in files. Use Stripe for payment records, S3 for downloads, and an email or form service for leads. Add a real database only when the product actually needs it.

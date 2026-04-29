@@ -1,0 +1,58 @@
+{
+  "id": "neon-ui-sfx-kit",
+  "title": "Neon UI SFX Kit",
+  "slug": "neon-ui-sfx-kit",
+  "headline": "A crisp interface sound pack for futuristic HUDs and menu systems.",
+  "shortDesc": "Button taps, confirm tones, menu sweeps, warning pings, system glitches, and reward stingers.",
+  "description": "A lightweight sound pack for adding premium tactile feedback to sci-fi menus, HUDs, inventory systems, and web interfaces. Designed to pair with vibrant arcade UI and high-contrast motion systems.",
+  "category": [
+    "Audio",
+    "UI",
+    "Arcade"
+  ],
+  "priceCents": 900,
+  "currency": "usd",
+  "previewImages": [
+    "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "previewVideo": "/previews/neon-ui-sfx-demo.mp4",
+  "modelPreviewUrl": "",
+  "licenseTiers": [
+    {
+      "name": "Personal",
+      "priceCents": 900,
+      "terms": "Use in prototypes, jams, and personal projects."
+    },
+    {
+      "name": "Commercial",
+      "priceCents": 2900,
+      "terms": "Use in one commercial product or client project."
+    }
+  ],
+  "assetFileKey": "store-assets/neon-ui-sfx-kit.zip",
+  "assetFileName": "neon-ui-sfx-kit.zip",
+  "status": "active",
+  "featured": true,
+  "sortOrder": 2,
+  "stripePriceId": "price_demo_neon_ui_sfx",
+  "features": [
+    "120 short interface sounds normalized for quick implementation.",
+    "Includes hover, click, confirm, error, warning, and reward categories.",
+    "Works well with sci-fi game menus and interactive portfolio UI.",
+    "WAV and compressed preview formats included."
+  ],
+  "filesIncluded": [
+    "WAV",
+    "OGG",
+    "MP3 previews",
+    "usage notes"
+  ],
+  "compatibleWith": [
+    "Unity",
+    "Unreal Engine",
+    "Godot",
+    "Web"
+  ],
+  "version": "v1.0",
+  "difficulty": "Beginner"
+}

@@ -1,0 +1,50 @@
+---
+title: "Optimizing 3D Asset Previews in a Portfolio Store"
+slug: "optimizing-3d-asset-previews"
+summary: "How to keep a WebGL-heavy store fast while still showing cinematic model previews."
+coverImage: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=80"
+excerpt: "A 3D preview should feel premium, but it should not block the page from becoming usable."
+tags:
+  - React Three Fiber
+  - Performance
+  - Storefront
+status: "published"
+publishedAt: "2026-04-16"
+featured: true
+---
+
+## The rule
+
+Do not make WebGL the first requirement for understanding the product. The page should communicate value before the canvas has finished loading.
+
+## Recommended load order
+
+1. product title, price, and CTA
+2. static preview panel
+3. compressed thumbnail gallery
+4. lazy-mounted 3D viewer
+5. high-resolution textures after interaction
+
+This makes the page feel fast even when the final experience is visually rich.
+
+## Use fallback art direction
+
+Fallback states should be designed, not treated as technical failures. A gradient panel, category label, and model file path can make the page feel intentional while the viewer loads.
+
+## Keep controls simple
+
+Most asset buyers need three interactions:
+
+- rotate the model
+- zoom in
+- inspect material variations
+
+Complex camera controls can feel impressive, but they often create friction.
+
+## Product JSON helps
+
+A file-based product can define the preview model path, thumbnail list, feature list, and compatible engines. The viewer should read those values instead of hardcoding them.
+
+## Final note
+
+3D previews are a trust-building layer. They should support the product story, not replace it.

@@ -1,0 +1,64 @@
+{
+  "id": "modular-scifi-corridor-kit",
+  "title": "Modular Sci-Fi Corridor Kit",
+  "slug": "modular-scifi-corridor-kit",
+  "headline": "Snap-together corridor pieces for labs, ships, bunkers, and neon industrial spaces.",
+  "shortDesc": "Walls, floors, trims, doors, vents, ceiling modules, decals, and emissive panels for fast level blockouts.",
+  "description": "A modular environment kit built for rapid greybox-to-art workflows. Pieces are proportioned for clean snapping and can be reskinned for clean sci-fi, arcade, event, or industrial scenes.",
+  "category": [
+    "3D Assets",
+    "Environment",
+    "Sci-Fi"
+  ],
+  "priceCents": 2900,
+  "currency": "usd",
+  "previewImages": [
+    "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "previewVideo": "/previews/scifi-corridor-demo.mp4",
+  "modelPreviewUrl": "/models/scifi-corridor-preview.glb",
+  "licenseTiers": [
+    {
+      "name": "Personal",
+      "priceCents": 2900,
+      "terms": "For study, prototypes, and non-commercial builds."
+    },
+    {
+      "name": "Commercial",
+      "priceCents": 6900,
+      "terms": "For one shipped product or client delivery."
+    },
+    {
+      "name": "Studio",
+      "priceCents": 14900,
+      "terms": "For teams that need multiple seats and production use."
+    }
+  ],
+  "assetFileKey": "store-assets/modular-scifi-corridor-kit.zip",
+  "assetFileName": "modular-scifi-corridor-kit.zip",
+  "status": "active",
+  "featured": true,
+  "sortOrder": 3,
+  "stripePriceId": "price_demo_scifi_corridor",
+  "features": [
+    "Grid-friendly modular pieces for fast level design iteration.",
+    "Emissive material slots for neon, emergency, and stealth lighting.",
+    "Includes clean and damaged variants.",
+    "Optimized naming and folder structure for engine import."
+  ],
+  "filesIncluded": [
+    "FBX",
+    "GLB preview",
+    "PNG textures",
+    "trim sheets",
+    "assembly guide"
+  ],
+  "compatibleWith": [
+    "Unity",
+    "Unreal Engine",
+    "Blender"
+  ],
+  "version": "v1.1",
+  "difficulty": "Intermediate"
+}
