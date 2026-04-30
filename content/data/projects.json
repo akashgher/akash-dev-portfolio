@@ -1,0 +1,70 @@
+[
+  {
+    "id": "project-1",
+    "title": "Neon Grid System",
+    "feature": "A highly customizable HTML5 UI toolkit for sci-fi games.",
+    "description": "The Neon Grid System is a comprehensive UI toolkit built for futuristic, cyberpunk, and sci-fi HTML5 games. It utilizes modern CSS grid structures and WebGL backgrounds to provide a stunning 60fps experience across all devices. The library is completely framework-agnostic, meaning it can be plugged directly into React, Vue, or vanilla JS applications with zero configuration.",
+    "role": "Lead Architect",
+    "tags": ["UI/UX", "Open Source", "WebGL"],
+    "techStack": ["TypeScript", "CSS3", "Vite", "Three.js"],
+    "featuresList": [
+      "Responsive 12-column grid system tailored for game HUDs.",
+      "Hardware-accelerated animations using CSS transforms.",
+      "Built-in WebGL backgrounds with interactive particle systems.",
+      "Zero dependencies other than a modern browser."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?w=800&q=80",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://example.com/demo1",
+    "sourceCodeUrl": "https://github.com/example/neon-grid"
+  },
+  {
+    "id": "project-2",
+    "title": "Cosmic Match 3",
+    "feature": "A lightweight PixiJS match-3 game engine.",
+    "description": "Cosmic Match 3 is an open-source match-3 puzzle game engine built entirely in TypeScript and PixiJS. It focuses on extreme performance, easily hitting 120fps on high-end devices and maintaining a solid 60fps on older mobile hardware. The engine includes a visual level editor, dynamic particle effects, and a highly customizable state machine for game logic.",
+    "role": "Game Developer",
+    "tags": ["Game Dev", "Engine", "Mobile"],
+    "techStack": ["PixiJS", "TypeScript", "GSAP", "Howler.js"],
+    "featuresList": [
+      "Optimized rendering pipeline using PixiJS particle containers.",
+      "Configurable match algorithms (3, 4, L-shape, T-shape).",
+      "Integrated visual editor for generating JSON level data.",
+      "State-based logic for smooth scene transitions."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80",
+      "https://images.unsplash.com/photo-1493711662062-fa541abbe3e1?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://example.com/demo2",
+    "sourceCodeUrl": "https://github.com/example/cosmic-match"
+  },
+  {
+    "id": "project-3",
+    "title": "Pixel Art RPG Maker",
+    "feature": "Browser-based tile mapping tool for retro RPGs.",
+    "description": "A comprehensive web application designed for indie developers to create, edit, and export 2D tilemaps for retro RPG games. Features include auto-tiling, layer management, collision map generation, and direct export to popular engines like Unity and Godot. Built entirely in the browser using React and the HTML5 Canvas API.",
+    "role": "Full Stack Developer",
+    "tags": ["Tooling", "Web App", "Canvas API"],
+    "techStack": ["React", "Redux Toolkit", "Canvas API", "TailwindCSS"],
+    "featuresList": [
+      "Infinite scrolling canvas with highly optimized redraws.",
+      "Multi-layer support with opacity and blend modes.",
+      "Custom brush tools (fill, line, rectangle, magic wand).",
+      "Export to JSON, TMX, and raw PNG formats."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80",
+      "https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&q=80",
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://example.com/demo3",
+    "sourceCodeUrl": "https://github.com/example/rpg-maker"
+  }
+]

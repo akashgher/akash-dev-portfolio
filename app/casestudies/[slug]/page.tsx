@@ -7,17 +7,17 @@ import { Badge, Card, Eyebrow } from "@/components/ui";
 import { getAllMdx, getMdxBySlug } from "@/lib/content";
 
 export async function generateStaticParams() {
-  const projects = await getAllMdx("projects");
+  const projects = await getAllMdx("casestudies");
   return projects.map((project) => ({ slug: project.slug }));
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = await getMdxBySlug("projects", slug);
+  const project = await getMdxBySlug("casestudies", slug);
   if (!project || project.frontmatter.status !== "published") notFound();
 
   return (
-    <SiteShell routeKey="projects">
+    <SiteShell routeKey="casestudies">
       <article className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <aside className="space-y-4">
             <Card>
               <p className="text-xs uppercase tracking-[0.24em] text-slate-400">File source</p>
-              <p className="mt-3 break-all text-sm text-slate-200/80">content/projects/{project.slug}.mdx</p>
+              <p className="mt-3 break-all text-sm text-slate-200/80">content/casestudies/{project.slug}.mdx</p>
             </Card>
             <Card>
               <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Next step</p>

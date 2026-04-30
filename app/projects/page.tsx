@@ -1,63 +1,79 @@
 import Link from "next/link";
-import { ArrowUpRight, Palette } from "lucide-react";
+import { ExternalLink, Code2, ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
-import { Badge, Card, Eyebrow } from "@/components/ui";
-import { getAllMdx, getSiteConfig } from "@/lib/content";
+import { Card, Eyebrow } from "@/components/ui";
+import { getProjectCards } from "@/lib/content";
 
-export default async function ProjectsIndexPage() {
-  const [projects, siteConfig] = await Promise.all([getAllMdx("projects"), getSiteConfig()]);
+export default async function SimpleProjectsPage() {
+  const projects = await getProjectCards();
 
   return (
     <SiteShell routeKey="projects">
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <div className="max-w-4xl">
-          <Eyebrow className="text-[#ff7edb]">Doodle case studies</Eyebrow>
-          <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">Case studies for HTML5 games, playful product UI, and creative development systems.</h1>
+        <div className="max-w-4xl relative">
+          <div className="absolute -left-8 -top-8 h-4 w-4 border-l border-t border-electric/40" />
+          <Eyebrow className="text-electric font-mono text-xs uppercase tracking-widest">Interactive schematics</Eyebrow>
+          <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">
+            Projects & Builds
+          </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200/80">
-            Every project below is an MDX file in <code>content/projects</code>, so you can edit the story, metadata, imagery, tech stack, and metrics without a database.
+            A collection of web experiments, open source repositories, and playable demos.
+            Powered by a simple JSON structure.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {projects.map((project, index) => (
-            <Link href={`/projects/${project.slug}`} key={project.slug} className={index === 0 ? "md:col-span-2" : ""}>
-              <Card className="group relative h-full overflow-hidden p-0 before:absolute before:right-5 before:top-5 before:z-10 before:h-14 before:w-14 before:rounded-full before:border before:border-[#ff7edb]/30 before:bg-[#ff7edb]/10 before:content-[''] after:absolute after:right-12 after:top-14 after:z-10 after:h-9 after:w-9 after:rounded-full after:border after:border-[#7dd3fc]/30 after:bg-[#7dd3fc]/10 after:content-['']">
-                <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
-                  <DemoImage src={project.frontmatter.coverImage} alt={project.frontmatter.title} label={project.frontmatter.discipline || "Case study"} className="min-h-72 border-b border-white/10 md:border-b-0 md:border-r" />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <Card key={project.id} className="group relative flex h-full flex-col overflow-hidden p-0 border border-dashed border-white/10 bg-white/[0.01] hover:border-electric/40 transition-colors">
+              <div className="absolute top-2 left-2 text-[10px] font-mono text-white/20">+{project.id}</div>
+              <div className="absolute top-2 right-2 text-[10px] font-mono text-white/20">v1.0</div>
+              <div className="absolute bottom-2 left-2 text-[10px] font-mono text-white/20">+</div>
+              <div className="absolute bottom-2 right-2 text-[10px] font-mono text-white/20">+</div>
+              <Link href={`/projects/${project.id}`} className="relative mt-6 border-y border-dashed border-white/10 block group/img">
+                <DemoImage 
+                  src={project.coverImage} 
+                  alt={project.title} 
+                  label="Blueprint" 
+                  className="aspect-[16/10] w-full mix-blend-luminosity opacity-80 group-hover/img:mix-blend-normal group-hover/img:opacity-100 transition-all duration-500" 
+                />
+              </Link>
 
-                  <div className="p-7">
-                    <div className="flex items-start justify-between gap-6">
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{project.frontmatter.discipline || "Case study"}</p>
-                        <h2 className="mt-3 text-3xl font-black tracking-tight text-white group-hover:text-[#ff7edb]">{project.frontmatter.title}</h2>
-                      </div>
-                      {siteConfig.icons.sections.enabled && siteConfig.icons.sections.projectCards ? (
-                        <div className="grid h-10 w-10 place-items-center rounded-2xl border border-[#ff7edb]/25 bg-[#ff7edb]/10 text-[#ff7edb]">
-                          <Palette size={17} />
-                        </div>
-                      ) : (
-                        <ArrowUpRight className="text-slate-500 transition group-hover:text-[#ff7edb]" />
-                      )}
-                    </div>
-                    <p className="mt-4 text-pretty leading-7 text-slate-200/80">{project.frontmatter.summary}</p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {(project.frontmatter.tags || project.frontmatter.techStack || []).slice(0, 4).map((tag) => <Badge key={tag}>{tag}</Badge>)}
-                    </div>
-                    {project.frontmatter.metrics?.length ? (
-                      <div className="mt-7 grid gap-3 sm:grid-cols-3">
-                        {project.frontmatter.metrics.slice(0, 3).map((metric) => (
-                          <div key={metric.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                            <p className="text-xl font-black text-white">{metric.value}</p>
-                            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-400">{metric.label}</p>
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
+              <div className="flex flex-1 flex-col p-6 z-10">
+                <Link href={`/projects/${project.id}`}>
+                  <h2 className="text-xl font-bold tracking-tight text-white hover:text-electric font-mono transition-colors flex items-center gap-2 group/title">
+                    {project.title}
+                    <ArrowRight size={16} className="opacity-0 -translate-x-2 transition-all group-hover/title:opacity-100 group-hover/title:translate-x-0" />
+                  </h2>
+                </Link>
+                <p className="mt-4 flex-1 text-sm leading-6 text-slate-400">
+                  {project.feature}
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {project.liveDemoUrl && (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-electric px-4 py-2.5 text-xs font-black text-[#050b14] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+                    >
+                      Live Demo <ExternalLink size={14} />
+                    </a>
+                  )}
+                  {project.sourceCodeUrl && (
+                    <a
+                      href={project.sourceCodeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-bold text-slate-200 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                    >
+                      Source Code <Code2 size={14} />
+                    </a>
+                  )}
                 </div>
-              </Card>
-            </Link>
+              </div>
+            </Card>
           ))}
         </div>
       </section>

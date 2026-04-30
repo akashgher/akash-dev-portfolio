@@ -49,7 +49,7 @@ export function Hero() {
           transition={{ delay: 0.22 }}
           className="mt-9 flex flex-wrap gap-3"
         >
-          <Link href="/projects" className="inline-flex items-center gap-2 rounded-full bg-orbit px-5 py-3 text-sm font-black text-[#25110d] transition hover:-translate-y-0.5 hover:bg-white">
+          <Link href="/casestudies" className="inline-flex items-center gap-2 rounded-full bg-orbit px-5 py-3 text-sm font-black text-[#25110d] transition hover:-translate-y-0.5 hover:bg-white">
             Explore case studies <ArrowRight size={16} />
           </Link>
           <Link href="/studio" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white transition hover:border-laser/40 hover:text-laser">

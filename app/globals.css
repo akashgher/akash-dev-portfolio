@@ -228,23 +228,52 @@ code { color: #35d7ff; }
     linear-gradient(180deg, #100b1d 0%, #17112d 42%, #0d0b16 100%);
 }
 .theme-doodle::before {
-  opacity: 0.72;
-  background-image:
-    radial-gradient(circle at 15px 15px, rgba(255,126,219,0.22) 0 2px, transparent 3px),
-    radial-gradient(circle at 58px 44px, rgba(125,211,252,0.16) 0 2px, transparent 3px),
-    linear-gradient(135deg, transparent 0 46%, rgba(255,221,87,0.08) 47% 53%, transparent 54%);
-  background-size: 92px 92px, 118px 118px, 84px 84px;
-  mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 82%);
+  opacity: 0.65;
+  background-image: url("/doodles.svg?v=2");
+  background-size: 300px 300px;
+  background-repeat: repeat;
+  mask-image: radial-gradient(circle at 50% 10%, black 0%, transparent 90%);
 }
 .theme-doodle::after {
-  opacity: 0.62;
+  opacity: 0.6;
   background-image:
-    radial-gradient(circle at 10% 22%, rgba(255,126,219,0.18) 0 1px, transparent 2px),
-    radial-gradient(circle at 30% 80%, rgba(125,211,252,0.14) 0 2px, transparent 3px),
-    radial-gradient(circle at 82% 32%, rgba(255,221,87,0.16) 0 2px, transparent 3px);
+    radial-gradient(circle at 10% 22%, rgba(255,221,87,0.2) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 32%, rgba(255,126,219,0.2) 0 1px, transparent 2px);
+  background-size: 150px 150px, 200px 200px;
 }
 .theme-doodle .gradient-line {
   background: linear-gradient(90deg, transparent, rgba(255,126,219,0.58), rgba(125,211,252,0.50), rgba(255,221,87,0.46), transparent);
+}
+
+.theme-neon {
+  --shell-header: rgba(10, 16, 22, 0.74);
+  --shell-accent: #3bf4fb;
+  --shell-accent-soft: rgba(59, 244, 251, 0.28);
+  --shell-accent-bg: rgba(59, 244, 251, 0.12);
+  --shell-accent-contrast: #04181a;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(59, 244, 251, 0.18), transparent 22rem),
+    radial-gradient(circle at 82% 12%, rgba(182, 106, 255, 0.17), transparent 25rem),
+    radial-gradient(circle at 52% 78%, rgba(57, 255, 116, 0.13), transparent 29rem),
+    linear-gradient(180deg, #090b10 0%, #111420 42%, #07090d 100%);
+}
+.theme-neon::before {
+  opacity: 0.65;
+  background-image:
+    linear-gradient(rgba(59,244,251,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,244,251,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 80%);
+}
+.theme-neon::after {
+  opacity: 0.62;
+  background-image:
+    radial-gradient(circle at 10% 22%, rgba(59,244,251,0.18) 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 80%, rgba(182,106,255,0.14) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 32%, rgba(57,255,116,0.16) 0 2px, transparent 3px);
+}
+.theme-neon .gradient-line {
+  background: linear-gradient(90deg, transparent, rgba(59,244,251,0.58), rgba(182,106,255,0.50), rgba(57,255,116,0.46), transparent);
 }
 
 .theme-studio {
@@ -877,9 +906,9 @@ html[data-mode="light"] .site-bg .site-search-empty {
 .site-nav {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) minmax(100px, 140px) !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
   align-items: center;
-  gap: clamp(0.75rem, 1.2vw, 1.4rem);
+  gap: clamp(0.5rem, 0.8vw, 1rem);
 }
 .site-logo {
   justify-self: start;
@@ -927,7 +956,7 @@ html[data-mode="light"] .site-bg .site-search-empty {
   scrollbar-width: none;
   -ms-overflow-style: none;
   display: flex;
-  gap: 0.3rem;
+  gap: 0.15rem;
 }
 .nav-cluster::-webkit-scrollbar {
   display: none;
@@ -935,8 +964,8 @@ html[data-mode="light"] .site-bg .site-search-empty {
 .nav-link {
   white-space: nowrap;
   flex: 0 0 auto;
-  padding-inline: 0.45rem;
-  font-size: 0.82rem;
+  padding-inline: 0.35rem;
+  font-size: 0.8rem;
 }
 .site-search {
   flex: 0 0 auto;
@@ -950,7 +979,7 @@ html[data-mode="light"] .site-bg .site-search-empty {
 
 @media (max-width: 1360px) {
   .site-nav {
-    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) minmax(95px, 130px) !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
     gap: clamp(0.65rem, 1vw, 1.2rem);
   }
   .nav-link {

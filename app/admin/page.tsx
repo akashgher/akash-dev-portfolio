@@ -2,11 +2,11 @@ import { Card } from "@/components/ui";
 import { getAllMdx, getAllProducts, getLeads, getOrders } from "@/lib/content";
 
 export default async function AdminPage() {
-  const [products, leads, orders, projects, blogs, writings] = await Promise.all([
+  const [products, leads, orders, casestudies, blogs, writings] = await Promise.all([
     getAllProducts(true),
     getLeads(),
     getOrders(),
-    getAllMdx("projects", true),
+    getAllMdx("casestudies", true),
     getAllMdx("blogs", true),
     getAllMdx("writings", true),
   ]);
@@ -15,7 +15,7 @@ export default async function AdminPage() {
     ["Products", products.length, "JSON"],
     ["Leads", leads.length, "Local data"],
     ["Orders", orders.length, "Demo/Stripe"],
-    ["Projects", projects.length, "MDX"],
+    ["Case Studies", casestudies.length, "MDX"],
     ["Blogs", blogs.length, "MDX"],
     ["Writings", writings.length, "MDX"],
   ];

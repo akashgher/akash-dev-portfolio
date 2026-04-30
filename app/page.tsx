@@ -26,8 +26,8 @@ const principles = [
 ];
 
 export default async function HomePage() {
-  const [projects, products, blogs, writings, services, siteConfig] = await Promise.all([
-    getAllMdx("projects"),
+  const [casestudies, products, blogs, writings, services, siteConfig] = await Promise.all([
+    getAllMdx("casestudies"),
     getAllProducts(),
     getAllMdx("blogs"),
     getAllMdx("writings"),
@@ -35,7 +35,7 @@ export default async function HomePage() {
     getSiteConfig(),
   ]);
 
-  const featuredProjects = projects.filter((project) => project.frontmatter.featured).slice(0, 3);
+  const featuredCaseStudies = casestudies.filter((casestudy) => casestudy.frontmatter.featured).slice(0, 3);
   const featuredProducts = products.filter((product) => product.featured).slice(0, 3);
   const latestNotes = [...blogs.slice(0, 2), ...writings.slice(0, 1)];
 
@@ -67,23 +67,23 @@ export default async function HomePage() {
               HTML5 games, interface systems, creative tools, and launch-ready web experiences.
             </h2>
           </div>
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-orbit hover:text-white">
+          <Link href="/casestudies" className="inline-flex items-center gap-2 text-sm font-bold text-orbit hover:text-white">
             View all case studies <ArrowRight size={16} />
           </Link>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {featuredProjects.map((project, index) => (
-            <Link href={`/projects/${project.slug}`} key={project.slug} className={index === 0 ? "lg:col-span-2" : ""}>
+          {featuredCaseStudies.map((casestudy, index) => (
+            <Link href={`/casestudies/${casestudy.slug}`} key={casestudy.slug} className={index === 0 ? "lg:col-span-2" : ""}>
               <Card className="group h-full overflow-hidden p-0">
-                <DemoImage src={project.frontmatter.coverImage} alt={project.frontmatter.title} label={project.frontmatter.discipline || "Case study"} className="aspect-[16/9] border-b border-white/10" />
+                <DemoImage src={casestudy.frontmatter.coverImage} alt={casestudy.frontmatter.title} label={casestudy.frontmatter.discipline || "Case study"} className="aspect-[16/9] border-b border-white/10" />
                 <div className="p-6">
-                  <p className="text-sm font-black text-orbit">{project.frontmatter.impact || "Production-ready interactive experience"}</p>
+                  <p className="text-sm font-black text-orbit">{casestudy.frontmatter.impact || "Production-ready interactive experience"}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {(project.frontmatter.techStack || []).slice(0, 4).map((tech) => <Badge key={tech}>{tech}</Badge>)}
+                    {(casestudy.frontmatter.techStack || []).slice(0, 4).map((tech) => <Badge key={tech}>{tech}</Badge>)}
                   </div>
-                  <h3 className="mt-5 text-2xl font-black tracking-tight text-white group-hover:text-orbit">{project.frontmatter.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-200/80">{project.frontmatter.summary}</p>
+                  <h3 className="mt-5 text-2xl font-black tracking-tight text-white group-hover:text-orbit">{casestudy.frontmatter.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-200/80">{casestudy.frontmatter.summary}</p>
                 </div>
               </Card>
             </Link>

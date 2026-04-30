@@ -3,15 +3,15 @@ import path from "node:path";
 import matter from "gray-matter";
 import { slugify } from "@/lib/utils";
 
-export type MdxCollection = "projects" | "blogs" | "writings";
+export type MdxCollection = "casestudies" | "blogs" | "writings";
 
-export type RouteThemeKey = "home" | "projects" | "blogs" | "writings" | "studio" | "store" | "labs" | "about";
+export type RouteThemeKey = "home" | "projects" | "casestudies" | "blogs" | "writings" | "studio" | "store" | "labs" | "about";
 export type AppearanceMode = "light" | "dark";
 export type NavStyle = "pill" | "minimal" | "boxed";
 export type ContainerWidth = "standard" | "wide" | "ultra";
 export type CardStyle = "glass" | "minimal" | "solid";
 export type AnimationLevel = "calm" | "rich" | "wild";
-export type SiteThemeName = "fiesta" | "cosmos" | "earth" | "aurora" | "studio" | "market" | "paper" | "doodle";
+export type SiteThemeName = "fiesta" | "cosmos" | "earth" | "aurora" | "studio" | "market" | "paper" | "doodle" | "neon";
 
 export type IconStyle = "line" | "badge" | "minimal";
 export type SiteIconConfig = {
@@ -61,6 +61,7 @@ export const defaultSiteConfig: SiteConfig = {
   routeThemes: {
     home: "fiesta",
     projects: "doodle",
+    casestudies: "neon",
     blogs: "earth",
     writings: "paper",
     studio: "studio",
@@ -75,6 +76,7 @@ export const defaultSiteConfig: SiteConfig = {
       items: {
         home: "Home",
         projects: "LayoutGrid",
+        casestudies: "Library",
         blogs: "BookOpen",
         writings: "PenLine",
         studio: "Sparkles",
@@ -88,6 +90,7 @@ export const defaultSiteConfig: SiteConfig = {
       style: "badge",
       homeCards: true,
       projectCards: true,
+      casestudiesCards: true,
       blogCards: true,
       storeCards: true,
       labsCards: true,
@@ -211,6 +214,21 @@ export type Order = {
   stripeCheckoutSession?: string;
   status: "DEMO" | "PENDING" | "PAID" | "FAILED";
   createdAt: string;
+};
+
+export type ProjectCard = {
+  id: string;
+  title: string;
+  feature: string;
+  description?: string;
+  gallery?: string[];
+  tags?: string[];
+  techStack?: string[];
+  role?: string;
+  featuresList?: string[];
+  coverImage: string;
+  liveDemoUrl?: string;
+  sourceCodeUrl?: string;
 };
 
 const contentRoot = path.join(process.cwd(), "content");
@@ -404,6 +422,10 @@ export async function appendOrder(input: Omit<Order, "id" | "createdAt">) {
 
 export async function getLabs() {
   return readJsonFile<LabExperiment[]>("labs.json", []);
+}
+
+export async function getProjectCards() {
+  return readJsonFile<ProjectCard[]>(path.join("data", "projects.json"), []);
 }
 
 

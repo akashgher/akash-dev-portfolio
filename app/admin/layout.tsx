@@ -5,6 +5,7 @@ import { auth, signOut } from "@/auth";
 
 const nav = [
   ["/admin", "Overview"],
+  ["/admin/casestudies", "Case Studies"],
   ["/admin/projects", "Projects"],
   ["/admin/blogs", "Blogs"],
   ["/admin/writings", "Writings"],

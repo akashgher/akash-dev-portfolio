@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 import { NavLink } from "@/components/ui";
 import type { SiteTheme } from "@/lib/themes";
 import { cn } from "@/lib/utils";
-import { getAllMdx, getAllProducts, getSiteConfig, type RouteThemeKey } from "@/lib/content";
+import { getAllMdx, getAllProducts, getSiteConfig, getProjectCards, type RouteThemeKey } from "@/lib/content";
 import { ConfigurableIcon } from "@/components/configurable-icon";
 import { NavbarControls } from "@/components/navbar-controls";
 import { SiteSearch, type SearchItem } from "@/components/site-search";
 
 const navItems: { key: RouteThemeKey; href: string; label: string }[] = [
   { key: "home", href: "/", label: "Home" },
+  { key: "casestudies", href: "/casestudies", label: "Case Studies" },
   { key: "projects", href: "/projects", label: "Projects" },
   { key: "blogs", href: "/blogs", label: "Blog" },
   { key: "writings", href: "/writings", label: "Writing" },
@@ -31,20 +32,28 @@ const maxWidthByConfig = {
 } as const;
 
 async function getSearchItems(): Promise<SearchItem[]> {
-  const [projects, blogs, writings, products] = await Promise.all([
-    getAllMdx("projects"),
+  const [casestudies, projects, blogs, writings, products] = await Promise.all([
+    getAllMdx("casestudies"),
+    getProjectCards(),
     getAllMdx("blogs"),
     getAllMdx("writings"),
     getAllProducts(),
   ]);
 
   return [
-    ...projects.map((item) => ({
+    ...casestudies.map((item) => ({
       title: item.frontmatter.title,
-      href: `/projects/${item.slug}`,
-      type: "project" as const,
+      href: `/casestudies/${item.slug}`,
+      type: "project" as const, // Keep as "project" for search category grouping if desired, or change to "casestudy"
       summary: item.frontmatter.summary || item.frontmatter.excerpt,
       tags: [...(item.frontmatter.tags || []), ...(item.frontmatter.techStack || [])],
+    })),
+    ...projects.map((item) => ({
+      title: item.title,
+      href: `/projects`,
+      type: "project" as const,
+      summary: item.feature,
+      tags: [],
     })),
     ...blogs.map((item) => ({
       title: item.frontmatter.title,
@@ -152,6 +161,7 @@ export async function SiteShell({
         <div className="flex flex-col justify-between gap-6 py-8 text-sm text-slate-300/80 md:flex-row md:items-center">
           <p>{config.footerText}</p>
           <div className="flex flex-wrap gap-4">
+            <Link href="/casestudies" className="hover:text-[color:var(--shell-accent)]">Case Studies</Link>
             <Link href="/projects" className="hover:text-[color:var(--shell-accent)]">Projects</Link>
             <Link href="/studio" className="hover:text-[color:var(--shell-accent)]">Studio</Link>
             <Link href="/store" className="hover:text-[color:var(--shell-accent)]">Store</Link>

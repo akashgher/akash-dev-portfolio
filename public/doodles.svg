@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none' stroke='none'>
+  <style>
+    text { font-family: monospace; font-weight: bold; }
+    .c1 { fill: rgba(255, 126, 219, 0.25); } /* Pink */
+    .c2 { fill: rgba(125, 211, 252, 0.25); } /* Blue */
+    .c3 { fill: rgba(255, 221, 87, 0.20); } /* Yellow */
+    .stroke-c3 { stroke: rgba(255, 221, 87, 0.20); stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- JS -->
+  <text x='40' y='60' font-size='24' class='c2' transform='rotate(-10 40 60)'>JS</text>
+  
+  <!-- React Atom -->
+  <g transform='translate(180, 60) scale(0.6) rotate(15)' class='stroke-c3'>
+    <ellipse cx='0' cy='0' rx='30' ry='10' transform='rotate(30)'/>
+    <ellipse cx='0' cy='0' rx='30' ry='10' transform='rotate(90)'/>
+    <ellipse cx='0' cy='0' rx='30' ry='10' transform='rotate(150)'/>
+    <circle cx='0' cy='0' r='4' fill='rgba(255,221,87,0.2)' stroke='none'/>
+  </g>
+  
+  <!-- </> -->
+  <text x='320' y='80' font-size='28' class='c1' transform='rotate(15 320 80)'>&lt;/&gt;</text>
+  
+  <!-- { } -->
+  <text x='80' y='180' font-size='32' class='c3' transform='rotate(5 80 180)'>{}</text>
+  
+  <!-- CSS -->
+  <text x='260' y='150' font-size='20' class='c2' transform='rotate(-15 260 150)'>CSS</text>
+  
+  <!-- () -->
+  <text x='340' y='220' font-size='24' class='c1' transform='rotate(-5 340 220)'>()</text>
+  
+  <!-- [] -->
+  <text x='30' y='280' font-size='26' class='c2' transform='rotate(20 30 280)'>[]</text>
+  
+  <!-- TS -->
+  <text x='150' y='260' font-size='24' class='c3' transform='rotate(-10 150 260)'>TS</text>
+  
+  <!-- // -->
+  <text x='280' y='320' font-size='24' class='c1' transform='rotate(15 280 320)'>//</text>
+
+  <!-- # -->
+  <text x='100' y='360' font-size='24' class='c2' transform='rotate(-15 100 360)'>#</text>
+  
+  <!-- npm -->
+  <text x='220' y='380' font-size='18' class='c3' transform='rotate(5 220 380)'>npm</text>
+
+  <!-- ; -->
+  <text x='360' y='120' font-size='36' class='c2' transform='rotate(-10 360 120)'>;</text>
+
+  <!-- terminal >_ -->
+  <text x='140' y='110' font-size='20' class='c1' transform='rotate(10 140 110)'>&gt;_</text>
+  
+  <!-- Git Branch Icon -->
+  <g transform='translate(50, 110) scale(0.5)' stroke='rgba(125,211,252,0.2)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'>
+    <circle cx='12' cy='18' r='3' />
+    <circle cx='6' cy='6' r='3' />
+    <circle cx='18' cy='6' r='3' />
+    <path d='M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1 .4-1 1v2' />
+    <path d='M6 9v2' />
+  </g>
+</svg>
