@@ -714,7 +714,7 @@ html[data-nav-pinned="true"] .site-bg {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  height: 2.35rem;
+  height: 3.1rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.07);
@@ -1036,4 +1036,11 @@ html[data-mode="light"] .site-bg .site-search-empty {
     height: 2rem;
     width: 2rem;
   }
+}
+
+/* Full width layout toggle */
+html[data-full-width="true"] .max-w-6xl,
+html[data-full-width="true"] .max-w-7xl,
+html[data-full-width="true"] .max-w-\[92rem\] {
+  max-width: none !important;
 }
