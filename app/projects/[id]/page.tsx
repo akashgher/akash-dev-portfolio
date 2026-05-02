@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { ExternalLink, Code2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ExternalLink, Code2 } from "lucide-react";
 import { GalleryLightbox } from "@/components/gallery-lightbox";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
@@ -36,7 +37,17 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
           </div>
 
           {/* Hero Content Overlay */}
-          <div className="absolute inset-0 z-10 flex items-end">
+          <div className="absolute inset-0 z-10 flex flex-col justify-between">
+            {/* Back button — top left */}
+            <div className="px-6 pt-8">
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm font-semibold text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-black/50 hover:text-white no-print"
+              >
+                <ArrowLeft size={14} />
+                All Projects
+              </Link>
+            </div>
             <div className="mx-auto w-full max-w-7xl px-6 pb-16">
               <div className="max-w-4xl relative">
                 <div className="absolute -left-6 -top-6 h-4 w-4 border-l-2 border-t-2 border-electric/60" />

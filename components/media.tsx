@@ -17,7 +17,7 @@ const toneClassMap = {
 
 export function DemoImage({ src, alt, label, tone = "default", className = "", ...props }: DemoImageProps) {
   return (
-    <div className={cn("relative overflow-hidden bg-black/20", className)} {...props}>
+    <div className={cn("DemoImage relative overflow-hidden bg-black/20", className)} {...props}>
       {src ? (
         <img
           src={src}

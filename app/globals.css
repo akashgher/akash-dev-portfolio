@@ -1152,8 +1152,150 @@ html[data-mode="light"] .site-bg .site-search-empty {
 }
 
 /* Full width layout toggle */
-html[data-full-width="true"] .max-w-6xl,
-html[data-full-width="true"] .max-w-7xl,
 html[data-full-width="true"] .max-w-\[92rem\] {
   max-width: none !important;
+}
+
+/* ── Print Styles (Save as PDF) ────────────────────────────────── */
+@media print {
+  /* Hide everything with .no-print class and common UI elements */
+  .no-print,
+  .site-header,
+  header,
+  footer,
+  aside,
+  .nav-actions,
+  .nav-cluster,
+  [aria-label="Site actions"],
+  button,
+  .fixed,
+  .sticky {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Reset layout for print */
+  body, html {
+    background: white !important;
+    color: black !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  
+  .site-bg, .site-bg::before, .site-bg::after {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Specifically hide the background patterns but keep the container */
+  .site-bg::before, .site-bg::after {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  article {
+    display: block !important;
+    margin: 0 !important;
+    padding: 2cm !important; /* Proper margin for PDF */
+    width: 100% !important;
+    max-width: none !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Force clean background for cards during print — remove borders */
+  .panel, .Card, [class*="rounded"], .mdx {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mx-auto {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .mdx {
+    color: black !important;
+    font-size: 11pt !important;
+  }
+  
+  .mdx h1, .mdx h2, .mdx h3, .mdx h4 {
+    color: black !important;
+    page-break-after: avoid;
+  }
+
+  .mdx pre, .mdx code {
+    background: #f8f8f8 !important;
+    color: black !important;
+    border: 1px solid #ddd !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+  }
+
+  /* Ensure images print well */
+  img, .DemoImage img, .DemoImage > img {
+    position: static !important;
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    page-break-inside: avoid;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: contain !important;
+  }
+  
+  /* Hide decorative elements on images in print */
+  .DemoImage div, 
+  .DemoImage span,
+  .DemoImage [class*="bg-gradient"] {
+    display: none !important;
+  }
+
+  .DemoImage {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  /* Link handling for print */
+  a {
+    text-decoration: none !important;
+    color: #333 !important;
+  }
+  
+  /* Page breaks */
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+  
+  p, blockquote, pre {
+    page-break-inside: avoid;
+  }
 }

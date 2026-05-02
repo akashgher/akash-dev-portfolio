@@ -2,11 +2,67 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pin, PinOff, UserRound, Settings, RotateCcw, Maximize, Minimize } from "lucide-react";
+import { Pin, UserRound, Settings, RotateCcw, BookMarked, Maximize2, Minimize2, X } from "lucide-react";
 import { MagneticIconButton, MagneticIconLink } from "@/components/magnetic-icon";
 import { ThemeModeToggle } from "@/components/theme-mode-toggle";
-import { cn } from "@/lib/utils";
 
+/* ── Reusable toggle row ─────────────────────────────────────────── */
+function ToggleRow({
+  label,
+  description,
+  enabled,
+  onToggle,
+  icon,
+}: {
+  label: string;
+  description?: string;
+  enabled: boolean;
+  onToggle: () => void;
+  icon: React.ReactNode;
+}) {
+  return (
+    <button
+      onClick={onToggle}
+      className="flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-white/[0.04] group"
+    >
+      <div className="flex items-center gap-3">
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-colors ${
+          enabled
+            ? "border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]"
+            : "border-white/10 bg-white/[0.04] text-slate-500"
+        }`}>
+          {icon}
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold" style={{ color: '#ffffff' }}>{label}</p>
+          {description && <p className="text-[11px] leading-tight mt-0.5" style={{ color: 'rgba(100,116,139,1)' }}>{description}</p>}
+        </div>
+      </div>
+      {/* Toggle pill */}
+      <span
+        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+          enabled ? "bg-[color:var(--shell-accent)]" : "bg-white/15"
+        }`}
+      >
+        <span
+          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-200 ${
+            enabled ? "translate-x-[18px]" : "translate-x-[3px]"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="px-1 pt-1 pb-1 text-[10px] font-black uppercase tracking-[0.22em]" style={{ color: 'rgba(100,116,139,1)' }}>
+      {children}
+    </p>
+  );
+}
+
+/* ── Main component ──────────────────────────────────────────────── */
 export function NavbarControls({
   initialMode,
   showAdminLink,
@@ -17,65 +73,59 @@ export function NavbarControls({
   const [pinned, setPinned] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [fullWidth, setFullWidth] = useState(false);
+  const [tocEnabled, setTocEnabled] = useState(true);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("sky-navbar-pinned");
-    if (stored !== null) {
-      const isPinned = stored === "true";
-      setPinned(isPinned);
-      document.documentElement.dataset.navPinned = String(isPinned);
-    } else {
-      setPinned(true);
-      document.documentElement.dataset.navPinned = "true";
+    const isPinned = stored === null ? true : stored === "true";
+    setPinned(isPinned);
+    document.documentElement.dataset.navPinned = String(isPinned);
+
+    const storedFW = window.localStorage.getItem("sky-full-width");
+    if (storedFW !== null) {
+      const isFW = storedFW === "true";
+      setFullWidth(isFW);
+      document.documentElement.dataset.fullWidth = String(isFW);
     }
 
-    const storedFullWidth = window.localStorage.getItem("sky-full-width");
-    if (storedFullWidth !== null) {
-      const isFullWidth = storedFullWidth === "true";
-      setFullWidth(isFullWidth);
-      document.documentElement.dataset.fullWidth = String(isFullWidth);
-    }
+    const storedToc = window.localStorage.getItem("sky-toc-enabled");
+    const isToc = storedToc === null ? true : storedToc === "true";
+    setTocEnabled(isToc);
+    document.documentElement.dataset.tocEnabled = String(isToc);
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuOpen && !(event.target as Element).closest('.relative')) {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuOpen && !(e.target as Element).closest("[data-settings-panel]")) {
         setMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [menuOpen]);
 
-  function togglePinned() {
-    const next = !pinned;
-    setPinned(next);
-    window.localStorage.setItem("sky-navbar-pinned", String(next));
-    document.documentElement.dataset.navPinned = String(next);
-    setMenuOpen(false);
-  }
-
-  function toggleFullWidth() {
-    const next = !fullWidth;
-    setFullWidth(next);
-    window.localStorage.setItem("sky-full-width", String(next));
-    document.documentElement.dataset.fullWidth = String(next);
-    setMenuOpen(false);
+  function toggle(key: string, current: boolean, setter: (v: boolean) => void, dataAttr: string) {
+    const next = !current;
+    setter(next);
+    window.localStorage.setItem(key, String(next));
+    document.documentElement.dataset[dataAttr] = String(next);
   }
 
   function resetSettings() {
     setPinned(true);
     setFullWidth(false);
+    setTocEnabled(true);
     window.localStorage.setItem("sky-navbar-pinned", "true");
     window.localStorage.setItem("sky-full-width", "false");
+    window.localStorage.setItem("sky-toc-enabled", "true");
     document.documentElement.dataset.navPinned = "true";
     document.documentElement.dataset.fullWidth = "false";
-    setMenuOpen(false);
+    document.documentElement.dataset.tocEnabled = "true";
   }
 
   return (
     <div className="nav-actions" aria-label="Site actions">
-      <div className="relative">
+      <div className="relative" data-settings-panel>
         <MagneticIconButton
           onClick={() => setMenuOpen(!menuOpen)}
           className={menuOpen ? "site-action-active" : ""}
@@ -84,64 +134,79 @@ export function NavbarControls({
         >
           <Settings size={18} strokeWidth={2.25} aria-hidden="true" />
         </MagneticIconButton>
+
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              initial={{ opacity: 0, y: -8, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full right-0 mt-2 w-48 rounded-md bg-[color:var(--shell-header)] border border-white/10 shadow-lg z-50"
+              exit={{ opacity: 0, y: -8, scale: 0.96 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute top-full right-0 mt-3 w-72 z-50 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0f0c1a] shadow-2xl backdrop-blur-2xl mode-dark"
             >
-              <ul className="p-2 space-y-1">
-                <li>
-                  <button
-                    onClick={togglePinned}
-                    className={cn(
-                      "flex items-center w-full p-2 rounded-md text-left hover:bg-white/10 transition-colors",
-                      pinned ? "bg-white/10" : ""
-                    )}
-                    aria-label={pinned ? "Unpin navbar" : "Pin navbar"}
-                    title={pinned ? "Unpin navbar" : "Pin navbar"}
-                  >
-                    {pinned ? (
-                      <PinOff size={18} strokeWidth={2.25} aria-hidden="true" />
-                    ) : (
-                      <Pin size={18} strokeWidth={2.25} aria-hidden="true" />
-                    )}
-                    <span className="ml-2">{pinned ? "Unpin navbar" : "Pin navbar"}</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={toggleFullWidth}
-                    className={cn(
-                      "flex items-center w-full p-2 rounded-md text-left hover:bg-white/10 transition-colors",
-                      fullWidth ? "bg-white/10" : ""
-                    )}
-                    aria-label={fullWidth ? "Contained width" : "Full width"}
-                    title={fullWidth ? "Contained width" : "Full width"}
-                  >
-                    {fullWidth ? (
-                      <Minimize size={18} strokeWidth={2.25} aria-hidden="true" />
-                    ) : (
-                      <Maximize size={18} strokeWidth={2.25} aria-hidden="true" />
-                    )}
-                    <span className="ml-2">{fullWidth ? "Contained width" : "Full width"}</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={resetSettings}
-                    className="flex items-center w-full p-2 rounded-md text-left hover:bg-white/10 transition-colors"
-                    aria-label="Reset settings"
-                    title="Reset settings"
-                  >
-                    <RotateCcw size={18} strokeWidth={2.25} aria-hidden="true" />
-                    <span className="ml-2">Reset settings</span>
-                  </button>
-                </li>
-              </ul>
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
+                <div className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
+                    <Settings size={13} />
+                  </span>
+                <p className="text-sm font-black" style={{ color: '#ffffff' }}>Display Settings</p>
+                </div>
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  className="grid h-6 w-6 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 hover:text-white"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+
+              {/* Settings body */}
+              <div className="p-3 space-y-1" style={{ color: '#ffffff' }}>
+
+                {/* ── Navigation ── */}
+                <SectionLabel>Navigation</SectionLabel>
+                <ToggleRow
+                  label="Pin Navbar"
+                  description="Keep navbar always visible while scrolling"
+                  enabled={pinned}
+                  onToggle={() => toggle("sky-navbar-pinned", pinned, setPinned, "navPinned")}
+                  icon={<Pin size={14} />}
+                />
+
+                {/* ── Layout ── */}
+                <SectionLabel>Layout</SectionLabel>
+                <ToggleRow
+                  label="Full Width"
+                  description="Expand content to fill the full viewport"
+                  enabled={fullWidth}
+                  onToggle={() => toggle("sky-full-width", fullWidth, setFullWidth, "fullWidth")}
+                  icon={fullWidth ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                />
+
+                {/* ── Reading ── */}
+                <SectionLabel>Reading</SectionLabel>
+                <ToggleRow
+                  label="Table of Contents"
+                  description="Show floating TOC on articles & case studies"
+                  enabled={tocEnabled}
+                  onToggle={() => toggle("sky-toc-enabled", tocEnabled, setTocEnabled, "tocEnabled")}
+                  icon={<BookMarked size={14} />}
+                />
+
+              </div>
+
+              {/* Footer */}
+              <div className="border-t border-white/[0.07] px-5 py-3 flex items-center justify-between">
+                <p className="text-[11px]" style={{ color: 'rgba(100,116,139,1)' }}>Saved to your browser</p>
+                <button
+                  onClick={resetSettings}
+                  className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition hover:bg-white/[0.06]"
+                  style={{ color: 'rgba(148,163,184,1)' }}
+                >
+                  <RotateCcw size={11} />
+                  Reset
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -149,7 +214,11 @@ export function NavbarControls({
 
       <ThemeModeToggle initialMode={initialMode} />
 
-      <MagneticIconLink href={showAdminLink ? "/admin" : "/login"} ariaLabel={showAdminLink ? "Open admin dashboard" : "Login"} title={showAdminLink ? "Admin" : "Login"}>
+      <MagneticIconLink
+        href={showAdminLink ? "/admin" : "/login"}
+        ariaLabel={showAdminLink ? "Open admin dashboard" : "Login"}
+        title={showAdminLink ? "Admin" : "Login"}
+      >
         <UserRound size={18} strokeWidth={2.25} aria-hidden="true" />
       </MagneticIconLink>
     </div>

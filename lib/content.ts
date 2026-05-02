@@ -44,6 +44,7 @@ export type SiteConfig = {
   cardStyle: CardStyle;
   animationLevel: AnimationLevel;
   showAdminLink: boolean;
+  showToc: boolean;
   routeThemes: Record<RouteThemeKey, SiteThemeName>;
   icons: SiteIconConfig;
 };
@@ -59,6 +60,7 @@ export const defaultSiteConfig: SiteConfig = {
   cardStyle: "glass",
   animationLevel: "rich",
   showAdminLink: true,
+  showToc: true,
   routeThemes: {
     home: "fiesta",
     projects: "doodle",

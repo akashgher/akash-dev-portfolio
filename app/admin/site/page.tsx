@@ -59,6 +59,7 @@ async function saveSiteConfig(formData: FormData) {
     cardStyle: String(formData.get("cardStyle") || "glass") as CardStyle,
     animationLevel: String(formData.get("animationLevel") || "rich") as AnimationLevel,
     showAdminLink: formData.get("showAdminLink") === "on",
+    showToc: formData.get("showToc") === "on",
     routeThemes,
     icons: {
       navbar: {
@@ -143,6 +144,10 @@ export default async function SiteAdministrationPage() {
               <label className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm font-semibold text-slate-200">
                 <input name="showAdminLink" type="checkbox" defaultChecked={config.showAdminLink} className="h-4 w-4" />
                 Show Admin link in navbar
+              </label>
+              <label className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm font-semibold text-slate-200">
+                <input name="showToc" type="checkbox" defaultChecked={config.showToc} className="h-4 w-4" />
+                Show Table of Contents on articles
               </label>
             </div>
 
