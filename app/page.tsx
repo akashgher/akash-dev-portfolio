@@ -72,22 +72,27 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {featuredCaseStudies.map((casestudy, index) => (
-            <Link href={`/casestudies/${casestudy.slug}`} key={casestudy.slug} className={index === 0 ? "lg:col-span-2" : ""}>
-              <Card className="group h-full overflow-hidden p-0">
-                <DemoImage src={casestudy.frontmatter.coverImage} alt={casestudy.frontmatter.title} label={casestudy.frontmatter.discipline || "Case study"} className="aspect-[16/9] border-b border-white/10" />
-                <div className="p-6">
-                  <p className="text-sm font-black text-orbit">{casestudy.frontmatter.impact || "Production-ready interactive experience"}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {(casestudy.frontmatter.techStack || []).slice(0, 4).map((tech) => <Badge key={tech}>{tech}</Badge>)}
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {featuredCaseStudies.map((casestudy, index) => {
+            const isFeatured = index === 0;
+            return (
+              <Link href={`/casestudies/${casestudy.slug}`} key={casestudy.slug} className={isFeatured ? "lg:col-span-2" : ""}>
+                <Card className="group relative h-full overflow-hidden p-0 transition-all duration-500 hover:ring-2 hover:ring-orbit/40 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orbit/20">
+                  <div className={isFeatured ? "grid gap-0 lg:grid-cols-[1.1fr_1fr] h-full" : "flex flex-col h-full"}>
+                    <DemoImage src={casestudy.frontmatter.coverImage} alt={casestudy.frontmatter.title} label={casestudy.frontmatter.discipline || "Case study"} className={`border-b border-white/10 ${isFeatured ? 'h-64 lg:h-full lg:border-b-0 lg:border-r min-h-[300px]' : 'aspect-[16/9] shrink-0'}`} />
+                    <div className={`p-8 sm:p-10 flex flex-col justify-center ${!isFeatured ? "flex-grow" : ""}`}>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-orbit/90">{casestudy.frontmatter.impact || "Production-ready interactive experience"}</p>
+                      <h3 className="mt-4 text-3xl font-black tracking-tight text-white transition-colors group-hover:text-orbit">{casestudy.frontmatter.title}</h3>
+                      <p className="mt-4 text-pretty leading-relaxed text-slate-300">{casestudy.frontmatter.summary}</p>
+                      <div className="mt-8 flex flex-wrap gap-2">
+                        {(casestudy.frontmatter.techStack || []).slice(0, 4).map((tech) => <Badge key={tech} className="bg-white/5 hover:bg-white/10 border-white/10 text-slate-200 transition-colors">{tech}</Badge>)}
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="mt-5 text-2xl font-black tracking-tight text-white group-hover:text-orbit">{casestudy.frontmatter.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-200/80">{casestudy.frontmatter.summary}</p>
-                </div>
-              </Card>
-            </Link>
-          ))}
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

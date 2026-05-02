@@ -25,6 +25,7 @@ export type SiteIconConfig = {
     style: IconStyle;
     homeCards: boolean;
     projectCards: boolean;
+    casestudiesCards: boolean;
     blogCards: boolean;
     storeCards: boolean;
     labsCards: boolean;

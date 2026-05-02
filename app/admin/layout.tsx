@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft, Home } from "lucide-react";
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
@@ -39,6 +40,14 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           ))}
         </nav>
 
+        <Link
+          href="/"
+          className="mt-6 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-electric/40 hover:bg-electric/10 hover:text-electric"
+        >
+          <ArrowLeft size={15} />
+          Back to Homepage
+        </Link>
+
         <div className="absolute bottom-6 left-6 right-6 rounded-3xl border border-white/10 bg-white/[0.035] p-4 text-xs leading-5 text-slate-500">
           Content is stored in local files. Best for development and Git-based publishing.
         </div>
@@ -47,9 +56,18 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <main className="md:pl-72">
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#05070d]/75 px-6 py-4 backdrop-blur-2xl">
           <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.32em] text-electric">Admin dashboard</p>
-              <h2 className="mt-1 text-xl font-black text-white">File-based content manager</h2>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:border-electric/40 hover:bg-electric/10 hover:text-electric md:hidden"
+                title="Back to Homepage"
+              >
+                <Home size={16} />
+              </Link>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.32em] text-electric">Admin dashboard</p>
+                <h2 className="mt-1 text-xl font-black text-white">File-based content manager</h2>
+              </div>
             </div>
             <form
               action={async () => {

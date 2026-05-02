@@ -78,10 +78,10 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
             </div>
             <div className="site-search-results">
               {results.length ? (
-                results.map((item) => {
+                results.map((item, index) => {
                   const Icon = typeMeta[item.type].icon;
                   return (
-                    <Link key={`${item.type}-${item.href}`} href={item.href} className="site-search-result">
+                    <Link key={`${item.type}-${item.href}-${index}`} href={item.href} className="site-search-result">
                       <span className={cn("site-search-result-icon", `site-search-result-icon-${item.type}`)}>
                         <Icon size={15} aria-hidden="true" />
                       </span>

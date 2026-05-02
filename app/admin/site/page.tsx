@@ -71,6 +71,7 @@ async function saveSiteConfig(formData: FormData) {
         style: iconStyleOptions.includes(sectionIconStyle) ? sectionIconStyle : defaultSiteConfig.icons.sections.style,
         homeCards: formData.get("homeCardIcons") === "on",
         projectCards: formData.get("projectCardIcons") === "on",
+        casestudiesCards: formData.get("casestudiesCardIcons") === "on",
         blogCards: formData.get("blogCardIcons") === "on",
         storeCards: formData.get("storeCardIcons") === "on",
         labsCards: formData.get("labsCardIcons") === "on",
@@ -192,6 +193,7 @@ export default async function SiteAdministrationPage() {
           <div className="grid gap-3 md:grid-cols-3">
             <CheckField name="homeCardIcons" label="Home cards" checked={config.icons.sections.homeCards} />
             <CheckField name="projectCardIcons" label="Project cards" checked={config.icons.sections.projectCards} />
+            <CheckField name="casestudiesCardIcons" label="Case study cards" checked={config.icons.sections.casestudiesCards} />
             <CheckField name="blogCardIcons" label="Blog cards" checked={config.icons.sections.blogCards} />
             <CheckField name="storeCardIcons" label="Store cards" checked={config.icons.sections.storeCards} />
             <CheckField name="labsCardIcons" label="Labs cards" checked={config.icons.sections.labsCards} />

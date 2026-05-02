@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
@@ -27,13 +30,20 @@ export function Card({ className = "", ...props }: HTMLAttributes<HTMLDivElement
 }
 
 export function NavLink({ href, children, icon }: { href: string; children: ReactNode; icon?: ReactNode }) {
+  const pathname = usePathname();
+  const isActive = href === "/" ? pathname === "/" : pathname?.startsWith(href);
+
   return (
     <Link
-      className="nav-link"
+      className={cn(
+        "nav-link",
+        isActive && "nav-link-active"
+      )}
       href={href}
+      title={typeof children === "string" ? children : undefined}
     >
       {icon}
-      <span>{children}</span>
+      <span className={icon ? "hidden lg:inline" : ""}>{children}</span>
     </Link>
   );
 }
