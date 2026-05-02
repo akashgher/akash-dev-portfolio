@@ -38,26 +38,25 @@ export default async function StorePage() {
           {categories.map((category) => <Badge key={category}>{category}</Badge>)}
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <Link key={product.slug} href={`/store/product/${product.slug}`}>
-              <Card className="group h-full overflow-hidden p-0">
-                <DemoImage src={product.previewImages?.[0]} alt={product.title} label={product.category[0]} className="aspect-[4/3] border-b border-white/10" />
+              <Card className="group h-full overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1.5 hover:border-orbit/40 hover:shadow-glow">
+                <DemoImage src={product.previewImages?.[0]} alt={product.title} label={product.category[0]} className="aspect-video border-b border-white/10" />
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-4">
-                    <h2 className="text-xl font-black text-white group-hover:text-electric">{product.title}</h2>
-                    {siteConfig.icons.sections.enabled && siteConfig.icons.sections.storeCards ? (
-                      <div className="grid h-10 w-10 place-items-center rounded-2xl border border-electric/25 bg-electric/10 text-electric">
-                        <ShoppingBag size={17} />
-                      </div>
-                    ) : (
-                      <ArrowUpRight className="text-slate-500 transition group-hover:text-electric" />
-                    )}
+                    <h2 className="text-xl font-black leading-tight text-white group-hover:text-orbit">{product.title}</h2>
+                    <ArrowUpRight className="shrink-0 text-slate-500 transition group-hover:text-orbit" />
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-slate-200/80">{product.shortDesc}</p>
-                  <div className="mt-6 flex items-end justify-between gap-4">
-                    <p className="text-2xl font-black text-orbit">{money(product.priceCents, product.currency)}</p>
-                    <p className="text-xs uppercase tracking-[0.22em] text-slate-400">{product.difficulty || "ready"}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400 line-clamp-2">{product.shortDesc}</p>
+                  <div className="mt-6 flex items-center justify-between border-t border-white/5 pt-5">
+                    <div className="flex flex-col">
+                      <span className="text-[10px] uppercase tracking-widest text-slate-500 mb-1">Starting at</span>
+                      <p className="text-3xl font-black text-orbit">{money(product.priceCents, product.currency)}</p>
+                    </div>
+                    <Badge className="bg-orbit/10 text-orbit border-orbit/20 uppercase tracking-widest text-[10px] px-3 py-1">
+                      {product.difficulty || "Premium"}
+                    </Badge>
                   </div>
                 </div>
               </Card>

@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
-import { Box, Check, Download, FileArchive } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Box, Check, Download, FileArchive } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
 import { Badge, Card, Eyebrow } from "@/components/ui";
 import { getAllProducts, getProductBySlug } from "@/lib/content";
 import { money } from "@/lib/utils";
+import { RecommendedProducts } from "@/components/recommended-products";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -18,7 +20,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <SiteShell routeKey="store">
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:py-24 lg:grid-cols-[1.05fr_.95fr]">
+      <div className="mx-auto max-w-7xl px-6 pt-20">
+        <Link
+          href="/store"
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 backdrop-blur transition hover:border-[#ffcf70]/40 hover:bg-[#ffcf70]/10 hover:text-[#ffcf70] no-print"
+        >
+          <ArrowLeft size={14} />
+          Back to Store
+        </Link>
+      </div>
+      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-[1.05fr_.95fr]">
         <div>
           <div className="overflow-hidden rounded-[2.25rem] border border-white/10 shadow-glow">
             <DemoImage src={product.previewImages?.[0]} alt={product.title} tone="default" label={product.category[0]} className="min-h-[500px]" />
@@ -120,6 +131,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {(product.compatibleWith || ["Unity", "Unreal", "Blender"]).map((tool) => <Badge key={tool}>{tool}</Badge>)}
           </div>
         </Card>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-24">
+        <RecommendedProducts currentSlug={slug} />
       </section>
     </SiteShell>
   );
