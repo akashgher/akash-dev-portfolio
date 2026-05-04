@@ -8,7 +8,7 @@ export default async function StudioPage() {
 
   return (
     <SiteShell routeKey="studio">
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:py-24 lg:grid-cols-[0.95fr_1.05fr]">
+      <section className="site-container grid gap-10 px-6 py-20 md:py-24 lg:grid-cols-[0.95fr_1.05fr]">
         <div>
           <Eyebrow>studio.sky.in</Eyebrow>
           <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">A small creative technology studio for browser games, launch visuals, and playful digital products.</h1>
@@ -50,7 +50,7 @@ export default async function StudioPage() {
         </Card>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow className="text-laser">Services</Eyebrow>
@@ -73,7 +73,7 @@ export default async function StudioPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <Card className="p-0">
           <div className="border-b border-white/10 p-7">
             <Eyebrow className="text-electric">Client notes</Eyebrow>

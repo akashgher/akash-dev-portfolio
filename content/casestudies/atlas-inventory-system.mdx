@@ -1,51 +1,67 @@
 ---
-title: "Atlas Inventory System"
-slug: "atlas-inventory-system"
-summary: "A data-driven inventory and equipment UI prototype for RPG and extraction-game workflows."
-coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80"
-client: "Toolkit Concept"
-role: "System Architect / UI Developer"
-year: "2026"
-discipline: "Tooling prototype"
-impact: "Mapped a scalable inventory model with drag states, item metadata, rarity rules, and responsive UI patterns."
+title: "Next.js Multi-Tenant SaaS Portal"
+slug: "nextjs-multitenant-saas"
+summary: "A white-label SaaS portal with per-tenant subdomains, isolated data scopes, custom branding, and a shared Next.js codebase — serving 12 enterprise clients from a single deployment."
+coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80"
+client: "HR Software Startup"
+role: "Lead Full-Stack Engineer"
+year: "2025"
+discipline: "React Web Application"
+impact: "Onboarded 12 enterprise clients with fully isolated data and custom branding from a single Next.js codebase and deployment."
 techStack:
+  - Next.js 15
   - TypeScript
-  - React
-  - Zustand
-  - Zod
-  - Tailwind CSS
+  - Prisma
+  - PostgreSQL
+  - NextAuth v5
 tags:
-  - Tools
-  - Inventory
-  - UX
+  - SaaS
+  - Multi-Tenant
+  - Next.js
 metrics:
-  - label: Item types
-    value: "16"
-  - label: UI states
-    value: "35"
-  - label: Data model
-    value: "Typed"
+  - label: Enterprise tenants
+    value: "12 active"
+  - label: Codebase split
+    value: "Single repo"
+  - label: Brand configs
+    value: "Per-tenant JSON"
 status: "published"
-publishedAt: "2026-03-27"
+publishedAt: "2025-12-10"
 featured: false
 ---
 
-## Challenge
+## The Architecture Challenge
 
-Inventory interfaces fail when the data model and interaction model are designed separately. Atlas Inventory System starts with the object model first, then builds UI around those constraints.
+The client needed a single platform that could serve multiple enterprise customers, each with their own subdomain (`acme.platform.com`), isolated employee data, custom logo/colors, and separate billing — without maintaining separate codebases per client.
 
-## Data structure
+## Tenant Resolution via Middleware
 
-The prototype uses typed item definitions for rarity, stack size, equipment slot, tags, sell value, and contextual actions. This makes the UI predictable and reduces special cases.
+Tenant identity is resolved in Next.js middleware before any page renders. The middleware reads the subdomain from the `Host` header, looks up the tenant record in a lightweight edge-compatible cache (Upstash Redis), and attaches the tenant context to request headers.
 
-## Interaction design
+All downstream Server Components and API routes read tenant context from headers — there is no client-side tenant state.
 
-Drag states are treated as first-class UI states. The interface supports hover inspection, quick equip, invalid slot feedback, contextual actions, and compact comparison cards.
+## Data Isolation
 
-## Why it matters
+All database queries are scoped by `tenantId` using a Prisma middleware extension. The extension automatically injects `where: { tenantId: ctx.tenantId }` into every `findMany`, `findFirst`, and `update` call. Forgetting to add `tenantId` to a query is impossible by design.
 
-A strong inventory system is not only a screen. It is a content pipeline. Designers need confidence that new items can be added without breaking layout, readability, or equipment rules.
+## Per-Tenant Branding
+
+Each tenant has a `BrandConfig` JSON record stored in the database:
+
+```json
+{
+  "primaryColor": "#4f46e5",
+  "logoUrl": "https://cdn.../acme-logo.svg",
+  "fontFamily": "Inter"
+}
+```
+
+The config is injected as CSS custom properties in the root layout's `<style>` tag on every server render. Zero client-side flicker. Zero JavaScript required for brand application.
+
+## Auth & Roles
+
+NextAuth v5 with a custom credentials provider handles authentication. JWT tokens include `tenantId` and `role` claims. A middleware guard checks both claims on every protected route — cross-tenant data access is blocked at the network edge before any business logic runs.
 
 ## Result
 
-This project is ideal as a portfolio proof of systems thinking because it combines technical architecture with player-facing UX craft.
+12 enterprise clients run on a single deployment. Adding a new tenant takes under 10 minutes — create a database record, set the subdomain DNS, done.

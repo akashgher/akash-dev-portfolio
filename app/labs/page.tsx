@@ -67,7 +67,7 @@ export default async function LabsPage() {
 
   return (
     <SiteShell routeKey="labs">
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+      <section className="site-container px-6 py-20 md:py-24">
         <div className="grid gap-8 lg:grid-cols-[1fr_.95fr] lg:items-end">
           <div>
             <Eyebrow className="text-[#7fd4ff]">Physics playground / labs.sky.in</Eyebrow>
@@ -117,7 +117,7 @@ export default async function LabsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <Eyebrow className="text-[#bca8ff]">Live interaction system</Eyebrow>
@@ -134,7 +134,7 @@ export default async function LabsPage() {
       </section>
 
       {featured ? (
-        <section className="mx-auto max-w-7xl px-6 pb-24">
+        <section className="site-container px-6 pb-24">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
               <Eyebrow className="text-[#bca8ff]">Featured simulation</Eyebrow>
@@ -175,7 +175,7 @@ export default async function LabsPage() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <Eyebrow className="text-[#7fd4ff]">Experiment gallery</Eyebrow>
@@ -219,7 +219,7 @@ export default async function LabsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="mb-8">
           <Eyebrow className="text-[#79e5c3]">Theory modules</Eyebrow>
           <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] text-white md:text-6xl">
@@ -237,7 +237,7 @@ export default async function LabsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <Card className="p-8 md:p-10">
           <Eyebrow className="text-[#ffcf70]">Lexicon cloud</Eyebrow>
           <h2 className="mt-4 max-w-3xl text-4xl font-black tracking-[-0.05em] text-white md:text-5xl">

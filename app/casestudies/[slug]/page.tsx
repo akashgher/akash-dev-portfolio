@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
 import { Badge, Card, Eyebrow } from "@/components/ui";
+import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
@@ -38,6 +39,14 @@ const mdxComponents = {
     const id = slugify(typeof children === "string" ? children : "");
     return <h4 id={id}>{children}</h4>;
   },
+  pre: ({ children }: { children?: React.ReactNode }) => {
+    const codeElement = (children as any)?.props;
+    return (
+      <CodeBlock className={codeElement?.className}>
+        {codeElement?.children}
+      </CodeBlock>
+    );
+  },
 };
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,7 +61,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <SiteShell routeKey="casestudies">
-      <article className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+      <article className="site-container px-6 pt-10 pb-20 relative">
         <Link
           href="/casestudies"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 backdrop-blur transition hover:border-[color:var(--shell-accent-soft)] hover:bg-[color:var(--shell-accent-bg)] hover:text-[color:var(--shell-accent)] mb-8 no-print"
@@ -73,9 +82,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   {time} min read
                 </Badge>
                 {(project.frontmatter.tags || []).map((tag) => (
-                  <Badge key={tag} className="bg-white/[0.04] text-slate-400 uppercase tracking-wider text-[10px]">
-                    {tag}
-                  </Badge>
+                  <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
+                    <Badge className="bg-white/[0.04] text-slate-400 uppercase tracking-wider text-[10px] hover:bg-[#ff7edb] hover:text-white transition-all cursor-pointer">
+                      {tag}
+                    </Badge>
+                  </Link>
                 ))}
               </div>
               <ArticleActions title={project.frontmatter.title} />
@@ -84,7 +95,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p className="mt-8 max-w-3xl text-pretty text-xl leading-9 text-slate-200/80">{project.frontmatter.summary}</p>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              {(project.frontmatter.techStack || []).map((tech) => <Badge key={tech}>{tech}</Badge>)}
+              {(project.frontmatter.techStack || []).map((tech) => (
+                <Link key={tech} href={`/tags/${encodeURIComponent(tech)}`}>
+                  <Badge className="hover:bg-[#ff7edb] hover:text-white transition-all cursor-pointer">{tech}</Badge>
+                </Link>
+              ))}
             </div>
           </div>
 

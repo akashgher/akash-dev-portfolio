@@ -1,57 +1,67 @@
 {
-  "id": "arcade-fiesta-props-pack",
-  "title": "Arcade Fiesta Props Pack",
-  "slug": "arcade-fiesta-props-pack",
-  "headline": "Bright props for browser games and playful worlds.",
-  "shortDesc": "Booths, banners, signs, kiosks, confetti cannons, crates, and decorative set pieces for colorful arcade or festival scenes.",
-  "description": "A cheerful environment pack designed for stylized HTML5 games, event microsites, and playful storefront mockups. Includes signage, kiosks, props, decorative accents, and modular detail pieces with a more vibrant visual tone.",
+  "id": "react-portfolio-template-pack",
+  "title": "React Portfolio Template Pack",
+  "slug": "react-portfolio-template-pack",
+  "headline": "Three distinct, production-ready Next.js portfolio templates for developers, designers, and agencies.",
+  "shortDesc": "Dark glass, minimal light, and neon-arcade themes — each fully functional with MDX blog, project pages, and contact form.",
+  "description": "Stop building your portfolio from scratch. This pack includes three carefully crafted Next.js 15 portfolio templates. Each theme is a complete, deployable site: dark glassmorphism, minimal whitespace, and a vibrant neon arcade style. All share the same MDX + JSON content system so you only learn the structure once.",
   "category": [
-    "3D Assets",
-    "Arcade",
-    "Environment"
+    "Templates",
+    "Next.js",
+    "Portfolio"
   ],
-  "priceCents": 2900,
+  "priceCents": 3900,
   "currency": "usd",
   "previewImages": [
-    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80",
-    "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80"
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80"
   ],
-  "previewVideo": "/previews/arcade-fiesta-props-demo.mp4",
-  "modelPreviewUrl": "/models/arcade-fiesta-props-preview.glb",
+  "previewVideo": "/previews/portfolio-template-demo.mp4",
+  "modelPreviewUrl": "",
   "licenseTiers": [
     {
       "name": "Personal",
-      "priceCents": 2900,
-      "terms": "Single creator use"
+      "priceCents": 3900,
+      "terms": "Use on one personal portfolio. No resale."
     },
     {
-      "name": "Commercial",
+      "name": "Developer",
       "priceCents": 7900,
-      "terms": "One shipped commercial product"
+      "terms": "Use for up to 5 client sites. No resale of the template itself."
+    },
+    {
+      "name": "Extended",
+      "priceCents": 14900,
+      "terms": "Unlimited client sites. May be used in SaaS products."
     }
   ],
-  "assetFileKey": "store-assets/arcade-fiesta-props-pack.zip",
-  "assetFileName": "arcade-fiesta-props-pack.zip",
+  "assetFileKey": "store-assets/react-portfolio-template-pack.zip",
+  "assetFileName": "react-portfolio-template-pack.zip",
   "status": "active",
   "featured": true,
-  "sortOrder": 1,
-  "stripePriceId": "price_demo_arcade_fiesta_props",
+  "sortOrder": 2,
+  "stripePriceId": "price_portfolio_template_pack",
   "features": [
-    "Festival props",
-    "Modular signage",
-    "Colorful kiosks",
-    "Ready for stylized lighting"
+    "3 complete themes: Glass Dark, Minimal, and Neon Arcade.",
+    "Next.js 15 App Router with TypeScript throughout.",
+    "MDX-powered blog and project case studies.",
+    "Framer Motion page transitions and scroll animations.",
+    "Functional contact form (Resend integration included).",
+    "SEO metadata, sitemap, and robots.txt pre-configured.",
+    "One-click deploy to Vercel."
   ],
   "filesIncluded": [
-    "FBX meshes",
-    "Texture set",
-    "Overview PDF"
+    "3 Next.js project folders",
+    "Shared component library",
+    "Content schema documentation",
+    "Deployment guide",
+    "License file"
   ],
   "compatibleWith": [
-    "Unity",
-    "Unreal",
-    "Blender"
+    "Next.js 14+",
+    "Vercel",
+    "Node.js 20+"
   ],
-  "version": "v1.2",
-  "difficulty": "easy"
+  "version": "v1.0",
+  "difficulty": "Beginner"
 }

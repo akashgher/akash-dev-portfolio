@@ -20,7 +20,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <SiteShell routeKey="store">
-      <div className="mx-auto max-w-7xl px-6 pt-20">
+      <div className="site-container px-6 pt-20">
         <Link
           href="/store"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 backdrop-blur transition hover:border-[#ffcf70]/40 hover:bg-[#ffcf70]/10 hover:text-[#ffcf70] no-print"
@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           Back to Store
         </Link>
       </div>
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-[1.05fr_.95fr]">
+      <section className="site-container grid gap-10 px-6 py-10 lg:grid-cols-[1.05fr_.95fr]">
         <div>
           <div className="overflow-hidden rounded-[2.25rem] border border-white/10 shadow-glow">
             <DemoImage src={product.previewImages?.[0]} alt={product.title} tone="default" label={product.category[0]} className="min-h-[500px]" />
@@ -115,7 +115,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-5 px-6 pb-24 md:grid-cols-2">
+      <section className="site-container grid gap-5 px-6 pb-24 md:grid-cols-2">
         <Card>
           <div className="flex items-center gap-3">
             <FileArchive className="text-laser" />
@@ -133,7 +133,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </Card>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 py-20 md:py-24">
         <RecommendedProducts currentSlug={slug} />
       </section>
     </SiteShell>

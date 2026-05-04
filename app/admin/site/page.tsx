@@ -133,7 +133,7 @@ export default async function SiteAdministrationPage() {
                 <Select name="navStyle" defaultValue={config.navStyle} options={["pill", "minimal", "boxed"]} />
               </Field>
               <Field label="Container width">
-                <Select name="containerWidth" defaultValue={config.containerWidth} options={["standard", "wide", "ultra"]} />
+                <Select name="containerWidth" defaultValue={config.containerWidth} options={["standard", "wide", "ultra", "full"]} />
               </Field>
               <Field label="Card style">
                 <Select name="cardStyle" defaultValue={config.cardStyle} options={["glass", "minimal", "solid"]} />

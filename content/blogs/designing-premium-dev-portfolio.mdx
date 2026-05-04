@@ -1,40 +1,40 @@
 ---
-title: "Designing a Premium Creative Developer Portfolio"
-slug: "designing-premium-dev-portfolio"
-summary: "A portfolio should prove taste, technical judgment, and product thinking in the first thirty seconds."
+title: "Optimizing PixiJS Rendering for Mobile Web"
+slug: "optimizing-pixijs-mobile"
+summary: "Maintaining a solid 60fps on mobile browsers requires careful asset management and batching strategies."
 coverImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80"
-excerpt: "A strong developer portfolio is not only a list of projects. It is a product experience."
+excerpt: "Performance on mobile web is won or lost in the draw calls. Here is how I optimize my rendering pipelines."
 tags:
-  - Portfolio
-  - UI Design
-  - Creative Development
+  - PixiJS
+  - Performance
+  - WebGL
 status: "published"
 publishedAt: "2026-03-30"
 featured: false
 ---
 
-## First impression
+## The Performance Challenge
 
-A creative developer portfolio should make three things obvious quickly:
+Mobile browsers have limited memory and varying GPU capabilities. To deliver a console-quality experience in a browser, we need to be extremely efficient with how we send data to the GPU.
 
-1. the type of work you do
-2. the quality bar you care about
-3. the systems you can build
+## Texture Atlas Batching
 
-The homepage should not feel like a resume. It should feel like an interactive product with a point of view.
+The single most important optimization in PixiJS is minimizing draw calls. By combining individual sprites into a single texture atlas (spritesheet), PixiJS can batch thousands of sprites into a single draw call.
 
-## Show range with structure
+- Use tools like TexturePacker for automated atlas generation.
+- Group sprites by their blend modes to avoid batch breaks.
+- Keep atlas sizes within 2048x2048 for maximum compatibility.
 
-Range is good, but random variety feels unfocused. Group work into themes: game systems, UI systems, WebGL experiments, asset marketplace, and writing.
+## Particle Containers
 
-## Make the case studies useful
+For effects like explosions, rain, or bullets, use `PIXI.ParticleContainer`. It is significantly faster than a standard `PIXI.Container` because it makes assumptions about the sprites (no complex nesting, limited properties) to optimize the underlying WebGL buffers.
 
-A case study should explain the brief, the constraints, the system, the craft decisions, and the result. Screenshots are helpful, but reasoning builds trust.
+## Culling & Object Pooling
 
-## Add a business layer
+Don't let the GPU work on what the player can't see.
+- Implement simple frustum culling to skip rendering objects outside the viewport.
+- Use object pooling to avoid the garbage collection spikes caused by constant instantiation and destruction of game objects.
 
-A portfolio becomes more professional when it includes a studio page, clear services, lead capture, and a productized offer like asset packs.
+## Final Note
 
-## Final note
-
-The best portfolio design feels like evidence. Every page should show not only what you made, but how you think.
+Optimization is a process of measurement. Use the Chrome DevTools performance tab and PixiJS's built-in stats to find your bottlenecks before applying optimizations.

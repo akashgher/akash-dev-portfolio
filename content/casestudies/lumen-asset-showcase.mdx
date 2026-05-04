@@ -1,51 +1,59 @@
 ---
-title: "Lumen Asset Showcase"
-slug: "lumen-asset-showcase"
-summary: "A premium product-detail system for presenting 3D asset packs with license tiers, GLB previews, and purchase-ready metadata."
-coverImage: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=80"
-client: "Storefront Demo"
-role: "Full-stack UI Developer"
+title: "PixiJS Slot Bonus Round Engine"
+slug: "pixi-slot-bonus-engine"
+summary: "Engineering the high-stakes bonus round system for a live slot title — including a pick-em feature, a free-spin multiplier trail, and a wheel-of-fortune overlay, all driven by a reusable state machine."
+coverImage: "https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?auto=format&fit=crop&w=1600&q=80"
+client: "European Slots Studio"
+role: "Senior Game Developer"
 year: "2026"
-discipline: "Marketplace experience"
-impact: "Converted static asset listings into a polished product storytelling format for creators and studios."
+discipline: "HTML5 Game Development"
+impact: "Bonus round engagement time increased by 3× compared to the studio's previous simple free-spin implementation."
 techStack:
-  - Next.js
-  - MDX
-  - JSON
-  - Stripe
-  - AWS S3
+  - PixiJS v8
+  - TypeScript
+  - Spine
+  - GSAP
+  - XState
 tags:
-  - Marketplace
-  - Product UX
-  - Assets
+  - Slot Game
+  - Bonus Round
+  - State Machine
 metrics:
-  - label: Product sections
-    value: "7"
-  - label: License tiers
-    value: "3"
-  - label: DB required
-    value: "No"
+  - label: Bonus types
+    value: "3 distinct modes"
+  - label: Engagement uplift
+    value: "3× session time"
+  - label: Reusable states
+    value: "XState machines"
 status: "published"
-publishedAt: "2026-03-18"
+publishedAt: "2026-02-28"
 featured: false
 ---
 
-## Goal
+## The Challenge
 
-The goal of Lumen Asset Showcase was to make every store item feel like a premium product launch page instead of a simple grid card.
+The client's existing slot game had a simple free-spin bonus — the reels just spun 10 times for free. Player retention during bonus rounds was low, and the studio wanted something memorable and share-worthy.
 
-## Product story
+## Three Bonus Modes
 
-Each product page includes a hero preview, pricing block, features, licensing, files included, compatibility, and a secure asset key. This gives buyers enough confidence before checkout.
+I designed and built three distinct bonus systems, each sharable via the base game's trigger system:
 
-## File-based model
+### 1. Pick-Em Bonus
 
-The product data lives in JSON. This keeps the catalog portable and easy to review in Git. For a small store, this is faster than a full database and avoids ORM setup.
+A 3×3 grid of mystery items. Players click to reveal prizes — coin values, multipliers, or a "collect" symbol that ends the round. Built entirely in PixiJS with `InteractionManager` events. Items use Spine animations for idle shimmer, select, and reveal states.
 
-## Checkout and delivery
+### 2. Free Spin Multiplier Trail
 
-The route is designed for Stripe Checkout. After payment, orders can be checked before generating a signed download URL from S3 or Supabase Storage.
+A 5-stop trail displayed above the reels. Each free spin advances the player one step along the trail, increasing a persistent multiplier. The trail is a custom `PIXI.Graphics` path with animated fill using a masked gradient sprite.
+
+### 3. Wheel of Fortune Overlay
+
+A full-canvas spinning wheel overlay triggered as a super bonus. The wheel uses a physics-inspired deceleration curve driven by GSAP. The winning segment is determined server-side before the spin starts — the GSAP target rotation is calculated to land exactly on that segment.
+
+## State Machine Architecture
+
+All three bonus modes share a single `BonusStateMachine` built with **XState**. States include: `INTRO`, `PLAYER_TURN`, `AWAITING_SERVER`, `REVEAL`, `ADVANCE`, `OUTRO`. This eliminated the nested `if/else` logic that plagued the previous implementation and made adding new bonus types trivial.
 
 ## Result
 
-The showcase pattern can power a real marketplace with only a few production integrations added later.
+Average session length during the bonus round increased from 45 seconds to over 2 minutes. Social sharing of big-win screenshots increased noticeably within the first month of release.

@@ -8,14 +8,14 @@ import { ArrowRight, Code2, Gamepad2, Sparkles } from "lucide-react";
 const heroImage = "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80";
 
 const stats = [
-  ["20+", "playful prototypes"],
-  ["60 FPS", "interaction target"],
-  ["PixiJS", "friendly workflow"],
+  ["5+", "Years Experience"],
+  ["50+", "Live Projects"],
+  ["99.9%", "Client Satisfaction"],
 ];
 
 export function Hero() {
   return (
-    <section className="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-[1.05fr_.95fr] md:py-28">
+    <section className="relative site-container grid gap-10 px-6 py-20 md:grid-cols-[1.05fr_.95fr] md:py-28">
       <div className="relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 18 }}
@@ -31,7 +31,7 @@ export function Hero() {
           transition={{ delay: 0.08 }}
           className="mt-5 max-w-5xl text-balance text-5xl font-black tracking-[-0.065em] text-white md:text-7xl"
         >
-          I build vibrant browser games, juicy interfaces, and storefronts that feel playful and polished.
+          I build high-performance web apps and immersive HTML5 games that captivate players.
         </motion.h1>
 
         <motion.p
@@ -40,7 +40,7 @@ export function Hero() {
           transition={{ delay: 0.16 }}
           className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-slate-200"
         >
-          A colorful, file-based portfolio for an HTML5 and PixiJS game developer. Built with Next.js, MDX, JSON, motion-rich UI, and a more vibrant fiesta-inspired art direction.
+          Full-stack developer specializing in React, PixiJS, and WebGL. I focus on creating smooth 60 FPS interactive experiences, modular game systems, and robust frontend architectures for modern browsers.
         </motion.p>
 
         <motion.div
@@ -88,9 +88,9 @@ export function Hero() {
           </div>
 
           <div className="relative mt-20 grid gap-4">
-            <Feature icon={<Code2 size={18} />} title="Fast file-based workflow" text="MDX and JSON content, clean routes, and lightweight editing without database overhead." />
-            <Feature icon={<Gamepad2 size={18} />} title="Game-feel focused UI" text="Playful motion, readable feedback, juicy layout rhythm, and interaction-first presentation." />
-            <Feature icon={<Sparkles size={18} />} title="Bright creative direction" text="A warmer palette, arcade energy, and a more expressive visual language suited to HTML5 games." />
+            <Feature icon={<Code2 size={18} />} title="Scalable Web Architecture" text="Building robust, maintainable frontend systems using Next.js, TypeScript, and modern state management." />
+            <Feature icon={<Gamepad2 size={18} />} title="HTML5 Game Development" text="Specialized in PixiJS and Phaser for cross-platform browser games with smooth 60fps performance." />
+            <Feature icon={<Sparkles size={18} />} title="Interactive UI/UX" text="Creating high-fidelity interfaces with Framer Motion and GSAP for a premium user experience." />
           </div>
 
           <div className="absolute -bottom-16 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full border border-orbit/25 bg-orbit/10 blur-sm" />

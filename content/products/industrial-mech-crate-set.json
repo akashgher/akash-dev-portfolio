@@ -1,58 +1,68 @@
 {
-  "id": "industrial-mech-crate-set",
-  "title": "Industrial Mech Crate Set",
-  "slug": "industrial-mech-crate-set",
-  "headline": "Hard-surface storage props for hangars, workshops, and sci-fi outposts.",
-  "shortDesc": "A compact collection of crates, lockers, clamps, panels, and utility cases for industrial scene dressing.",
-  "description": "A hard-surface prop set with clean bevels, readable silhouettes, and flexible material IDs. Ideal for hangars, workshops, loading bays, and tactical sci-fi levels.",
+  "id": "react-saas-dashboard-template",
+  "title": "React SaaS Dashboard Template",
+  "slug": "react-saas-dashboard-template",
+  "headline": "A production-ready Next.js SaaS dashboard with auth, data tables, charts, and multi-tenant theming.",
+  "shortDesc": "Stop rebuilding the same dashboard boilerplate. Ship your next SaaS product on a proven, well-structured React foundation.",
+  "description": "A comprehensive SaaS dashboard starter built with Next.js 15 App Router, NextAuth v5, React Query, Recharts, and Shadcn UI. Includes everything a real SaaS product needs: authentication, role-based access, data tables with sorting and filtering, chart widgets, a settings panel, and a multi-tenant theming system.",
   "category": [
-    "3D Assets",
-    "Hard Surface",
-    "Props"
+    "Templates",
+    "React",
+    "SaaS"
   ],
-  "priceCents": 1400,
+  "priceCents": 5900,
   "currency": "usd",
   "previewImages": [
-    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80"
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80"
   ],
-  "previewVideo": "/previews/mech-crate-demo.mp4",
-  "modelPreviewUrl": "/models/mech-crate-preview.glb",
+  "previewVideo": "/previews/saas-dashboard-demo.mp4",
+  "modelPreviewUrl": "",
   "licenseTiers": [
     {
       "name": "Personal",
-      "priceCents": 1400,
-      "terms": "For personal and prototype use."
+      "priceCents": 5900,
+      "terms": "For one personal or freelance project."
     },
     {
-      "name": "Commercial",
-      "priceCents": 3900,
-      "terms": "For one commercial game, scene, or client project."
+      "name": "Developer",
+      "priceCents": 11900,
+      "terms": "For up to 5 client projects. No resale of the template."
+    },
+    {
+      "name": "Extended",
+      "priceCents": 24900,
+      "terms": "Unlimited projects. May be used as a SaaS product base."
     }
   ],
-  "assetFileKey": "store-assets/industrial-mech-crate-set.zip",
-  "assetFileName": "industrial-mech-crate-set.zip",
+  "assetFileKey": "store-assets/react-saas-dashboard-template.zip",
+  "assetFileName": "react-saas-dashboard-template.zip",
   "status": "active",
-  "featured": false,
-  "sortOrder": 6,
-  "stripePriceId": "price_demo_mech_crate",
+  "featured": true,
+  "sortOrder": 4,
+  "stripePriceId": "price_saas_dashboard_template",
   "features": [
-    "Low-noise industrial silhouettes for repeated placement.",
-    "Material IDs for quick color and wear variation.",
-    "GLB preview mesh included for storefront display.",
-    "Works well with sci-fi corridor and hangar kits."
+    "NextAuth v5 with credentials, Google, and GitHub providers.",
+    "Role-based access control (Admin, Manager, Viewer).",
+    "TanStack Table with server-side sorting, filtering, and pagination.",
+    "12 Recharts widgets: line, bar, area, pie, radial, and stat cards.",
+    "Multi-tenant theming via CSS custom properties.",
+    "Dark mode and light mode with system preference detection.",
+    "Stripe billing integration (subscription management page).",
+    "Full TypeScript, ESLint, and Prettier configuration."
   ],
   "filesIncluded": [
-    "FBX",
-    "OBJ",
-    "GLB preview",
-    "PNG textures"
+    "Next.js 15 project source",
+    "Prisma schema (PostgreSQL)",
+    "Docker Compose for local dev",
+    "Vercel deployment guide",
+    "Environment variable reference"
   ],
   "compatibleWith": [
-    "Unity",
-    "Unreal Engine",
-    "Blender",
-    "Godot"
+    "Next.js 14+",
+    "Vercel",
+    "PostgreSQL / Neon"
   ],
-  "version": "v1.0",
-  "difficulty": "Beginner"
+  "version": "v2.0",
+  "difficulty": "Intermediate"
 }

@@ -27,8 +27,12 @@ export function DemoImage({ src, alt, label, tone = "default", className = "", .
         />
       ) : null}
       <div className={cn("absolute inset-0 bg-gradient-to-t to-transparent", toneClassMap[tone])} />
+      
+      {/* Cinematic Vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_30%,rgba(0,0,0,0.5)_100%)] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+
       {label ? (
-        <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur">
+        <span className="absolute left-4 top-4 z-10 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur">
           {label}
         </span>
       ) : null}

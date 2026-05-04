@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Code2 } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { GalleryLightbox } from "@/components/gallery-lightbox";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
@@ -37,19 +37,18 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
           </div>
 
           {/* Hero Content Overlay */}
-          <div className="absolute inset-0 z-10 flex flex-col justify-between">
-            {/* Back button — top left */}
-            <div className="px-6 pt-8">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm font-semibold text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-black/50 hover:text-white no-print"
-              >
-                <ArrowLeft size={14} />
-                All Projects
-              </Link>
-            </div>
-            <div className="mx-auto w-full max-w-7xl px-6 pb-16">
+          <div className="absolute inset-0 z-10 flex flex-col justify-end">
+            <div className="site-container w-full px-6 pb-16">
               <div className="max-w-4xl relative">
+                {/* Back button — now above title */}
+                <Link
+                  href="/projects"
+                  className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm font-semibold text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-black/50 hover:text-white no-print"
+                >
+                  <ArrowLeft size={14} />
+                  All Projects
+                </Link>
+
                 <div className="absolute -left-6 -top-6 h-4 w-4 border-l-2 border-t-2 border-electric/60" />
                 <Eyebrow className="mb-4 text-electric font-mono text-xs uppercase tracking-widest drop-shadow-md">
                   Project Feature
@@ -64,9 +63,11 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
                 {project.tags && project.tags.length > 0 && (
                   <div className="mt-8 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <Badge key={tag} className="bg-white/10 border-white/20 text-white font-mono backdrop-blur-md px-4 py-1.5 text-xs shadow-lg">
-                        {tag}
-                      </Badge>
+                      <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
+                        <Badge className="bg-white/10 border-white/20 text-white font-mono backdrop-blur-md px-4 py-1.5 text-xs shadow-lg hover:bg-electric hover:text-[#050b14] transition-all cursor-pointer">
+                          {tag}
+                        </Badge>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -76,7 +77,7 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
         </div>
 
         {/* Main Content Area */}
-        <div className="mx-auto max-w-7xl px-6 mt-8">
+        <section className="site-container px-6 py-20">
           <Card className="mb-12 p-6 border border-dashed border-white/10 bg-white/[0.02] backdrop-blur-md">
             <div className="grid gap-6 sm:grid-cols-3">
               <Meta label="Role" value={project.role || "Developer"} />
@@ -130,9 +131,9 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex justify-center items-center gap-2 rounded-full bg-electric px-4 py-3 text-sm font-black text-[#050b14] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] w-full"
+                    className="inline-flex justify-center items-center gap-2 rounded-full bg-electric px-4 py-3 text-sm font-black text-[#050b14] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] w-full"
                   >
-                    Live Demo <ExternalLink size={16} />
+                    Live Demo <ExternalLink size={18} strokeWidth={2.5} />
                   </a>
                 )}
                 {project.sourceCodeUrl && (
@@ -140,21 +141,39 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
                     href={project.sourceCodeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex justify-center items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-bold text-slate-200 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] hover:text-white w-full"
+                    className="inline-flex justify-center items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-4 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.1] hover:text-white w-full hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]"
                   >
-                    Source Code <Code2 size={16} />
+                    Source Code 
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </svg>
                   </a>
                 )}
               </div>
             </Card>
             
             <Card className="border border-dashed border-white/10 bg-white/[0.01]">
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-400 font-mono">Data Source</p>
-              <p className="mt-3 break-all text-sm text-slate-200/80 font-mono">content/data/projects.json</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-slate-400 font-mono">Tech Stack</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {(project.techStack || []).map((tech) => (
+                  <span key={tech} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-mono text-slate-300">{tech}</span>
+                ))}
+              </div>
             </Card>
           </aside>
         </div>
-        </div>
+        </section>
       </article>
     </SiteShell>
   );

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Boxes, FileText, Gamepad2, Search, X } from "lucide-react";
+import { BookOpen, Boxes, FileText, Gamepad2, Hash, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type SearchItem = {
   title: string;
   href: string;
-  type: "project" | "blog" | "writing" | "asset";
+  type: "project" | "blog" | "writing" | "asset" | "tag";
   summary?: string;
   tags?: string[];
 };
@@ -19,6 +19,7 @@ const typeMeta = {
   blog: { label: "Article", icon: BookOpen },
   writing: { label: "Writing", icon: FileText },
   asset: { label: "Asset", icon: Boxes },
+  tag: { label: "Topic", icon: Hash },
 };
 
 export function SiteSearch({ items }: { items: SearchItem[] }) {

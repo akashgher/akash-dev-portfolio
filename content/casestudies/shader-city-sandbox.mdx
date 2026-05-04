@@ -1,56 +1,68 @@
 ---
-title: "Shader City Sandbox"
-slug: "shader-city-sandbox"
-summary: "A WebGL-heavy visual sandbox for procedural city materials, hologram signage, rain passes, and cinematic lighting studies."
-coverImage: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=80"
-client: "Lab Build"
-role: "Creative Developer / Technical Artist"
-year: "2026"
-discipline: "WebGL experiment"
-impact: "Built a reusable scene framework for testing premium asset previews and scroll-driven presentation."
+title: "React Component Design System"
+slug: "react-design-system"
+summary: "A production-grade, themeable component library built with React, TypeScript, and Storybook — covering 60+ components with full accessibility, dark mode, and design token support."
+coverImage: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1600&q=80"
+client: "Product Agency"
+role: "Design System Engineer"
+year: "2025"
+discipline: "React Web Application"
+impact: "Reduced UI development time across 4 product teams by an average of 40%, with zero design inconsistencies across products."
 techStack:
-  - Next.js
-  - React Three Fiber
-  - Drei
-  - GLSL
-  - Framer Motion
+  - React 19
+  - TypeScript
+  - Storybook
+  - Radix UI
+  - CSS Variables
 tags:
-  - WebGL
-  - Shader
-  - R3F
+  - Design System
+  - React
+  - Storybook
 metrics:
-  - label: Shader passes
-    value: "9"
-  - label: Scene presets
-    value: "6"
-  - label: Lazy loads
-    value: "100%"
+  - label: Components
+    value: "60+"
+  - label: Teams using it
+    value: "4 product teams"
+  - label: Dev time saved
+    value: "~40%"
 status: "published"
-publishedAt: "2026-04-08"
-featured: true
+publishedAt: "2025-09-14"
+featured: false
 ---
 
-## Purpose
+## The Problem
 
-Shader City Sandbox is a visual lab for testing how interactive previews should behave inside a portfolio and asset marketplace. The experiment focuses on atmosphere, loading strategy, and art direction rather than gameplay.
+Four product teams were building their own button components, modals, and form inputs in isolation. The results were visually inconsistent, accessibility was an afterthought, and every team was solving the same problems repeatedly.
 
-## What it tests
+## Architecture
 
-- procedural neon signage
-- rain and puddle material responses
-- hologram billboards
-- camera parallax during scroll
-- progressive model loading
-- mobile fallback states
+The system is split into three layers:
 
-## Performance strategy
+1. **Tokens** — CSS custom properties for color, spacing, radius, shadow, and typography. A single `theme.ts` file is the single source of truth that feeds both the CSS variables and a Tailwind config preset.
+2. **Primitives** — Unstyled, fully accessible base components using **Radix UI** for complex interactive patterns (Dialog, Select, Dropdown, Tooltip, etc.).
+3. **Components** — Styled, production-ready components built on top of primitives, consuming design tokens.
 
-The scene is designed as a progressive enhancement. Static visual panels load first, then interactive canvas sections mount when they enter the viewport. This keeps the portfolio feeling fast while still supporting high-impact 3D moments.
+## Token System
 
-## Design decisions
+Tokens are defined in three tiers:
 
-The most important decision was to separate content from scene logic. Product pages can define model paths and preview copy in JSON, while the viewer component handles loading, controls, fallback UI, and lighting presets.
+- **Global tokens**: raw values (`--color-blue-500: #3b82f6`).
+- **Semantic tokens**: intent-mapped values (`--color-primary: var(--color-blue-500)`).
+- **Component tokens**: component-scoped overrides (`--button-bg: var(--color-primary)`).
+
+This three-tier system means a brand theme change requires updating only the semantic layer — every component updates automatically.
+
+## Dark Mode
+
+Dark mode is handled via a `data-theme` attribute on the root element. The semantic token layer has both light and dark values. There is no JavaScript class toggling — the entire system is CSS-native.
+
+## Storybook Documentation
+
+Every component has:
+- An **API table** auto-generated from TypeScript prop types.
+- **Interaction tests** using `@storybook/test` to validate complex states (e.g., form validation, modal focus trapping).
+- **Accessibility checks** run automatically via the A11y addon on every story render.
 
 ## Result
 
-The sandbox becomes a reusable foundation for store product previews, project hero panels, and future lab experiments.
+All four product teams adopted the system within a quarter. UI bug reports related to inconsistency dropped by 80%. New features that previously took two weeks now take three days.

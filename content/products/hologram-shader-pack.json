@@ -1,57 +1,64 @@
 {
-  "id": "hologram-shader-pack",
-  "title": "Hologram Shader Pack",
-  "slug": "hologram-shader-pack",
-  "headline": "Stylized scanlines, dissolves, projection flicker, and volumetric UI effects.",
-  "shortDesc": "A shader-focused pack for hologram NPCs, signage, UI projections, and sci-fi scene dressing.",
-  "description": "A practical shader pack for adding controlled hologram effects to game scenes and product demos. Includes look presets for scanlines, noisy projection, edge glow, signal breakup, and reveal transitions.",
+  "id": "pixi-slot-starter-kit",
+  "title": "PixiJS Slot Game Starter Kit",
+  "slug": "pixi-slot-starter-kit",
+  "headline": "A fully working HTML5 slot game with reels, wins, bonuses, and sound — ready to customise and ship.",
+  "shortDesc": "Skip 3 months of boilerplate. A complete PixiJS slot game foundation with a data-driven engine, theme system, and mobile-first layout.",
+  "description": "The PixiJS Slot Game Starter Kit is the fastest way to start a new HTML5 slot title. It ships as a complete, working slot game with 5 reels, configurable paylines, wild and scatter logic, a free-spin bonus round, and a big-win celebration sequence. The entire game is data-driven — swap theme, symbols, and math model via config files.",
   "category": [
-    "Shaders",
-    "VFX",
-    "Arcade"
+    "PixiJS",
+    "Slot Game",
+    "Starter Kit"
   ],
-  "priceCents": 2400,
+  "priceCents": 7900,
   "currency": "usd",
   "previewImages": [
-    "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=80"
+    "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80"
   ],
-  "previewVideo": "/previews/hologram-shader-demo.mp4",
-  "modelPreviewUrl": "/models/hologram-preview.glb",
+  "previewVideo": "/previews/pixi-slot-starter-demo.mp4",
+  "modelPreviewUrl": "",
   "licenseTiers": [
     {
-      "name": "Personal",
-      "priceCents": 2400,
-      "terms": "For prototypes, learning, and non-commercial scenes."
+      "name": "Developer",
+      "priceCents": 7900,
+      "terms": "Use in one commercial game. No resale of the source."
     },
     {
-      "name": "Commercial",
-      "priceCents": 5900,
-      "terms": "For one commercial release or client project."
+      "name": "Studio",
+      "priceCents": 17900,
+      "terms": "Unlimited games for your studio. No resale of the source."
     }
   ],
-  "assetFileKey": "store-assets/hologram-shader-pack.zip",
-  "assetFileName": "hologram-shader-pack.zip",
+  "assetFileKey": "store-assets/pixi-slot-starter-kit.zip",
+  "assetFileName": "pixi-slot-starter-kit.zip",
   "status": "active",
-  "featured": false,
-  "sortOrder": 4,
-  "stripePriceId": "price_demo_hologram_shader",
+  "featured": true,
+  "sortOrder": 3,
+  "stripePriceId": "price_pixi_slot_starter",
   "features": [
-    "Multiple hologram looks with adjustable intensity.",
-    "Dissolve, scanline, edge glow, and glitch controls.",
-    "Includes demo material values and setup notes.",
-    "Designed for cinematic previews and gameplay props."
+    "Working 5-reel, 20-payline slot game out of the box.",
+    "Data-driven math model — configure RTP, volatility, and payouts in JSON.",
+    "Wild, Scatter, Free Spin, and Multiplier logic included.",
+    "Physics-based reel spin with anticipation and overshoot.",
+    "Spine animation integration for symbol win states.",
+    "Howler.js audio manager with BGM, SFX, and voice layers.",
+    "Mobile-first responsive canvas layout.",
+    "Full TypeScript source with JSDoc comments."
   ],
   "filesIncluded": [
-    "Shader graphs",
-    "HLSL snippets",
-    "demo materials",
-    "setup notes"
+    "PixiJS v8 TypeScript project",
+    "Symbol sprite sheet + atlas",
+    "Math model config (JSON)",
+    "Sound assets (Howler-ready)",
+    "Build script (Vite)",
+    "Setup and customisation guide"
   ],
   "compatibleWith": [
-    "Unity URP",
-    "Unity HDRP",
-    "Unreal Material Graph"
+    "PixiJS v8",
+    "Vite",
+    "Node.js 20+"
   ],
-  "version": "v1.0",
-  "difficulty": "Advanced"
+  "version": "v1.3",
+  "difficulty": "Intermediate"
 }

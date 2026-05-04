@@ -8,7 +8,7 @@ export type MdxCollection = "casestudies" | "blogs" | "writings";
 export type RouteThemeKey = "home" | "projects" | "casestudies" | "blogs" | "writings" | "studio" | "store" | "labs" | "about";
 export type AppearanceMode = "light" | "dark";
 export type NavStyle = "pill" | "minimal" | "boxed";
-export type ContainerWidth = "standard" | "wide" | "ultra";
+export type ContainerWidth = "standard" | "wide" | "ultra" | "full";
 export type CardStyle = "glass" | "minimal" | "solid";
 export type AnimationLevel = "calm" | "rich" | "wild";
 export type SiteThemeName = "fiesta" | "cosmos" | "earth" | "aurora" | "studio" | "market" | "paper" | "doodle" | "neon";
@@ -429,6 +429,44 @@ export async function getLabs() {
 
 export async function getProjectCards() {
   return readJsonFile<ProjectCard[]>(path.join("data", "projects.json"), []);
+}
+
+export async function getContentByTag(tag: string) {
+  const [blogs, casestudies, writings, projects] = await Promise.all([
+    getAllMdx("blogs"),
+    getAllMdx("casestudies"),
+    getAllMdx("writings"),
+    getProjectCards(),
+  ]);
+
+  const normalizedTag = tag.toLowerCase();
+
+  const filteredBlogs = blogs.filter((b) => 
+    b.frontmatter.tags?.some(t => t.toLowerCase() === normalizedTag) || 
+    b.frontmatter.techStack?.some(t => t.toLowerCase() === normalizedTag)
+  );
+
+  const filteredCaseStudies = casestudies.filter((c) => 
+    c.frontmatter.tags?.some(t => t.toLowerCase() === normalizedTag) || 
+    c.frontmatter.techStack?.some(t => t.toLowerCase() === normalizedTag)
+  );
+
+  const filteredWritings = writings.filter((w) => 
+    w.frontmatter.tags?.some(t => t.toLowerCase() === normalizedTag)
+  );
+
+  const filteredProjects = projects.filter((p) => 
+    p.tags?.some(t => t.toLowerCase() === normalizedTag) || 
+    p.techStack?.some(t => t.toLowerCase() === normalizedTag)
+  );
+
+  return {
+    blogs: filteredBlogs,
+    casestudies: filteredCaseStudies,
+    writings: filteredWritings,
+    projects: filteredProjects,
+    tag,
+  };
 }
 
 

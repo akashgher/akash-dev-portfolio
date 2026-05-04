@@ -26,11 +26,10 @@ function ToggleRow({
       className="flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-white/[0.04] group"
     >
       <div className="flex items-center gap-3">
-        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-colors ${
-          enabled
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-colors ${enabled
             ? "border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]"
             : "border-white/10 bg-white/[0.04] text-slate-500"
-        }`}>
+          }`}>
           {icon}
         </span>
         <div className="min-w-0">
@@ -40,14 +39,12 @@ function ToggleRow({
       </div>
       {/* Toggle pill */}
       <span
-        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
-          enabled ? "bg-[color:var(--shell-accent)]" : "bg-white/15"
-        }`}
+        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${enabled ? "bg-[color:var(--shell-accent)]" : "bg-white/15"
+          }`}
       >
         <span
-          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-200 ${
-            enabled ? "translate-x-[18px]" : "translate-x-[3px]"
-          }`}
+          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-200 ${enabled ? "translate-x-[18px]" : "translate-x-[3px]"
+            }`}
         />
       </span>
     </button>
@@ -132,7 +129,7 @@ export function NavbarControls({
           aria-label="Settings"
           title="Settings"
         >
-          <Settings size={18} strokeWidth={2.25} aria-hidden="true" />
+          <Settings size={21} strokeWidth={2.5} aria-hidden="true" />
         </MagneticIconButton>
 
         <AnimatePresence>
@@ -142,7 +139,7 @@ export function NavbarControls({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-full right-0 mt-3 w-72 z-50 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0f0c1a] shadow-2xl backdrop-blur-2xl mode-dark"
+              className="absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0f0c1a] shadow-2xl backdrop-blur-2xl mode-dark"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
@@ -150,7 +147,7 @@ export function NavbarControls({
                   <span className="grid h-7 w-7 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
                     <Settings size={13} />
                   </span>
-                <p className="text-sm font-black" style={{ color: '#ffffff' }}>Display Settings</p>
+                  <p className="text-sm font-black" style={{ color: '#ffffff' }}>Display Settings</p>
                 </div>
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -219,7 +216,7 @@ export function NavbarControls({
         ariaLabel={showAdminLink ? "Open admin dashboard" : "Login"}
         title={showAdminLink ? "Admin" : "Login"}
       >
-        <UserRound size={18} strokeWidth={2.25} aria-hidden="true" />
+        <UserRound size={21} strokeWidth={2.5} aria-hidden="true" />
       </MagneticIconLink>
     </div>
   );

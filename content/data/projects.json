@@ -1,70 +1,173 @@
 [
   {
     "id": "project-1",
-    "title": "Neon Grid System",
-    "feature": "A highly customizable HTML5 UI toolkit for sci-fi games.",
-    "description": "The Neon Grid System is a comprehensive UI toolkit built for futuristic, cyberpunk, and sci-fi HTML5 games. It utilizes modern CSS grid structures and WebGL backgrounds to provide a stunning 60fps experience across all devices. The library is completely framework-agnostic, meaning it can be plugged directly into React, Vue, or vanilla JS applications with zero configuration.",
-    "role": "Lead Architect",
-    "tags": ["UI/UX", "Open Source", "WebGL"],
-    "techStack": ["TypeScript", "CSS3", "Vite", "Three.js"],
+    "title": "Royal Fortune Slot Game",
+    "feature": "A full production-ready HTML5 slot game built with PixiJS v8 — spinning reels, bonus rounds, wild symbols, and mobile-first layout.",
+    "description": "Royal Fortune is a themed slot game built on a custom PixiJS v8 engine. It features 5 reels, 20 paylines, wild substitutions, free spin rounds triggered by scatters, and a big-win coin-shower celebration. The entire game is data-driven — the paytable, reel strips, and symbol weights are defined in a JSON config, making theme swaps trivial. Optimized to run at 60 FPS on mid-range Android browsers with only 6 WebGL draw calls per frame.",
+    "role": "Lead Game Developer",
+    "tags": ["PixiJS", "Slot Game", "HTML5", "iGaming"],
+    "techStack": ["PixiJS v8", "TypeScript", "GSAP", "Howler.js", "Vite"],
     "featuresList": [
-      "Responsive 12-column grid system tailored for game HUDs.",
-      "Hardware-accelerated animations using CSS transforms.",
-      "Built-in WebGL backgrounds with interactive particle systems.",
-      "Zero dependencies other than a modern browser."
+      "Data-driven reel engine — swap theme via single JSON config.",
+      "Physics-based reel spin with anticipation, overshoot, and settle.",
+      "Win-line renderer using PIXI.Graphics polyline paths.",
+      "Free spin bonus round with multiplier stack and intro animation.",
+      "Coin burst particle system using PIXI.ParticleContainer at 60 FPS.",
+      "Full Howler.js audio manager with BGM, win stingers, and scatter sounds."
     ],
-    "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&q=80",
+    "coverImage": "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1600&q=80",
     "gallery": [
-      "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?w=800&q=80",
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80",
+      "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80",
       "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80"
     ],
-    "liveDemoUrl": "https://example.com/demo1",
-    "sourceCodeUrl": "https://github.com/example/neon-grid"
+    "liveDemoUrl": "https://royal-fortune-demo.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/royal-fortune-slot"
   },
   {
     "id": "project-2",
-    "title": "Cosmic Match 3",
-    "feature": "A lightweight PixiJS match-3 game engine.",
-    "description": "Cosmic Match 3 is an open-source match-3 puzzle game engine built entirely in TypeScript and PixiJS. It focuses on extreme performance, easily hitting 120fps on high-end devices and maintaining a solid 60fps on older mobile hardware. The engine includes a visual level editor, dynamic particle effects, and a highly customizable state machine for game logic.",
-    "role": "Game Developer",
-    "tags": ["Game Dev", "Engine", "Mobile"],
-    "techStack": ["PixiJS", "TypeScript", "GSAP", "Howler.js"],
+    "title": "Developer Portfolio v3",
+    "feature": "A Next.js 15 portfolio site with MDX blog, animated case studies, dark glass UI, and one-click Vercel deploy.",
+    "description": "The third iteration of my personal developer portfolio, rebuilt from the ground up using Next.js 15 App Router, MDX, and a file-based CMS. Features a glassmorphism dark theme, Framer Motion page transitions, a filterable case studies grid, an MDX-powered blog with a table of contents, and a functional contact form via Resend. Achieves a Lighthouse score of 99 on performance. Zero database dependencies — all content lives in MDX and JSON files.",
+    "role": "Design & Engineering",
+    "tags": ["Next.js", "Portfolio", "MDX", "Framer Motion"],
+    "techStack": ["Next.js 15", "TypeScript", "Framer Motion", "Tailwind CSS", "MDX"],
     "featuresList": [
-      "Optimized rendering pipeline using PixiJS particle containers.",
-      "Configurable match algorithms (3, 4, L-shape, T-shape).",
-      "Integrated visual editor for generating JSON level data.",
-      "State-based logic for smooth scene transitions."
+      "Dark glassmorphism theme with HSL-based design token system.",
+      "MDX case studies with auto-generated table of contents.",
+      "Framer Motion page transitions and staggered section reveals.",
+      "Resend-powered contact form with server-side validation.",
+      "SEO-optimized with Open Graph images generated via next/og.",
+      "Lighthouse score: 99 Performance, 100 Accessibility."
     ],
-    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=80",
+    "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=80",
     "gallery": [
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80",
-      "https://images.unsplash.com/photo-1493711662062-fa541abbe3e1?w=800&q=80"
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
     ],
-    "liveDemoUrl": "https://example.com/demo2",
-    "sourceCodeUrl": "https://github.com/example/cosmic-match"
+    "liveDemoUrl": "https://sky-dev.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/portfolio-v3"
   },
   {
     "id": "project-3",
-    "title": "Pixel Art RPG Maker",
-    "feature": "Browser-based tile mapping tool for retro RPGs.",
-    "description": "A comprehensive web application designed for indie developers to create, edit, and export 2D tilemaps for retro RPG games. Features include auto-tiling, layer management, collision map generation, and direct export to popular engines like Unity and Godot. Built entirely in the browser using React and the HTML5 Canvas API.",
+    "title": "Responsive Resume Builder",
+    "feature": "A browser-based resume builder that generates clean, ATS-friendly PDF resumes from a live-editing JSON form.",
+    "description": "A web application that lets users build a professional resume through a structured form interface and instantly preview it in a pixel-perfect, print-ready layout. The resume template is built with pure CSS Grid — no external PDF library — leveraging the browser's native print engine for high-quality PDF export. Supports multiple template styles, custom color accents, section reordering via drag-and-drop, and shareable resume URLs.",
     "role": "Full Stack Developer",
-    "tags": ["Tooling", "Web App", "Canvas API"],
-    "techStack": ["React", "Redux Toolkit", "Canvas API", "TailwindCSS"],
+    "tags": ["React", "Resume", "PDF", "Web App"],
+    "techStack": ["React 19", "TypeScript", "Zustand", "CSS Print API", "Tailwind CSS"],
     "featuresList": [
-      "Infinite scrolling canvas with highly optimized redraws.",
-      "Multi-layer support with opacity and blend modes.",
-      "Custom brush tools (fill, line, rectangle, magic wand).",
-      "Export to JSON, TMX, and raw PNG formats."
+      "Live preview updates as user types — zero save button needed.",
+      "CSS Print API for pixel-perfect PDF export without external libraries.",
+      "Drag-and-drop section reordering with dnd-kit.",
+      "3 professional templates: Minimal, Corporate, and Creative.",
+      "Shareable resume URL with read-only public view.",
+      "ATS keyword density indicator using basic NLP scoring."
     ],
-    "coverImage": "https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=1600&q=80",
+    "coverImage": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1600&q=80",
     "gallery": [
-      "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80",
-      "https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&q=80",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://resumeforge.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/resume-builder"
+  },
+  {
+    "id": "project-4",
+    "title": "Nexus SaaS Landing Page",
+    "feature": "A high-conversion SaaS product landing page with GSAP scroll animations, pricing table, and waitlist form.",
+    "description": "A premium marketing landing page built for a B2B SaaS product launch. Designed to convert — features a bold hero section with an animated product screenshot mockup, a social proof ticker, a feature comparison grid, a tiered pricing table with toggle billing, and a waitlist form backed by a simple API route. Every scroll section uses GSAP ScrollTrigger for cinematic reveals. Fully responsive down to 320px width.",
+    "role": "Frontend Developer",
+    "tags": ["Landing Page", "GSAP", "Next.js", "Marketing"],
+    "techStack": ["Next.js 15", "GSAP", "Framer Motion", "Tailwind CSS", "TypeScript"],
+    "featuresList": [
+      "GSAP ScrollTrigger cinematic section reveals and parallax.",
+      "Animated product screenshot mockup with CSS 3D perspective.",
+      "Pricing table with monthly/annual billing toggle.",
+      "Testimonial carousel with auto-play and keyboard navigation.",
+      "Waitlist form with email validation and Resend integration.",
+      "Core Web Vitals: LCP 0.8s, CLS 0, INP < 50ms."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://nexus-landing.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/nexus-landing"
+  },
+  {
+    "id": "project-5",
+    "title": "Arcadia E-Commerce Platform",
+    "feature": "A full-stack e-commerce platform for digital game assets — built on Next.js with Stripe, S3, and a headless product catalog.",
+    "description": "Arcadia is a production-grade digital storefront for selling game assets, UI kits, and code templates. Built on Next.js 15 App Router with a file-based product catalog (JSON), Stripe Checkout for payments, signed S3 URLs for secure file delivery, and a protected admin panel for order management. Features a filterable product grid, multiple license tiers per product, 3D model preview support via React Three Fiber, and a full checkout-to-download flow without a traditional database.",
+    "role": "Full Stack Developer",
+    "tags": ["E-Commerce", "Next.js", "Stripe", "Full Stack"],
+    "techStack": ["Next.js 15", "Stripe", "AWS S3", "React Three Fiber", "TypeScript"],
+    "featuresList": [
+      "File-based product catalog — no database required for MVP.",
+      "Stripe Checkout with webhook-driven order confirmation.",
+      "Signed S3 download URLs with expiry for secure delivery.",
+      "3D product previews using React Three Fiber (R3F).",
+      "Multi-tier licensing: Personal, Commercial, and Studio.",
+      "Admin dashboard for order review and product status management."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
     ],
-    "liveDemoUrl": "https://example.com/demo3",
-    "sourceCodeUrl": "https://github.com/example/rpg-maker"
+    "liveDemoUrl": "https://arcadia-store.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/arcadia"
+  },
+  {
+    "id": "project-6",
+    "title": "Pixi Roulette Game",
+    "feature": "A real-time browser roulette game with physics wheel spin, bet placement UI, and chip animation built in PixiJS.",
+    "description": "A fully playable HTML5 roulette game for browser-based casino platforms. Features a smooth physics-driven wheel spin using GSAP easing curves, a betting board built with PixiJS interactive graphics, chip placement animations, and a complete win/loss resolution system. Supports European and American roulette variants via a config switch. Designed to run at 60 FPS on both desktop and mobile browsers with minimal CPU overhead.",
+    "role": "Game Developer",
+    "tags": ["PixiJS", "Casino", "HTML5", "iGaming"],
+    "techStack": ["PixiJS v8", "TypeScript", "GSAP", "Howler.js"],
+    "featuresList": [
+      "Physics-driven wheel spin with configurable deceleration curve.",
+      "Interactive betting board with chip drag-and-drop.",
+      "European and American roulette variants via JSON config.",
+      "Win highlight sweep animation across the betting grid.",
+      "Sound design: ball roll, tick, win sting, and chip placement.",
+      "History panel showing last 20 results with color coding."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?auto=format&fit=crop&w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?w=800&q=80",
+      "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://pixi-roulette.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/pixi-roulette"
+  },
+  {
+    "id": "project-7",
+    "title": "React Admin Dashboard",
+    "feature": "A real-time analytics dashboard with role-based auth, live chart widgets, data tables, and multi-tenant white-labeling.",
+    "description": "A comprehensive SaaS admin dashboard built for internal and client-facing use. Powered by Next.js 15, NextAuth v5, React Query for server state, Recharts for data visualization, and TanStack Table for sortable, filterable data grids. Includes a full RBAC system (Admin / Manager / Viewer), dark and light themes driven by CSS custom properties, WebSocket-powered live KPI cards, and a multi-tenant theming system that lets enterprise clients apply their own branding.",
+    "role": "Lead Frontend Engineer",
+    "tags": ["React", "SaaS", "Dashboard", "TypeScript"],
+    "techStack": ["Next.js 15", "React Query", "Recharts", "TanStack Table", "Zustand"],
+    "featuresList": [
+      "RBAC: Admin, Manager, and Viewer roles via NextAuth v5.",
+      "22 chart widget types including area, bar, pie, and radial.",
+      "TanStack Table with server-side sorting, filtering, and pagination.",
+      "WebSocket live KPI cards with exponential backoff reconnect.",
+      "Multi-tenant CSS custom property theming.",
+      "Virtual scroll for tables with 100k+ rows."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80"
+    ],
+    "liveDemoUrl": "https://react-admin-demo.vercel.app",
+    "sourceCodeUrl": "https://github.com/sky-dev/react-admin"
   }
 ]

@@ -1,0 +1,70 @@
+---
+title: "Electron Desktop App — Dev Tools Suite"
+slug: "electron-desktop-devtools"
+summary: "A cross-platform desktop application built with Electron and React for managing game asset pipelines, sprite sheet generation, and local server orchestration."
+coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80"
+client: "Internal Tooling"
+role: "Full Stack Developer"
+year: "2025"
+discipline: "Desktop Application"
+impact: "Replaced a fragmented set of CLI scripts and manual steps with a single desktop UI, cutting asset processing time by 70%."
+techStack:
+  - Electron
+  - React
+  - Node.js
+  - Sharp
+  - TypeScript
+tags:
+  - Electron
+  - Desktop
+  - Tooling
+metrics:
+  - label: Processing time saved
+    value: "70%"
+  - label: Platforms
+    value: "Win / Mac"
+  - label: CLI scripts replaced
+    value: "14"
+status: "published"
+publishedAt: "2026-02-14"
+featured: false
+---
+
+## The Challenge
+
+The game development team was using a fragmented set of shell scripts, Python tools, and manual Photoshop steps to prepare assets for production. The pipeline was brittle, poorly documented, and required terminal knowledge that designers did not have.
+
+## Solution
+
+I built a cross-platform Electron desktop app that wraps the entire asset pipeline in a clean React UI. The app runs natively on Windows and macOS and requires zero command-line interaction.
+
+## Architecture
+
+The app uses a strict **main/renderer process separation**:
+
+- The **renderer** (React) handles all UI, state, and user interaction.
+- The **main process** (Node.js) handles filesystem access, image processing, and child process spawning via IPC channels.
+
+Communication between the two is managed through a typed `ipcBridge` API, ensuring that the renderer never has direct access to Node modules.
+
+## Key Features
+
+### Sprite Sheet Generator
+
+The app uses `Sharp` for image processing. Users drag a folder of PNG sprites into the app, configure padding, max-size, and naming conventions, and the app outputs a packed sprite sheet and JSON atlas — identical output to TexturePacker, without a license fee.
+
+### Local Server Manager
+
+The app can start, stop, and monitor local dev servers (Webpack, Vite, custom Node) via spawned child processes. Logs stream in real-time to a terminal panel inside the UI.
+
+### Asset Watcher
+
+A file-system watcher built with `chokidar` monitors configured asset directories. When source files change, the relevant pipeline step re-runs automatically, keeping output assets in sync without manual triggers.
+
+## Packaging
+
+The app is packaged with `electron-builder` for both Windows (NSIS installer) and macOS (DMG). Auto-update is handled via `electron-updater` with a private S3 bucket as the update server.
+
+## Result
+
+Onboarding time for new artists dropped from 3 days (learning the CLI scripts) to under an hour. The entire team — including non-technical designers — now uses the tool daily.

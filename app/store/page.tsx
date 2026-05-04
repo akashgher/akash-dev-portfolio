@@ -3,6 +3,7 @@ import { ArrowUpRight, ShieldCheck, ShoppingBag } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
 import { Badge, Card, Eyebrow } from "@/components/ui";
+import { StoreListClient } from "@/components/store-list-client";
 import { getAllProducts, getSiteConfig } from "@/lib/content";
 import { money } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ export default async function StorePage() {
 
   return (
     <SiteShell routeKey="store">
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+      <section className="site-container px-6 py-20 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <div>
             <Eyebrow className="text-electric">store.sky.in</Eyebrow>
@@ -34,34 +35,8 @@ export default async function StorePage() {
           </Card>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2">
-          {categories.map((category) => <Badge key={category}>{category}</Badge>)}
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <Link key={product.slug} href={`/store/product/${product.slug}`}>
-              <Card className="group h-full overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1.5 hover:border-orbit/40 hover:shadow-glow">
-                <DemoImage src={product.previewImages?.[0]} alt={product.title} label={product.category[0]} className="aspect-video border-b border-white/10" />
-                <div className="p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <h2 className="text-xl font-black leading-tight text-white group-hover:text-orbit">{product.title}</h2>
-                    <ArrowUpRight className="shrink-0 text-slate-500 transition group-hover:text-orbit" />
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400 line-clamp-2">{product.shortDesc}</p>
-                  <div className="mt-6 flex items-center justify-between border-t border-white/5 pt-5">
-                    <div className="flex flex-col">
-                      <span className="text-[10px] uppercase tracking-widest text-slate-500 mb-1">Starting at</span>
-                      <p className="text-3xl font-black text-orbit">{money(product.priceCents, product.currency)}</p>
-                    </div>
-                    <Badge className="bg-orbit/10 text-orbit border-orbit/20 uppercase tracking-widest text-[10px] px-3 py-1">
-                      {product.difficulty || "Premium"}
-                    </Badge>
-                  </div>
-                </div>
-              </Card>
-            </Link>
-          ))}
+        <div className="mt-12">
+          <StoreListClient products={products} />
         </div>
       </section>
     </SiteShell>

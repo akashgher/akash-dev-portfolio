@@ -1,55 +1,67 @@
 ---
-title: "Void Runner UI System"
-slug: "void-runner-ui"
-summary: "A futuristic HUD and menu language for a gravity-shift runner, built around motion hierarchy, quick scanning, and dramatic transitions."
-coverImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80"
-client: "Concept Pitch"
-role: "UI/UX Designer / Frontend Developer"
-year: "2026"
-discipline: "Interface system"
-impact: "Turned a rough runner concept into a polished visual identity with HUD, menus, and store-ready UI kit patterns."
+title: "Responsive Landing Page System"
+slug: "responsive-landing-system"
+summary: "A composable landing page component system built with Next.js and Framer Motion — enabling the marketing team to self-serve new campaign pages without engineering involvement."
+coverImage: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1600&q=80"
+client: "Growth-Stage SaaS Company"
+role: "Frontend Engineer"
+year: "2025"
+discipline: "React Web Application"
+impact: "Marketing team shipped 8 independent campaign landing pages in the first month without writing a single line of code."
 techStack:
-  - Figma
-  - React
+  - Next.js 15
   - Framer Motion
+  - TypeScript
   - Tailwind CSS
-  - After Effects
+  - Contentlayer
 tags:
-  - UI/UX
-  - Motion
-  - HUD
+  - Landing Page
+  - Next.js
+  - No-Code
 metrics:
-  - label: Components
-    value: "42"
-  - label: Screens
-    value: "12"
-  - label: Motion states
-    value: "28"
+  - label: Pages shipped
+    value: "8 in first month"
+  - label: Eng involvement
+    value: "Zero per page"
+  - label: Avg LCP
+    value: "0.7 seconds"
 status: "published"
-publishedAt: "2026-04-12"
-featured: true
+publishedAt: "2025-08-22"
+featured: false
 ---
 
-## Overview
+## The Problem
 
-Void Runner UI System explores how a runner game interface can feel fast without becoming noisy. The design uses strong typographic contrast, minimal HUD layers, and animated micro-states that guide attention during rapid play.
+Every new campaign required a developer to build a new landing page from scratch. The marketing team was bottlenecked — engineers were spending 2–3 days per page on work that didn't require code.
 
-## Design approach
+## The Solution: Page Sections as Components
 
-The interface is split into three modes:
+I built a library of self-contained **Section components** — Hero, Features, Testimonials, Pricing, CTA, FAQ, LogoBar. Each section accepts a strongly typed `config` prop and renders itself completely.
 
-- **Run mode**: minimal, high-contrast, and peripheral.
-- **Upgrade mode**: dense but organized around clear stat comparisons.
-- **Replay mode**: cinematic, shareable, and reward-focused.
+A landing page is then just an ordered JSON array of `{ type: string, config: object }` entries. The root page component maps over the array and renders the correct section for each entry.
 
-## Motion language
+```json
+[
+  { "type": "Hero", "config": { "headline": "Ship faster", "cta": "Get started" } },
+  { "type": "Features", "config": { "layout": "grid", "items": [...] } },
+  { "type": "Pricing", "config": { "tiers": [...] } }
+]
+```
 
-Motion is used to explain state changes instead of decorating the interface. Cards accelerate in the direction of player movement, warnings pulse before failure states, and upgrade panels use staggered reveals to reduce cognitive load.
+## Animations Without Code
 
-## Component system
+Every section has a built-in Framer Motion `variants` definition. Animations are enabled by default — the marketing team doesn't need to think about them. Sections reveal on scroll via `useInView`, with configurable `delay` and `stagger` values in the config.
 
-The kit includes buttons, timers, score modules, ability slots, mission cards, upgrade rows, warning banners, and end-run summary screens. Each component has a default, hover, active, disabled, and danger state.
+## Responsive by Default
+
+Every section is built mobile-first with Tailwind breakpoints. The marketing team writes content, not breakpoints. A single `layout` config value (`"2-col"`, `"3-col"`, `"centered"`) handles all responsive behaviour at the section level.
+
+## Performance
+
+- All pages are statically generated at build time — zero server compute per request.
+- Images are handled by `next/image` with automatic AVIF/WebP conversion and lazy loading.
+- Average LCP across all campaign pages: **0.7 seconds**.
 
 ## Result
 
-The UI system gives the game a sharper identity and can be reused as an asset pack, pitch deck visual language, or React component library.
+In the first month after launch, the marketing team self-served 8 campaign pages for different product features, pricing tiers, and regional audiences. Zero engineering tickets were opened for landing page work that month.

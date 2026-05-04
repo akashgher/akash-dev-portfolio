@@ -9,20 +9,20 @@ import { money } from "@/lib/utils";
 
 const principles = [
   {
-    icon: <Gamepad2 size={18} />,
-    title: "Play-first interaction",
-    text: "Every screen is treated like a playable surface with clarity, rhythm, and feedback at the center.",
+    "icon": <Gamepad2 size={18} />,
+    "title": "Performance First",
+    "text": "Every interaction is optimized for 60fps. I prioritize smooth rendering and low-latency feedback in every project."
   },
   {
-    icon: <Sparkles size={18} />,
-    title: "Vibrant creative direction",
-    text: "Warm gradients, arcade color, demo imagery, and motion-rich layouts create a more expressive HTML5 game developer identity.",
+    "icon": <Sparkles size={18} />,
+    "title": "Creative Engineering",
+    "text": "Combining artistic vision with technical precision to build interfaces that are both beautiful and functionally robust."
   },
   {
-    icon: <Boxes size={18} />,
-    title: "Store and content ready",
-    text: "Projects, articles, and product packs all run from MDX and JSON with lightweight authoring and flexible routes.",
-  },
+    "icon": <Boxes size={18} />,
+    "title": "Modular Architecture",
+    "text": "Building scalable systems using modern frameworks and patterns, ensuring long-term maintainability and ease of iteration."
+  }
 ];
 
 export default async function HomePage() {
@@ -43,7 +43,7 @@ export default async function HomePage() {
     <SiteShell routeKey="home">
       <Hero />
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="grid gap-4 md:grid-cols-3">
           {principles.map((item) => (
             <Card key={item.title} className="group">
@@ -59,12 +59,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>Selected work</Eyebrow>
             <h2 className="mt-4 max-w-3xl text-balance text-4xl font-black tracking-[-0.05em] text-white md:text-6xl">
-              HTML5 games, interface systems, creative tools, and launch-ready web experiences.
+              Delivering high-impact games and scalable web architectures.
             </h2>
           </div>
           <Link href="/casestudies" className="inline-flex items-center gap-2 text-sm font-bold text-orbit hover:text-white">
@@ -96,13 +96,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
           <Card className="bg-white/[0.04]">
             <Eyebrow className="text-laser">Studio capabilities</Eyebrow>
-            <h2 className="mt-4 text-balance text-4xl font-black tracking-[-0.05em] text-white">From playful prototype to polished product surface.</h2>
+            <h2 className="mt-4 text-balance text-4xl font-black tracking-[-0.05em] text-white">Engineering excellence from concept to production.</h2>
             <p className="mt-5 text-pretty leading-7 text-slate-200/80">
-              The studio section is ready to pitch services for browser games, campaign microsites, and high-energy launch pages with a brighter creative tone.
+              I provide specialized development services for browser-based gaming, interactive marketing campaigns, and high-performance frontend applications.
             </p>
             <Link href="/studio" className="mt-8 inline-flex items-center gap-2 rounded-full border border-laser/30 px-5 py-3 text-sm font-bold text-laser transition hover:bg-laser hover:text-[#25110d]">
               Open studio <ArrowRight size={16} />
@@ -120,11 +120,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <Eyebrow className="text-electric">Asset marketplace</Eyebrow>
-            <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] text-white md:text-6xl">Sprite packs, UI kits, shaders, and creator-ready drops.</h2>
+            <Eyebrow className="text-electric">Digital Assets</Eyebrow>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] text-white md:text-6xl">Premium game assets, UI kits, and developer tools.</h2>
           </div>
           <Link href="/store" className="inline-flex items-center gap-2 text-sm font-bold text-electric hover:text-white">
             Browse store <ArrowRight size={16} />
@@ -151,13 +151,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="site-container px-6 pb-24">
         <Card className="overflow-hidden p-0">
           <div className="grid gap-0 lg:grid-cols-[0.75fr_1.25fr]">
             <div className="border-b border-white/10 p-8 lg:border-b-0 lg:border-r">
               <Eyebrow className="text-laser">Field notes</Eyebrow>
-              <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] text-white">Writing about game feel and creative engineering.</h2>
-              <p className="mt-4 text-sm leading-6 text-slate-200/80">Notes on PixiJS workflows, interface juice, asset previews, and maintaining fast iteration with a file-based system.</p>
+              <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] text-white">Technical Insights & Engineering Notes.</h2>
+              <p className="mt-4 text-sm leading-6 text-slate-200/80">Deep dives into WebGL optimization, PixiJS performance, React architecture, and the future of browser gaming.</p>
             </div>
             <div className="grid divide-y divide-white/10">
               {latestNotes.map((note) => (

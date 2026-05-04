@@ -1,58 +1,63 @@
 {
-  "id": "neon-ui-sfx-kit",
-  "title": "Neon UI SFX Kit",
-  "slug": "neon-ui-sfx-kit",
-  "headline": "A crisp interface sound pack for futuristic HUDs and menu systems.",
-  "shortDesc": "Button taps, confirm tones, menu sweeps, warning pings, system glitches, and reward stingers.",
-  "description": "A lightweight sound pack for adding premium tactile feedback to sci-fi menus, HUDs, inventory systems, and web interfaces. Designed to pair with vibrant arcade UI and high-contrast motion systems.",
+  "id": "slot-sound-fx-pack",
+  "title": "Slot Game Sound FX Pack",
+  "slug": "slot-sound-fx-pack",
+  "headline": "400+ professionally mastered sound effects for HTML5 slot games — spins, wins, bonuses, and UI feedback.",
+  "shortDesc": "Reel spins, win jingles, big-win stingers, scatter alerts, free-spin intros, coin showers, and button sounds — Howler-ready.",
+  "description": "A comprehensive audio pack built specifically for iGaming HTML5 slots. Every sound is mastered for web delivery: optimised file sizes, consistent loudness levels, and clean loop points. Files ship in both OGG (Web) and MP3 (fallback) formats, ready to drop into a Howler.js audio manager.",
   "category": [
     "Audio",
-    "UI",
-    "Arcade"
+    "Slot Game",
+    "SFX"
   ],
-  "priceCents": 900,
+  "priceCents": 2900,
   "currency": "usd",
   "previewImages": [
     "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=80"
   ],
-  "previewVideo": "/previews/neon-ui-sfx-demo.mp4",
+  "previewVideo": "/previews/slot-sfx-pack-demo.mp4",
   "modelPreviewUrl": "",
   "licenseTiers": [
     {
-      "name": "Personal",
-      "priceCents": 900,
-      "terms": "Use in prototypes, jams, and personal projects."
+      "name": "Developer",
+      "priceCents": 2900,
+      "terms": "Use in one commercial slot game."
     },
     {
-      "name": "Commercial",
-      "priceCents": 2900,
-      "terms": "Use in one commercial product or client project."
+      "name": "Studio",
+      "priceCents": 6900,
+      "terms": "Use across unlimited titles for your studio."
     }
   ],
-  "assetFileKey": "store-assets/neon-ui-sfx-kit.zip",
-  "assetFileName": "neon-ui-sfx-kit.zip",
+  "assetFileKey": "store-assets/slot-sound-fx-pack.zip",
+  "assetFileName": "slot-sound-fx-pack.zip",
   "status": "active",
-  "featured": true,
-  "sortOrder": 2,
-  "stripePriceId": "price_demo_neon_ui_sfx",
+  "featured": false,
+  "sortOrder": 6,
+  "stripePriceId": "price_slot_sfx_pack",
   "features": [
-    "120 short interface sounds normalized for quick implementation.",
-    "Includes hover, click, confirm, error, warning, and reward categories.",
-    "Works well with sci-fi game menus and interactive portfolio UI.",
-    "WAV and compressed preview formats included."
+    "400+ sounds across 12 categories.",
+    "Reel spin, stop, and anticipation sounds (3 intensity levels).",
+    "Win jingles: small, medium, big, and mega-win stingers.",
+    "Free-spin intro, loop BGM, and outro sting.",
+    "Scatter symbol: appear, collect, and count-up sounds.",
+    "UI sounds: button tap, toggle, modal open/close.",
+    "All files are loudness-normalised to -14 LUFS.",
+    "Howler.js sprite map JSON included."
   ],
   "filesIncluded": [
-    "WAV",
-    "OGG",
-    "MP3 previews",
-    "usage notes"
+    "OGG files (primary)",
+    "MP3 files (fallback)",
+    "Howler sprite map JSON",
+    "Category index PDF",
+    "Integration guide"
   ],
   "compatibleWith": [
-    "Unity",
-    "Unreal Engine",
-    "Godot",
-    "Web"
+    "Howler.js",
+    "PixiJS",
+    "Phaser 3",
+    "Web Audio API"
   ],
-  "version": "v1.0",
+  "version": "v1.2",
   "difficulty": "Beginner"
 }

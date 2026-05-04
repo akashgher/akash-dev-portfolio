@@ -1,72 +1,59 @@
 ---
-title: "Neon Combat Arena"
-slug: "neon-combat-arena"
-summary: "A high-contrast third-person arena prototype focused on readable combat, responsive impact, and a vibrant arcade presentation."
-coverImage: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80"
-client: "Internal R&D"
-role: "Gameplay Developer / Technical Artist"
-year: "2026"
-discipline: "Playable prototype"
-impact: "Built a vertical slice combat loop with strong visual feedback and modular encounter pacing."
+title: "Crash & Mines HTML5 Game"
+slug: "crash-mines-html5"
+summary: "A dual-format iGaming title combining a real-time crash multiplier game and a Minesweeper variant, sharing one PixiJS rendering engine and unified audio/animation system."
+coverImage: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=80"
+client: "Crypto Casino Operator"
+role: "Lead Game Developer"
+year: "2025"
+discipline: "HTML5 Game Development"
+impact: "Shipped two game modes on a single shared engine in 8 weeks, reducing asset duplication and maintenance overhead by 60%."
 techStack:
-  - Unreal Engine
-  - Blueprints
-  - Niagara VFX
-  - Blender
-  - Substance Painter
+  - PixiJS v8
+  - TypeScript
+  - GSAP
+  - WebSockets
+  - Howler.js
 tags:
-  - Combat
-  - VFX
-  - Systems
+  - HTML5 Game
+  - PixiJS
+  - Real-Time
 metrics:
-  - label: Prototype scope
-    value: "4 arenas"
-  - label: Feedback states
-    value: "18 cues"
-  - label: Iteration loop
-    value: "2 days"
+  - label: Game modes
+    value: "2 (shared engine)"
+  - label: Latency target
+    value: "< 80ms"
+  - label: Dev timeline
+    value: "8 weeks"
 status: "published"
-publishedAt: "2026-04-18"
+publishedAt: "2025-11-20"
 featured: true
 ---
 
-## Brief
+## The Brief
 
-Neon Combat Arena is a focused vertical slice for a fast third-person combat concept. The goal was not to build a huge game. The goal was to prove the moment-to-moment feel: movement, targeting, hit confirmation, enemy pressure, and the visual language of the world.
+The operator needed two distinct game titles — a Crash multiplier game and a Mines grid game — to go live on the same crypto casino platform. Budget and timeline constraints meant a shared codebase was essential.
 
-The prototype treats readability as a design requirement. Every hit, dodge, interrupt, and enemy wind-up has a clear timing cue so the player can react without needing UI clutter.
+## Shared Engine Architecture
 
-## Core design goals
+Rather than building two separate games, I designed a **GameCore** abstraction layer that both game modes extend:
 
-- Create a combat loop that feels quick, physical, and readable.
-- Build a modular arena language that supports fast layout iteration.
-- Use lighting and VFX to separate player actions, enemy states, and hazards.
-- Keep the prototype small enough to refine repeatedly.
+- A unified **asset manager** handles texture atlases, audio sprites, and animation definitions shared across both modes.
+- A **WebSocket client** with reconnect and state recovery logic is shared, parameterised per game type.
+- The **UI shell** — balance bar, bet controls, history panel — is a single React component layer rendered above the PixiJS canvas.
 
-## Systems built
+Each game mode implements a `GameController` interface with `onServerEvent`, `onBetPlaced`, and `onRoundEnd` methods. Swapping game modes is a matter of mounting a different controller class.
 
-### Combat controller
+## Crash Game
 
-The player controller combines directional dashes, light and heavy strikes, lock-on orientation, short invulnerability windows, and hit-stop. The result is a responsive base that can support larger ability systems later.
+The crash multiplier uses a live WebSocket feed from the server. The graph line is drawn with `PIXI.Graphics` each frame, plotting server-confirmed multiplier values. A custom GSAP ticker handles the smooth interpolation between server ticks to keep the animation fluid at 60fps regardless of server update rate.
 
-### Enemy pressure model
+The rocket/character animation is a Spine skeletal animation that reacts to multiplier milestones — subtle idle, tense lean at 2x, full shake at 5x+.
 
-Instead of every enemy attacking randomly, the encounter uses pressure windows. Only a limited number of enemies are allowed to commit to high-risk attacks at once. This keeps the arena tense without becoming unreadable.
+## Mines Game
 
-### Visual feedback stack
+The Mines grid is a 5×5 interactive board. Each cell is a `PIXI.Container` wrapping an idle tile, a hover state, a reveal animation, and a mine explosion sequence. The game waits for server confirmation before playing the reveal animation, preventing client-side prediction exploits.
 
-Every important action uses three feedback layers:
+## Result
 
-1. animation response
-2. camera impulse or hit-stop
-3. color-coded VFX event
-
-This layered approach makes each action feel more expensive and intentional without requiring complex assets.
-
-## Art direction
-
-The arena uses a clean arcade palette: aqua for navigation, coral for threat, and warm amber for reward signals. Materials are intentionally simple so lighting and post-processing can carry the mood.
-
-## Outcome
-
-The project became a strong portfolio case study because it shows both design taste and production thinking. The prototype can be extended into a roguelite arena game, a combat design reel, or a store-ready sample project.
+Both titles launched on schedule. The shared engine cut maintenance work significantly — a single hotfix or audio update propagates to both games at once.

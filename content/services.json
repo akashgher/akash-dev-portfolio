@@ -1,37 +1,37 @@
 [
   {
-    "title": "Playable Prototype Sprint",
-    "slug": "prototype-sprint",
-    "summary": "A focused sprint to turn a mechanics idea into a pitchable game prototype with clear interaction, feedback, and presentation polish.",
-    "engagement": "2-4 weeks",
-    "deliverables": ["Playable build", "Mechanics brief", "Feedback pass", "Pitch capture"]
+    "title": "Custom Game Engine Development",
+    "slug": "custom-engine-dev",
+    "summary": "Building bespoke 2D/3D game engines tailored to specific gameplay requirements using PixiJS, WebGL, or Three.js.",
+    "engagement": "8-12 weeks",
+    "deliverables": ["Custom Engine Core", "API Documentation", "Performance Benchmarks", "Sample Implementation"]
   },
   {
-    "title": "WebGL Product Showcase",
-    "slug": "webgl-showcase",
-    "summary": "High-impact landing pages and product detail experiences with 3D model previews, scroll reveals, and cinematic art direction.",
+    "title": "High-Performance Web Apps",
+    "slug": "web-app-dev",
+    "summary": "Developing scalable, reactive web applications with a focus on low-latency interactions and high-density data visualization.",
+    "engagement": "4-10 weeks",
+    "deliverables": ["Next.js/React App", "State Management Architecture", "CI/CD Pipeline", "Unit Tests"]
+  },
+  {
+    "title": "Interactive Marketing Experiences",
+    "slug": "interactive-marketing",
+    "summary": "Creating high-fidelity, interactive campaign microsites and product reveals that drive user engagement and conversion.",
     "engagement": "3-6 weeks",
-    "deliverables": ["Next.js site", "R3F viewer", "Motion system", "Analytics hooks"]
+    "deliverables": ["Microsite build", "Motion Graphics", "Social Integration", "Analytics Dashboard"]
   },
   {
-    "title": "Game UI / HUD System",
-    "slug": "game-ui-hud-system",
-    "summary": "Menu, HUD, inventory, and upgrade screens designed as reusable components with motion, state, and readability rules.",
-    "engagement": "2-5 weeks",
-    "deliverables": ["UI kit", "HUD prototype", "Motion spec", "Component map"]
+    "title": "Technical Art & Shaders",
+    "slug": "tech-art",
+    "summary": "Specialized GLSL shader development and visual effects for browser-based games and high-end interactive interfaces.",
+    "engagement": "Retainer / Project",
+    "deliverables": ["Custom Shaders", "VFX Systems", "Optimization Report", "Integration Guide"]
   },
   {
-    "title": "Asset Store Setup",
-    "slug": "asset-store-setup",
-    "summary": "Creator-owned store architecture with JSON products, license tiers, Stripe checkout, and secure signed-download delivery hooks.",
-    "engagement": "1-3 weeks",
-    "deliverables": ["Storefront", "Checkout route", "Product schema", "Download flow"]
-  },
-  {
-    "title": "Technical Art Pipeline",
-    "slug": "technical-art-pipeline",
-    "summary": "Shader, material, VFX, and asset pipeline support for teams that need reusable systems instead of one-off visuals.",
-    "engagement": "Consulting",
-    "deliverables": ["Shader setup", "Asset rules", "Tool notes", "Optimization pass"]
+    "title": "Frontend Performance Audit",
+    "slug": "performance-audit",
+    "summary": "In-depth analysis and optimization of existing web applications to improve Core Web Vitals and interaction smoothness.",
+    "engagement": "1-2 weeks",
+    "deliverables": ["Performance Report", "Optimization Roadmap", "Implementation Support"]
   }
 ]

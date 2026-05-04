@@ -29,6 +29,7 @@ const maxWidthByConfig = {
   standard: "max-w-6xl",
   wide: "max-w-7xl",
   ultra: "max-w-[92rem]",
+  full: "max-w-none",
 } as const;
 
 async function getSearchItems(): Promise<SearchItem[]> {
@@ -40,11 +41,11 @@ async function getSearchItems(): Promise<SearchItem[]> {
     getAllProducts(),
   ]);
 
-  return [
+  const allItems: SearchItem[] = [
     ...casestudies.map((item) => ({
       title: item.frontmatter.title,
       href: `/casestudies/${item.slug}`,
-      type: "project" as const, // Keep as "project" for search category grouping if desired, or change to "casestudy"
+      type: "project" as const,
       summary: item.frontmatter.summary || item.frontmatter.excerpt,
       tags: [...(item.frontmatter.tags || []), ...(item.frontmatter.techStack || [])],
     })),
@@ -77,6 +78,22 @@ async function getSearchItems(): Promise<SearchItem[]> {
       tags: [...(item.category || []), ...(item.compatibleWith || []), ...(item.features || [])],
     })),
   ];
+
+  // Extract unique tags and add them as "Topic" search items
+  const uniqueTags = new Set<string>();
+  allItems.forEach(item => {
+    item.tags?.forEach(tag => uniqueTags.add(tag));
+  });
+
+  const tagItems: SearchItem[] = Array.from(uniqueTags).map(tag => ({
+    title: tag,
+    href: `/tags/${encodeURIComponent(tag)}`,
+    type: "tag" as const,
+    summary: "Browse all content with this topic",
+    tags: [tag]
+  }));
+
+  return [...allItems, ...tagItems];
 }
 
 export async function SiteShell({
@@ -104,7 +121,8 @@ export async function SiteShell({
         `theme-${resolvedTheme}`,
         `mode-${config.appearance}`,
         `cards-${config.cardStyle}`,
-        `motion-${config.animationLevel}`
+        `motion-${config.animationLevel}`,
+        `width-${config.containerWidth}`
       )}
       data-theme={resolvedTheme}
       data-mode={config.appearance}

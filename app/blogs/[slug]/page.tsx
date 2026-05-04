@@ -5,6 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { SiteShell } from "@/components/site-shell";
 import { DemoImage } from "@/components/media";
 import { Badge, Card, Eyebrow } from "@/components/ui";
+import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
@@ -38,6 +39,16 @@ const mdxComponents = {
     const id = slugify(typeof children === "string" ? children : "");
     return <h4 id={id}>{children}</h4>;
   },
+  pre: ({ children }: { children?: React.ReactNode }) => {
+    // next-mdx-remote wraps code in pre > code
+    // We want to extract the props from the code element
+    const codeElement = (children as any)?.props;
+    return (
+      <CodeBlock className={codeElement?.className}>
+        {codeElement?.children}
+      </CodeBlock>
+    );
+  },
 };
 
 export default async function BlogPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,7 +63,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
 
   return (
     <SiteShell routeKey="blogs">
-      <article className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+      <article className="site-container px-6 pt-10 pb-20 md:pb-24">
         <Link
           href="/blogs"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 backdrop-blur transition hover:border-[color:var(--shell-accent-soft)] hover:bg-[color:var(--shell-accent-bg)] hover:text-[color:var(--shell-accent)] mb-8 no-print"
@@ -71,9 +82,11 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
               {time} min read
             </Badge>
             {(post.frontmatter.tags || []).map((tag) => (
-              <Badge key={tag} className="bg-white/[0.04] text-slate-400 hover:text-white transition-colors cursor-default uppercase tracking-wider text-[10px]">
-                {tag}
-              </Badge>
+              <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
+                <Badge className="bg-white/[0.04] text-slate-400 hover:text-white hover:bg-earth transition-all cursor-pointer uppercase tracking-wider text-[10px]">
+                  {tag}
+                </Badge>
+              </Link>
             ))}
           </div>
           <ArticleActions title={post.frontmatter.title} />

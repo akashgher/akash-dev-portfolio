@@ -1,0 +1,75 @@
+---
+title: "PixiJS Slot Game Engine"
+slug: "pixi-slot-engine"
+summary: "A high-performance, configurable slot machine engine built with PixiJS v8 — from spinning reels and win-line evaluation to bonus rounds and sound management."
+coverImage: "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1600&q=80"
+client: "iGaming Studio"
+role: "Lead Game Developer"
+year: "2026"
+discipline: "HTML5 Game Engine"
+impact: "Reduced time-to-ship for new slot themes from 6 weeks to under 10 days by building a fully data-driven engine."
+techStack:
+  - PixiJS v8
+  - TypeScript
+  - GSAP
+  - Howler.js
+  - Spine
+tags:
+  - Slot Game
+  - PixiJS
+  - Game Engine
+metrics:
+  - label: Reel symbols
+    value: "50+ types"
+  - label: FPS target
+    value: "60 FPS"
+  - label: Theme swap time
+    value: "< 1 day"
+status: "published"
+publishedAt: "2026-04-20"
+featured: true
+---
+
+## The Brief
+
+The client needed a reusable slot engine that could ship multiple game themes on a tight schedule. The key constraint was that artists and designers had to be able to swap out a theme — symbols, background, paytable, colors, sounds — without touching any engine code.
+
+## Architecture
+
+The engine is split into two layers: the **core engine** and the **theme manifest**.
+
+The core engine handles all game logic: reel spinning physics, symbol evaluation, win-line calculation, RTP simulation, and bonus round state machines.
+
+The theme manifest is a single JSON file that declares symbol definitions, reel strips, paytable multipliers, asset paths, and sound cues. Swapping a theme is literally swapping one JSON file and an asset bundle.
+
+## Reel Physics & Animation
+
+Standard slot reels feel cheap when they just teleport symbols into place. I implemented a physics-based spin using GSAP:
+
+- **Anticipation**: the reel briefly pulls back before launching.
+- **Overshoot**: it spins past the target by a configurable amount.
+- **Settle**: it springs back to the final position with an easing curve.
+
+This gives each spin a satisfying, weighty feel without requiring complex physics simulation.
+
+## Win Presentation System
+
+Win celebrations are handled by a dedicated Win Presenter that sequences:
+
+1. Win line highlights (animated polyline paths over winning symbols).
+2. Symbol win animations (Spine skeletal animations).
+3. Coin burst particle effects using `PIXI.ParticleContainer`.
+4. Score counter animated via GSAP numerical tween.
+5. Audio layering — base win sound, then a multiplier sting for big wins.
+
+Each stage is orchestrated by a `SequenceRunner` class that manages async chain logic cleanly.
+
+## Performance Optimization
+
+- All symbol textures are packed into a single atlas per theme, cutting draw calls from ~100 to under 5 per frame.
+- Spine animations are cached and pooled to avoid costly instantiation mid-session.
+- Background scenes use layered `PIXI.TilingSprite` for parallax without Canvas API overhead.
+
+## Result
+
+The engine powers 4 live slot titles. Each new theme was delivered in under 10 days, against a previous industry baseline of 5–6 weeks.

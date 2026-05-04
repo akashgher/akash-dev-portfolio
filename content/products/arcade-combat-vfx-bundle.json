@@ -1,57 +1,67 @@
 {
-  "id": "arcade-combat-vfx-bundle",
-  "title": "Arcade Combat VFX Bundle",
-  "slug": "arcade-combat-vfx-bundle",
-  "headline": "Impact bursts, dash trails, damage sparks, and stylized combat feedback effects.",
-  "shortDesc": "A compact VFX bundle for action prototypes, arena games, and animated combat reels.",
-  "description": "A punchy VFX bundle designed around readable combat feedback. Use it for hit confirms, dash trails, parry flashes, enemy alerts, charge-ups, and reward moments.",
+  "id": "slot-game-ui-pack",
+  "title": "Slot Game UI Pack — PixiJS",
+  "slug": "slot-game-ui-pack",
+  "headline": "A complete, production-ready UI component pack for HTML5 slot games built with PixiJS.",
+  "shortDesc": "Spin buttons, paytable screens, win celebrations, bonus overlays, balance bars, and more — all in TypeScript.",
+  "description": "A battle-tested component library extracted from multiple shipped slot titles. Every component is fully data-driven, supports theming via a config object, and is optimized for 60fps rendering on mobile browsers. Drop it into any PixiJS project and have a complete UI in hours.",
   "category": [
-    "VFX",
-    "Combat",
-    "Game Feel"
+    "PixiJS",
+    "Slot Game",
+    "UI Kit"
   ],
-  "priceCents": 2200,
+  "priceCents": 4900,
   "currency": "usd",
   "previewImages": [
-    "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=80"
+    "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80"
   ],
-  "previewVideo": "/previews/combat-vfx-demo.mp4",
+  "previewVideo": "/previews/slot-ui-pack-demo.mp4",
   "modelPreviewUrl": "",
   "licenseTiers": [
     {
       "name": "Personal",
-      "priceCents": 2200,
-      "terms": "For personal prototypes and learning."
+      "priceCents": 4900,
+      "terms": "For personal projects, learning, and non-commercial builds."
     },
     {
       "name": "Commercial",
-      "priceCents": 5400,
-      "terms": "For one commercial product or client build."
+      "priceCents": 9900,
+      "terms": "For one commercial game or client delivery."
+    },
+    {
+      "name": "Studio",
+      "priceCents": 19900,
+      "terms": "Unlimited projects and seats for your studio."
     }
   ],
-  "assetFileKey": "store-assets/arcade-combat-vfx-bundle.zip",
-  "assetFileName": "arcade-combat-vfx-bundle.zip",
+  "assetFileKey": "store-assets/slot-game-ui-pack.zip",
+  "assetFileName": "slot-game-ui-pack.zip",
   "status": "active",
-  "featured": false,
-  "sortOrder": 5,
-  "stripePriceId": "price_demo_combat_vfx",
+  "featured": true,
+  "sortOrder": 1,
+  "stripePriceId": "price_slot_ui_pack",
   "features": [
-    "Impact, parry, dash, charge, warning, and reward effects.",
-    "Color-coded variants for player, enemy, and hazard states.",
-    "Built around readability and quick implementation.",
-    "Includes timing notes for animation and hit-stop pairing."
+    "Spin button with idle, hover, spin, and win states.",
+    "Animated reel frame with configurable symbol slots.",
+    "Win-line overlay system with path rendering.",
+    "Paytable screen with scrollable symbol rows.",
+    "Bonus intro and outro overlay panels.",
+    "Balance bar, bet selector, and auto-spin controls.",
+    "Full theme config object for colors, fonts, and icons."
   ],
   "filesIncluded": [
-    "VFX textures",
-    "sprite sheets",
-    "timing notes",
-    "engine import guide"
+    "TypeScript source (PixiJS v8)",
+    "Texture atlas + JSON manifest",
+    "Theme config reference",
+    "Integration guide (README)",
+    "Example game project"
   ],
   "compatibleWith": [
-    "Unity",
-    "Unreal Engine",
-    "Godot"
+    "PixiJS v7",
+    "PixiJS v8",
+    "Phaser 3"
   ],
-  "version": "v1.0",
+  "version": "v2.1",
   "difficulty": "Intermediate"
 }
