@@ -142,7 +142,7 @@ export async function SiteShell({
           <div className="site-nav-center">
             <div className="site-nav-center-inner">
               <div className={navClass}>
-                {navItems.map((item) => (
+                {config.navigation.map((item) => (
                   <NavLink
                     key={item.key}
                     href={item.href}
@@ -150,7 +150,7 @@ export async function SiteShell({
                       config.icons.navbar.enabled ? (
                         <span className={navIconClass(config.icons.navbar.style)} aria-hidden="true">
                           <ConfigurableIcon
-                            name={config.icons.navbar.items[item.key]}
+                            name={config.icons.navbar.items[item.key as RouteThemeKey]}
                             size={config.icons.navbar.style === "badge" ? 13 : 15}
                             className="text-current"
                           />
@@ -179,11 +179,11 @@ export async function SiteShell({
         <div className="flex flex-col justify-between gap-6 py-8 text-sm text-slate-300/80 md:flex-row md:items-center">
           <p>{config.footerText}</p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/casestudies" className="hover:text-[color:var(--shell-accent)]">Case Studies</Link>
-            <Link href="/projects" className="hover:text-[color:var(--shell-accent)]">Projects</Link>
-            <Link href="/studio" className="hover:text-[color:var(--shell-accent)]">Studio</Link>
-            <Link href="/store" className="hover:text-[color:var(--shell-accent)]">Store</Link>
-            <Link href="/login" className="hover:text-[color:var(--shell-accent)]">Login</Link>
+            {config.footerLinks.map((link) => (
+              <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)]">
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </footer>

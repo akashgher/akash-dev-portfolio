@@ -7,23 +7,7 @@ import { Badge, Card, Eyebrow } from "@/components/ui";
 import { getAllMdx, getAllProducts, getServices, getSiteConfig } from "@/lib/content";
 import { money } from "@/lib/utils";
 
-const principles = [
-  {
-    "icon": <Gamepad2 size={18} />,
-    "title": "Performance First",
-    "text": "Every interaction is optimized for 60fps. I prioritize smooth rendering and low-latency feedback in every project."
-  },
-  {
-    "icon": <Sparkles size={18} />,
-    "title": "Creative Engineering",
-    "text": "Combining artistic vision with technical precision to build interfaces that are both beautiful and functionally robust."
-  },
-  {
-    "icon": <Boxes size={18} />,
-    "title": "Modular Architecture",
-    "text": "Building scalable systems using modern frameworks and patterns, ensuring long-term maintainability and ease of iteration."
-  }
-];
+import { LucideIcon } from "@/components/media";
 
 export default async function HomePage() {
   const [casestudies, products, blogs, writings, services, siteConfig] = await Promise.all([
@@ -41,15 +25,15 @@ export default async function HomePage() {
 
   return (
     <SiteShell routeKey="home">
-      <Hero />
+      <Hero hero={siteConfig.hero} />
 
       <section className="site-container px-6 pb-24">
         <div className="grid gap-4 md:grid-cols-3">
-          {principles.map((item) => (
+          {siteConfig.principles.map((item) => (
             <Card key={item.title} className="group">
               {siteConfig.icons.sections.enabled && siteConfig.icons.sections.homeCards ? (
                 <div className="mb-5 grid h-11 w-11 place-items-center rounded-2xl border border-orbit/25 bg-orbit/10 text-orbit transition group-hover:bg-orbit group-hover:text-[#25110d]">
-                  {item.icon}
+                  <LucideIcon name={item.icon} size={18} />
                 </div>
               ) : null}
               <h3 className="text-xl font-black tracking-tight text-white">{item.title}</h3>

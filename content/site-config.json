@@ -10,6 +10,197 @@
   "animationLevel": "rich",
   "showAdminLink": true,
   "showToc": true,
+  "navigation": [
+    {
+      "key": "home",
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "key": "casestudies",
+      "href": "/casestudies",
+      "label": "Case Studies"
+    },
+    {
+      "key": "projects",
+      "href": "/projects",
+      "label": "Projects"
+    },
+    {
+      "key": "blogs",
+      "href": "/blogs",
+      "label": "Blog"
+    },
+    {
+      "key": "writings",
+      "href": "/writings",
+      "label": "Writing"
+    },
+    {
+      "key": "studio",
+      "href": "/studio",
+      "label": "Studio"
+    },
+    {
+      "key": "store",
+      "href": "/store",
+      "label": "Store"
+    },
+    {
+      "key": "labs",
+      "href": "/labs",
+      "label": "Labs"
+    },
+    {
+      "key": "about",
+      "href": "/about",
+      "label": "About"
+    }
+  ],
+  "footerLinks": [
+    {
+      "href": "/casestudies",
+      "label": "Case Studies"
+    },
+    {
+      "href": "/projects",
+      "label": "Projects"
+    },
+    {
+      "href": "/studio",
+      "label": "Studio"
+    },
+    {
+      "href": "/store",
+      "label": "Store"
+    },
+    {
+      "href": "/login",
+      "label": "Login"
+    }
+  ],
+  "hero": {
+    "eyebrow": "HTML5 Games / PixiJS / Creative Frontend",
+    "title": "I build high-performance web apps and immersive HTML5 games that captivate players.",
+    "description": "Full-stack developer specializing in React, PixiJS, and WebGL. I focus on creating smooth 60 FPS interactive experiences, modular game systems, and robust frontend architectures for modern browsers.",
+    "primaryAction": {
+      "label": "Explore case studies",
+      "href": "/casestudies"
+    },
+    "secondaryAction": {
+      "label": "Hire the studio",
+      "href": "/studio"
+    },
+    "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80",
+    "stats": [
+      [
+        "5+",
+        "Years Experience"
+      ],
+      [
+        "50+",
+        "Live Projects"
+      ],
+      [
+        "99.9%",
+        "Client Satisfaction"
+      ]
+    ],
+    "features": [
+      {
+        "title": "Scalable Web Architecture",
+        "text": "Building robust, maintainable frontend systems using Next.js, TypeScript, and modern state management.",
+        "icon": "Code2"
+      },
+      {
+        "title": "HTML5 Game Development",
+        "text": "Specialized in PixiJS and Phaser for cross-platform browser games with smooth 60fps performance.",
+        "icon": "Gamepad2"
+      },
+      {
+        "title": "Interactive UI/UX",
+        "text": "Creating high-fidelity interfaces with Framer Motion and GSAP for a premium user experience.",
+        "icon": "Sparkles"
+      }
+    ],
+    "focus": {
+      "label": "current focus",
+      "text": "HTML5 mini-games and juicy UI systems"
+    }
+  },
+  "studio": {
+    "title": "A small creative technology studio for browser games, launch visuals, and playful digital products.",
+    "description": "We combine game feel, bright art direction, technical implementation, and polished web presentation to turn ideas into memorable interactive experiences.",
+    "stats": [
+      {
+        "icon": "Radar",
+        "value": "2-6 weeks",
+        "text": "Typical sprint length for HTML5 mini-games, campaign microsites, and creator storefront systems.",
+        "accent": "orbit"
+      },
+      {
+        "icon": "Sparkles",
+        "value": "Launch-ready",
+        "text": "Deliverables are structured so they can move from prototype to live site without rewrites.",
+        "accent": "laser"
+      }
+    ]
+  },
+  "about": {
+    "title": "Crafting high-performance web experiences and immersive browser games.",
+    "description": "I am a senior frontend engineer and game developer with a passion for building interactive worlds. With over 5 years of experience in the industry, I specialize in bridging the gap between traditional web development and high-performance game engineering. My goal is to create products that are not only functional but also deeply engaging and delightful to use.",
+    "stats": [
+      {
+        "icon": "Gamepad2",
+        "title": "Gameplay & Interaction",
+        "text": "I specialize in creating fluid, responsive interaction models and gameplay mechanics that feel \"juicy\" and intuitive.",
+        "accent": "orbit"
+      },
+      {
+        "icon": "Braces",
+        "title": "Full-Stack Capabilities",
+        "text": "From building complex frontend architectures in React to developing robust backend services and game servers.",
+        "accent": "electric"
+      },
+      {
+        "icon": "Layers3",
+        "title": "Technical Art & Tools",
+        "text": "I bridge the gap between art and code, developing custom shaders, asset pipelines, and internal tools for creative teams.",
+        "accent": "laser"
+      }
+    ],
+    "stack": [
+      [
+        "Frontend",
+        "Next.js, React, Tailwind, Framer Motion, PixiJS, R3F"
+      ],
+      [
+        "Game craft",
+        "PixiJS, Phaser-friendly UI, Unity, Blender, shaders, VFX"
+      ],
+      [
+        "Systems",
+        "Content pipelines, asset stores, admin workflows, launch pages"
+      ]
+    ]
+  },
+  "principles": [
+    {
+      "icon": "Gamepad2",
+      "title": "Performance First",
+      "text": "Every interaction is optimized for 60fps. I prioritize smooth rendering and low-latency feedback in every project."
+    },
+    {
+      "icon": "Sparkles",
+      "title": "Creative Engineering",
+      "text": "Combining artistic vision with technical precision to build interfaces that are both beautiful and functionally robust."
+    },
+    {
+      "icon": "Boxes",
+      "title": "Modular Architecture",
+      "text": "Building scalable systems using modern frameworks and patterns, ensuring long-term maintainability and ease of iteration."
+    }
+  ],
   "routeThemes": {
     "home": "fiesta",
     "projects": "doodle",

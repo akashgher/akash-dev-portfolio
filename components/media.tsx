@@ -1,11 +1,24 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import * as Icons from "lucide-react";
+import type { LucideProps } from "lucide-react";
+
+export type IconName = keyof typeof Icons;
+
+interface LucideIconProps extends LucideProps {
+  name: string;
+}
+
+export function LucideIcon({ name, ...props }: LucideIconProps) {
+  const Icon = (Icons as any)[name] || Icons.HelpCircle;
+  return <Icon {...props} />;
+}
 
 type DemoImageProps = HTMLAttributes<HTMLDivElement> & {
   src?: string;
   alt: string;
   label?: string;
-  tone?: "default" | "cosmos" | "earth" | "paper";
+  tone?: "default" | "cosmos" | "earth" | "paper" | "neon";
 };
 
 const toneClassMap = {
@@ -13,6 +26,7 @@ const toneClassMap = {
   cosmos: "bg-[radial-gradient(circle_at_18%_22%,rgba(120,131,255,0.24),transparent_28%),radial-gradient(circle_at_84%_18%,rgba(53,215,255,0.16),transparent_32%),radial-gradient(circle_at_62%_78%,rgba(165,105,255,0.20),transparent_28%)] from-[#06081a]/85 via-[#101a39]/[0.24]",
   earth: "bg-[radial-gradient(circle_at_20%_20%,rgba(71,198,153,0.22),transparent_30%),radial-gradient(circle_at_80%_18%,rgba(69,168,232,0.18),transparent_30%),radial-gradient(circle_at_65%_78%,rgba(135,212,111,0.16),transparent_28%)] from-[#081919]/85 via-[#0c2636]/[0.24]",
   paper: "bg-[radial-gradient(circle_at_20%_20%,rgba(255,196,132,0.18),transparent_28%),radial-gradient(circle_at_84%_20%,rgba(255,231,194,0.16),transparent_32%)] from-[#1d1610]/80 via-[#231c16]/[0.22]",
+  neon: "bg-[radial-gradient(circle_at_15%_15%,rgba(255,0,212,0.18),transparent_25%),radial-gradient(circle_at_85%_15%,rgba(0,255,255,0.16),transparent_25%),radial-gradient(circle_at_50%_80%,rgba(138,43,226,0.14),transparent_30%)] from-[#120024]/90 via-[#1a0033]/[0.26]",
 };
 
 export function DemoImage({ src, alt, label, tone = "default", className = "", ...props }: DemoImageProps) {

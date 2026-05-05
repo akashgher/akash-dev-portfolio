@@ -1,32 +1,36 @@
-import { ArrowRight, Radar, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Badge, Card, Eyebrow, Input, Textarea } from "@/components/ui";
-import { getServices, getTestimonials } from "@/lib/content";
+import { getServices, getTestimonials, getSiteConfig } from "@/lib/content";
+import { LucideIcon } from "@/components/media";
 
 export default async function StudioPage() {
-  const [services, testimonials] = await Promise.all([getServices(), getTestimonials()]);
+  const [services, testimonials, siteConfig] = await Promise.all([
+    getServices(), 
+    getTestimonials(),
+    getSiteConfig()
+  ]);
+
+  const { studio } = siteConfig;
 
   return (
     <SiteShell routeKey="studio">
       <section className="site-container grid gap-10 px-6 py-20 md:py-24 lg:grid-cols-[0.95fr_1.05fr]">
         <div>
           <Eyebrow>studio.sky.in</Eyebrow>
-          <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">A small creative technology studio for browser games, launch visuals, and playful digital products.</h1>
+          <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">{studio.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200/80">
-            We combine game feel, bright art direction, technical implementation, and polished web presentation to turn ideas into memorable interactive experiences.
+            {studio.description}
           </p>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <Card>
-              <Radar className="text-orbit" />
-              <p className="mt-5 text-3xl font-black text-white">2-6 weeks</p>
-              <p className="mt-2 text-sm text-slate-200/80">Typical sprint length for HTML5 mini-games, campaign microsites, and creator storefront systems.</p>
-            </Card>
-            <Card>
-              <Sparkles className="text-laser" />
-              <p className="mt-5 text-3xl font-black text-white">Launch-ready</p>
-              <p className="mt-2 text-sm text-slate-200/80">Deliverables are structured so they can move from prototype to live site without rewrites.</p>
-            </Card>
+            {studio.stats.map((stat) => (
+              <Card key={stat.value}>
+                <LucideIcon name={stat.icon} className={`text-${stat.accent}`} />
+                <p className="mt-5 text-3xl font-black text-white">{stat.value}</p>
+                <p className="mt-2 text-sm text-slate-200/80">{stat.text}</p>
+              </Card>
+            ))}
           </div>
         </div>
 
