@@ -80,7 +80,7 @@ export const defaultSiteConfig: SiteConfig = {
   footerText: "SKY Interactive - HTML5 games, PixiJS interfaces, playful web experiences, and creator assets.",
   adminNote: "MDX + JSON control center",
   appearance: "dark",
-  navStyle: "minimal",
+  navStyle: "pill",
   containerWidth: "wide",
   cardStyle: "glass",
   animationLevel: "rich",

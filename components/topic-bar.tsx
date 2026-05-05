@@ -211,6 +211,9 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
               </button>
             );
           })}
+          
+          {/* Trailing Spacer to prevent overlap with right arrow */}
+          <div className="w-10 shrink-0" />
         </div>
       </div>
     </div>
