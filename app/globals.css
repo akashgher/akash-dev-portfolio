@@ -562,7 +562,7 @@ html[data-mode="light"] .site-bg .soft-orb {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem;
+  padding: 0.45rem;
   backdrop-filter: blur(24px);
   overflow-x: auto;
   scrollbar-width: none;
@@ -587,7 +587,7 @@ html[data-mode="light"] .site-bg .soft-orb {
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.9rem;
   color: rgba(226, 232, 240, 0.9);
   font-size: 0.875rem;
   font-weight: 700;
@@ -606,8 +606,8 @@ html[data-mode="light"] .site-bg .soft-orb {
 }
 .site-action-btn {
   display: grid;
-  height: 2.75rem;
-  width: 2.75rem;
+  height: 2.6rem;
+  width: 2.6rem;
   place-items: center;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -690,8 +690,8 @@ html[data-mode="light"] .site-bg .soft-orb {
 }
 .site-action-btn {
   display: grid;
-  height: 2.8rem;
-  width: 2.8rem;
+  height: 2.6rem;
+  width: 2.6rem;
   place-items: center;
   border-radius: 0;
   border: 0;
@@ -741,8 +741,7 @@ html[data-mode="light"] .site-bg .soft-orb {
 
 /* Centered premium navbar with left logo, right search/profile controls, and pin support */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 60;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   backdrop-filter: blur(24px);
@@ -762,13 +761,13 @@ html[data-mode="light"] .site-header [class*="text-slate-300"] {
   color: #475569 !important;
 }
 html[data-nav-pinned="true"] .site-header {
-  position: fixed;
-  inset-inline: 0;
+  position: sticky;
   top: 0;
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.18);
 }
 html[data-nav-pinned="true"] .site-bg {
-  padding-top: 72px;
+  /* No padding-top needed for sticky */
+  padding-top: 0;
 }
 .site-nav {
   display: grid;
@@ -871,7 +870,7 @@ html[data-nav-pinned="true"] .site-bg {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  height: 2.6rem;
+  height: 2.4rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.07);
@@ -883,7 +882,7 @@ html[data-nav-pinned="true"] .site-bg {
 }
 @media (min-width: 768px) {
   .site-search-field {
-    height: 3.1rem;
+    height: 2.9rem;
     padding: 0 1rem;
   }
 }
@@ -1108,8 +1107,8 @@ html[data-mode="light"] .site-bg .site-search-empty {
   min-width: 8rem;
 }
 .site-action-btn {
-  height: 2.2rem;
-  width: 2.2rem;
+  height: 2.1rem;
+  width: 2.1rem;
 }
 
 @media (max-width: 1360px) {
@@ -1343,10 +1342,235 @@ html[data-full-width="true"] .max-w-\[92rem\] {
   
   /* Page breaks */
   h1, h2, h3 {
+  }
+  .site-nav-center {
+    display: flex !important;
+    justify-content: center;
+  }
+  .site-nav-center-inner {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .nav-cluster {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 100%;
+  }
+  .site-search {
+    display: block;
+    width: clamp(8rem, 18vw, 10rem);
+    flex-basis: auto;
+    min-width: 8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    grid-template-columns: auto 1fr auto !important;
+    gap: 0.6rem;
+  }
+  .site-nav-center {
+    display: flex !important;
+    justify-content: center;
+  }
+  .nav-cluster {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .site-search {
+    display: block;
+    width: clamp(7rem, 16vw, 8rem);
+    min-width: 7rem;
+  }
+  .nav-actions {
+    gap: 0.3rem;
+  }
+  .site-action-btn {
+    height: 2rem;
+    width: 2rem;
+  }
+}
+
+/* Full width layout toggle */
+html[data-full-width="true"] .max-w-\[92rem\] {
+  max-width: none !important;
+}
+
+/* ── Print Styles (Save as PDF) ────────────────────────────────── */
+@media print {
+  /* Hide everything with .no-print class and common UI elements */
+  .no-print,
+  .site-header,
+  header,
+  footer,
+  aside,
+  .nav-actions,
+  .nav-cluster,
+  [aria-label="Site actions"],
+  button,
+  .fixed,
+  .sticky {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Reset layout for print */
+  body, html {
+    background: white !important;
+    color: black !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  
+  .site-bg, .site-bg::before, .site-bg::after {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Specifically hide the background patterns but keep the container */
+  .site-bg::before, .site-bg::after {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  article {
+    display: block !important;
+    margin: 0 !important;
+    padding: 2cm !important; /* Proper margin for PDF */
+    width: 100% !important;
+    max-width: none !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Force clean background for cards during print — remove borders */
+  .panel, .Card, [class*="rounded"], .mdx {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mx-auto {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .mdx {
+    color: black !important;
+    font-size: 11pt !important;
+  }
+  
+  .mdx h1, .mdx h2, .mdx h3, .mdx h4 {
+    color: black !important;
+    page-break-after: avoid;
+  }
+
+  .mdx pre, .mdx code {
+    background: #f8f8f8 !important;
+    color: black !important;
+    border: 1px solid #ddd !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+  }
+
+  /* Ensure images print well */
+  img, .DemoImage img, .DemoImage > img {
+    position: static !important;
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    page-break-inside: avoid;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: contain !important;
+  }
+  
+  /* Hide decorative elements on images in print */
+  .DemoImage div, 
+  .DemoImage span,
+  .DemoImage [class*="bg-gradient"] {
+    display: none !important;
+  }
+
+  .DemoImage {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  /* Link handling for print */
+  a {
+    text-decoration: none !important;
+    color: #333 !important;
+  }
+  
+  /* Page breaks */
+  h1, h2, h3 {
     page-break-after: avoid;
   }
   
   p, blockquote, pre {
     page-break-inside: avoid;
   }
+}
+
+/* Topic Bar Sticky & Full Width Logic */
+.topic-bar-container {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  margin: 0;
+  z-index: 45;
+  transition: all 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-bottom: 1px solid transparent;
+}
+
+.topic-bar-stuck {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background: var(--shell-header);
+  backdrop-filter: blur(28px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+html[data-nav-pinned="true"] .topic-bar-container {
+  top: 61px;
+}
+
+.mode-light .topic-bar-stuck {
+  background: var(--shell-header);
+  border-bottom-color: rgba(15, 23, 42, 0.12);
 }

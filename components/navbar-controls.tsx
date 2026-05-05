@@ -129,7 +129,7 @@ export function NavbarControls({
           aria-label="Settings"
           title="Settings"
         >
-          <Settings size={21} strokeWidth={2.5} aria-hidden="true" />
+          <Settings size={20} strokeWidth={2.5} aria-hidden="true" />
         </MagneticIconButton>
 
         <AnimatePresence>
@@ -216,7 +216,7 @@ export function NavbarControls({
         ariaLabel={showAdminLink ? "Open admin dashboard" : "Login"}
         title={showAdminLink ? "Admin" : "Login"}
       >
-        <UserRound size={21} strokeWidth={2.5} aria-hidden="true" />
+        <UserRound size={20} strokeWidth={2.5} aria-hidden="true" />
       </MagneticIconLink>
     </div>
   );

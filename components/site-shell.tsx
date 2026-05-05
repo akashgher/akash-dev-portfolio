@@ -127,7 +127,7 @@ export async function SiteShell({
       data-theme={resolvedTheme}
       data-mode={config.appearance}
     >
-      <header className="site-header border-b border-white/10 bg-[color:var(--shell-header)] px-4 py-3 backdrop-blur-2xl">
+      <header className="site-header border-b border-white/10 bg-[color:var(--shell-header)] px-4 py-2.5 backdrop-blur-2xl">
         <nav className={cn("site-nav mx-auto", maxWidthByConfig[config.containerWidth])}>
           <Link href="/" className="site-logo group">
             <span className="grid h-10 w-10 place-items-center rounded-2xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-sm font-black text-[color:var(--shell-accent)] shadow-glow transition group-hover:bg-[color:var(--shell-accent)] group-hover:text-[color:var(--shell-accent-contrast)]">

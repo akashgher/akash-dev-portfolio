@@ -18,14 +18,25 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([e]) => setIsSticky(e.intersectionRatio < 1),
-      { threshold: [1], rootMargin: "-73px 0px 0px 0px" }
-    );
-    if (containerRef.current) observer.observe(containerRef.current);
-    return () => observer.disconnect();
+    const handleScroll = () => {
+      if (!sentinelRef.current || !containerRef.current) return;
+      
+      const rect = containerRef.current.getBoundingClientRect();
+      const isPinned = document.documentElement.dataset.navPinned === "true";
+      const margin = isPinned ? 61 : 0;
+      
+      // We are stuck ONLY if the container is at its sticky threshold 
+      // AND the sentinel has scrolled past that threshold
+      setIsSticky(rect.top <= margin + 1 && sentinelRef.current.getBoundingClientRect().bottom < margin);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); 
+    
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const checkScroll = () => {
@@ -51,10 +62,13 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
   };
 
   return (
-    <div 
-      ref={containerRef}
+    <>
+      <div ref={sentinelRef} className="absolute -top-px left-0 h-px w-full pointer-events-none" aria-hidden="true" />
+      <div 
+        ref={containerRef}
       className={cn(
-        "sticky top-[72px] z-50 -mx-6 px-6 py-2 transition-all duration-700 backdrop-blur-3xl bg-[color:var(--shell-bg)]/30",
+        "topic-bar-container z-50 transition-all duration-500",
+        isSticky && "topic-bar-stuck",
         className
       )}
       style={{
@@ -92,7 +106,7 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
         <div
           ref={scrollRef}
           onScroll={checkScroll}
-          className="flex items-center gap-2 overflow-x-auto scrollbar-none py-4 px-4 touch-pan-x select-none"
+          className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none py-4 px-4 touch-pan-x select-none"
           style={{
             maskImage: 'linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)',
             WebkitMaskImage: 'linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)'
@@ -197,11 +211,9 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
               </button>
             );
           })}
-          
-          {/* Trailing Spacer */}
-          <div className="w-10 shrink-0" />
         </div>
       </div>
     </div>
+    </>
   );
 }

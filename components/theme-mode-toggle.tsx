@@ -49,7 +49,7 @@ export function ThemeModeToggle({
           }}
           transition={{ type: "spring", stiffness: 420, damping: 26 }}
         >
-          <Sun size={22} strokeWidth={2.5} />
+          <Sun size={20} strokeWidth={2.5} />
         </motion.span>
 
         <motion.span
@@ -62,7 +62,7 @@ export function ThemeModeToggle({
           }}
           transition={{ type: "spring", stiffness: 420, damping: 26 }}
         >
-          <Moon size={21} strokeWidth={2.5} />
+          <Moon size={20} strokeWidth={2.5} />
         </motion.span>
       </span>
     </MagneticIconButton>
