@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { cache } from "react";
 import { slugify } from "@/lib/utils";
+import type { SearchItem } from "@/lib/types";
 
 export type MdxCollection = "casestudies" | "blogs" | "writings";
 
@@ -402,7 +404,7 @@ async function writeJsonFile<T>(relativePath: string, data: T) {
   await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
-export async function getMdxBySlug(collection: MdxCollection, slug: string): Promise<MdxEntry | null> {
+export const getMdxBySlug = cache(async (collection: MdxCollection, slug: string): Promise<MdxEntry | null> => {
   let safeSlug: string;
   try {
     safeSlug = ensureSafeSlug(slug);
@@ -424,9 +426,9 @@ export async function getMdxBySlug(collection: MdxCollection, slug: string): Pro
   } catch {
     return null;
   }
-}
+});
 
-export async function getAllMdx(collection: MdxCollection, includeDrafts = false): Promise<MdxEntry[]> {
+export const getAllMdx = cache(async (collection: MdxCollection, includeDrafts = false): Promise<MdxEntry[]> => {
   const dir = path.join(contentRoot, collection);
   await ensureDir(dir);
   const files = await fs.readdir(dir);
@@ -447,7 +449,7 @@ export async function getAllMdx(collection: MdxCollection, includeDrafts = false
       const bDate = new Date(b.frontmatter.publishedAt || 0).getTime();
       return bDate - aDate;
     });
-}
+});
 
 export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmatter, body: string) {
   const slug = ensureSafeSlug(data.slug || data.title);
@@ -467,7 +469,7 @@ export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmat
   return slug;
 }
 
-export async function getAllProducts(includeDrafts = false): Promise<Product[]> {
+export const getAllProducts = cache(async (includeDrafts = false): Promise<Product[]> => {
   const dir = path.join(contentRoot, "products");
   await ensureDir(dir);
   const files = await fs.readdir(dir);
@@ -486,9 +488,9 @@ export async function getAllProducts(includeDrafts = false): Promise<Product[]> 
       if (featured !== 0) return featured;
       return (a.sortOrder || 999) - (b.sortOrder || 999) || a.title.localeCompare(b.title);
     });
-}
+});
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
+export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
   let safeSlug: string;
   try {
     safeSlug = ensureSafeSlug(slug);
@@ -496,7 +498,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     return null;
   }
   return readJsonFile<Product | null>(path.join("products", `${safeSlug}.json`), null);
-}
+});
 
 export async function writeProduct(product: Product) {
   const slug = ensureSafeSlug(product.slug || product.title);
@@ -514,9 +516,9 @@ export async function writeProduct(product: Product) {
   return slug;
 }
 
-export async function getServices() {
+export const getServices = cache(async () => {
   return readJsonFile<Service[]>("services.json", []);
-}
+});
 
 export async function getTestimonials() {
   return readJsonFile<Testimonial[]>("testimonials.json", []);
@@ -561,13 +563,13 @@ export async function appendOrder(input: Omit<Order, "id" | "createdAt">) {
 }
 
 
-export async function getLabs() {
+export const getLabs = cache(async () => {
   return readJsonFile<LabExperiment[]>("labs.json", []);
-}
+});
 
-export async function getProjectCards() {
+export const getProjectCards = cache(async () => {
   return readJsonFile<ProjectCard[]>(path.join("data", "projects.json"), []);
-}
+});
 
 export async function getContentByTag(tag: string) {
   const [blogs, casestudies, writings, projects] = await Promise.all([
@@ -608,7 +610,7 @@ export async function getContentByTag(tag: string) {
 }
 
 
-export async function getSiteConfig(): Promise<SiteConfig> {
+export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
   const saved = await readJsonFile<Partial<SiteConfig>>("site-config.json", {});
   return {
     ...defaultSiteConfig,
@@ -632,7 +634,7 @@ export async function getSiteConfig(): Promise<SiteConfig> {
       },
     },
   };
-}
+});
 
 export async function writeSiteConfig(config: SiteConfig) {
   const normalized: SiteConfig = {
@@ -660,3 +662,66 @@ export async function writeSiteConfig(config: SiteConfig) {
   await writeJsonFile("site-config.json", normalized);
   return normalized;
 }
+
+export const getGlobalSearchItems = cache(async (): Promise<SearchItem[]> => {
+  const [casestudies, projects, blogs, writings, products] = await Promise.all([
+    getAllMdx("casestudies"),
+    getProjectCards(),
+    getAllMdx("blogs"),
+    getAllMdx("writings"),
+    getAllProducts(),
+  ]);
+
+  const allItems: SearchItem[] = [
+    ...casestudies.map((item) => ({
+      title: item.frontmatter.title,
+      href: `/casestudies/${item.slug}`,
+      type: "project" as const,
+      summary: item.frontmatter.summary || item.frontmatter.excerpt,
+      tags: [...(item.frontmatter.tags || []), ...(item.frontmatter.techStack || [])],
+    })),
+    ...projects.map((item) => ({
+      title: item.title,
+      href: `/projects`,
+      type: "project" as const,
+      summary: item.feature,
+      tags: [],
+    })),
+    ...blogs.map((item) => ({
+      title: item.frontmatter.title,
+      href: `/blogs/${item.slug}`,
+      type: "blog" as const,
+      summary: item.frontmatter.excerpt || item.frontmatter.summary,
+      tags: item.frontmatter.tags || [],
+    })),
+    ...writings.map((item) => ({
+      title: item.frontmatter.title,
+      href: `/writings/${item.slug}`,
+      type: "writing" as const,
+      summary: item.frontmatter.excerpt || item.frontmatter.summary,
+      tags: item.frontmatter.tags || [],
+    })),
+    ...products.map((item) => ({
+      title: item.title,
+      href: `/store/product/${item.slug}`,
+      type: "asset" as const,
+      summary: item.shortDesc || item.headline,
+      tags: [...(item.category || []), ...(item.compatibleWith || []), ...(item.features || [])],
+    })),
+  ];
+
+  const uniqueTags = new Set<string>();
+  allItems.forEach(item => {
+    item.tags?.forEach(tag => uniqueTags.add(tag));
+  });
+
+  const tagItems: SearchItem[] = Array.from(uniqueTags).map(tag => ({
+    title: tag,
+    href: `/tags/${encodeURIComponent(tag)}`,
+    type: "tag" as const,
+    summary: "Browse all content with this topic",
+    tags: [tag]
+  }));
+
+  return [...allItems, ...tagItems];
+});

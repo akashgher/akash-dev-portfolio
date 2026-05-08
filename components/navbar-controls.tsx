@@ -139,7 +139,7 @@ export function NavbarControls({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0f0c1a] shadow-2xl backdrop-blur-2xl mode-dark"
+              className="site-settings-popover absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0f0c1a] shadow-2xl backdrop-blur-2xl mode-dark"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
@@ -170,15 +170,17 @@ export function NavbarControls({
                   icon={<Pin size={14} />}
                 />
 
-                {/* ── Layout ── */}
-                <SectionLabel>Layout</SectionLabel>
-                <ToggleRow
-                  label="Full Width"
-                  description="Expand content to fill the full viewport"
-                  enabled={fullWidth}
-                  onToggle={() => toggle("sky-full-width", fullWidth, setFullWidth, "fullWidth")}
-                  icon={fullWidth ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                />
+                {/* ── Layout (Desktop Only) ── */}
+                <div className="hidden md:block">
+                  <SectionLabel>Layout</SectionLabel>
+                  <ToggleRow
+                    label="Full Width"
+                    description="Expand content to fill the full viewport"
+                    enabled={fullWidth}
+                    onToggle={() => toggle("sky-full-width", fullWidth, setFullWidth, "fullWidth")}
+                    icon={fullWidth ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                  />
+                </div>
 
                 {/* ── Reading ── */}
                 <SectionLabel>Reading</SectionLabel>

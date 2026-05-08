@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { revalidatePath } from "next/cache";
+import { auth } from "@/auth";
 import { Card, Input, Textarea } from "@/components/ui";
 import {
   defaultSiteConfig,
@@ -32,6 +33,10 @@ const routeLabels: { key: RouteThemeKey; label: string; helper: string }[] = [
 
 async function saveSiteConfig(formData: FormData) {
   "use server";
+  const session = await auth();
+  if (session?.user?.role !== "ADMIN") {
+    throw new Error("Unauthorized");
+  }
 
   const routeThemes = { ...defaultSiteConfig.routeThemes };
   for (const route of routeLabels) {

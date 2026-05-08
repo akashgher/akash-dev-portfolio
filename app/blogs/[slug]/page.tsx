@@ -71,19 +71,19 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
           <ArrowLeft size={14} />
           All Blogs
         </Link>
-        <Eyebrow className="text-[#79d6a1]">Production note</Eyebrow>
+        <Eyebrow className="text-[color:var(--shell-accent)]">Production note</Eyebrow>
         <h1 className="mt-4 max-w-5xl text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">{post.frontmatter.title}</h1>
         <p className="mt-6 max-w-3xl text-pretty text-xl leading-9 text-slate-100/80">{post.frontmatter.excerpt}</p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
-            <Badge className="bg-[#79d6a1]/10 text-[#baf6cf]">{post.frontmatter.publishedAt}</Badge>
+            <Badge className="bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">{post.frontmatter.publishedAt}</Badge>
             <Badge className="flex items-center gap-1.5 bg-white/[0.04] text-slate-400">
               <Clock size={12} />
               {time} min read
             </Badge>
             {(post.frontmatter.tags || []).map((tag) => (
               <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                <Badge className="bg-white/[0.04] text-slate-400 hover:text-white hover:bg-earth transition-all cursor-pointer uppercase tracking-wider text-[10px]">
+                <Badge className="bg-white/[0.04] text-slate-400 hover:text-white hover:bg-[color:var(--shell-accent)] transition-all cursor-pointer uppercase tracking-wider text-[10px]">
                   {tag}
                 </Badge>
               </Link>
@@ -94,7 +94,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
 
         <div className="mt-12">
           <Card className="overflow-hidden p-0">
-            <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} tone="earth" label="Demo article image" className="min-h-[420px] border-b border-white/10" />
+            <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} priority tone="earth" label="Demo article image" className="min-h-[420px] border-b border-white/10" />
             <div className="border-b border-white/10 bg-white/[0.03] p-6">
               <p className="max-w-3xl text-3xl font-black tracking-tight text-white">{post.frontmatter.summary || "Systems thinking for sharper production workflows."}</p>
             </div>

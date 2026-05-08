@@ -30,10 +30,10 @@ export default async function CaseStudiesIndexPage() {
             className="aspect-[16/9] border-b border-white/10 shrink-0"
           />
           <div className="flex flex-1 flex-col p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ff7edb]/80">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/80">
               {project.frontmatter.discipline || "Case study"}
             </p>
-            <h3 className="mt-2 text-lg font-black tracking-tight text-white transition-colors group-hover:text-[#ff7edb]">
+            <h3 className="mt-2 text-lg font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)]">
               {project.frontmatter.title}
             </h3>
             <p className="mt-2 text-xs leading-5 text-slate-400 line-clamp-2">
@@ -42,7 +42,7 @@ export default async function CaseStudiesIndexPage() {
             <div className="mt-auto pt-4 flex flex-wrap gap-1.5 relative z-20">
               {(project.frontmatter.tags || project.frontmatter.techStack || []).slice(0, 3).map((tag) => (
                 <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                  <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-300 hover:bg-[#ff7edb] hover:text-white transition-all">
+                  <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-300 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
                     {tag}
                   </Badge>
                 </Link>
@@ -60,7 +60,7 @@ export default async function CaseStudiesIndexPage() {
 
         {/* ── Page Header ── */}
         <div className="max-w-4xl mb-14">
-          <Eyebrow className="text-[#ff7edb]">Case Studies</Eyebrow>
+          <Eyebrow className="text-[color:var(--shell-accent)]">Case Studies</Eyebrow>
           <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">
             Deep dives into slot games, React apps, and creative engineering.
           </h1>
@@ -73,7 +73,7 @@ export default async function CaseStudiesIndexPage() {
         {hero && (
           <div className="mb-6 relative group h-full">
             <Link href={`/casestudies/${hero.slug}`} className="absolute inset-0 z-10" aria-label={hero.frontmatter.title} />
-            <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[#ff7edb]/40 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[#ff7edb]/20">
+            <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[color:var(--shell-accent-bg)]">
               <div className="grid lg:grid-cols-[1.4fr_1fr] h-full">
                 <DemoImage
                   src={hero.frontmatter.coverImage}
@@ -83,12 +83,12 @@ export default async function CaseStudiesIndexPage() {
                 />
                 <div className="p-10 sm:p-14 flex flex-col justify-center">
                   <div className="flex items-start justify-between gap-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#ff7edb]/90">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[color:var(--shell-accent)]/90">
                       {hero.frontmatter.discipline || "Featured"}
                     </p>
-                    <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#ff7edb]" size={24} />
+                    <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)]" size={24} />
                   </div>
-                  <h2 className="mt-4 text-4xl sm:text-5xl font-black tracking-tight text-white transition-colors group-hover:text-[#ff7edb] leading-[1.05]">
+                  <h2 className="mt-4 text-4xl sm:text-5xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)] leading-[1.05]">
                     {hero.frontmatter.title}
                   </h2>
                   <p className="mt-5 text-base leading-7 text-slate-300 max-w-md">
@@ -97,7 +97,7 @@ export default async function CaseStudiesIndexPage() {
                   <div className="mt-6 flex flex-wrap gap-2 relative z-20">
                     {(hero.frontmatter.tags || hero.frontmatter.techStack || []).slice(0, 4).map((tag) => (
                       <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                        <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[#ff7edb] hover:text-white transition-all">
+                        <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
                           {tag}
                         </Badge>
                       </Link>
@@ -126,7 +126,7 @@ export default async function CaseStudiesIndexPage() {
             {wide && (
               <div className="relative group h-full">
                 <Link href={`/casestudies/${wide.slug}`} className="absolute inset-0 z-10" aria-label={wide.frontmatter.title} />
-                <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[#ff7edb]/40 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[#ff7edb]/10">
+                <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[color:var(--shell-accent-bg)]">
                   <DemoImage
                     src={wide.frontmatter.coverImage}
                     alt={wide.frontmatter.title}
@@ -135,12 +135,12 @@ export default async function CaseStudiesIndexPage() {
                   />
                   <div className="p-8 flex flex-col">
                     <div className="flex items-start justify-between gap-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ff7edb]/90">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/90">
                         {wide.frontmatter.discipline || "Case study"}
                       </p>
-                      <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#ff7edb]" size={20} />
+                      <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)]" size={20} />
                     </div>
-                    <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-white transition-colors group-hover:text-[#ff7edb]">
+                    <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)]">
                       {wide.frontmatter.title}
                     </h2>
                     <p className="mt-3 text-sm leading-6 text-slate-300">
@@ -149,7 +149,7 @@ export default async function CaseStudiesIndexPage() {
                     <div className="mt-5 flex flex-wrap gap-2 relative z-20">
                       {(wide.frontmatter.tags || wide.frontmatter.techStack || []).slice(0, 4).map((tag) => (
                         <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                          <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[#ff7edb] hover:text-white transition-all">
+                          <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
                             {tag}
                           </Badge>
                         </Link>
@@ -174,7 +174,7 @@ export default async function CaseStudiesIndexPage() {
             {tall && (
               <div className="relative group h-full">
                 <Link href={`/casestudies/${tall.slug}`} className="absolute inset-0 z-10" aria-label={tall.frontmatter.title} />
-                <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[#ff7edb]/40 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[#ff7edb]/10">
+                <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[color:var(--shell-accent-bg)]">
                   <DemoImage
                     src={tall.frontmatter.coverImage}
                     alt={tall.frontmatter.title}
@@ -183,10 +183,10 @@ export default async function CaseStudiesIndexPage() {
                   />
                   <div className="p-7 flex flex-col justify-between flex-1">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ff7edb]/80">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/80">
                         {tall.frontmatter.discipline || "Case study"}
                       </p>
-                      <h2 className="mt-2 text-xl font-black tracking-tight text-white transition-colors group-hover:text-[#ff7edb]">
+                      <h2 className="mt-2 text-xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)]">
                         {tall.frontmatter.title}
                       </h2>
                       <p className="mt-3 text-xs leading-5 text-slate-400">
@@ -197,13 +197,13 @@ export default async function CaseStudiesIndexPage() {
                       <div className="flex flex-wrap gap-1.5">
                         {(tall.frontmatter.tags || tall.frontmatter.techStack || []).slice(0, 2).map((tag) => (
                           <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                            <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-300 hover:bg-[#ff7edb] hover:text-white transition-all">
+                            <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-300 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
                               {tag}
                             </Badge>
                           </Link>
                         ))}
                       </div>
-                      <ArrowUpRight className="text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#ff7edb] shrink-0" size={18} />
+                      <ArrowUpRight className="text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)] shrink-0" size={18} />
                     </div>
                   </div>
                 </Card>
@@ -216,16 +216,16 @@ export default async function CaseStudiesIndexPage() {
         {cinema && (
           <div className="mb-6 relative group h-full">
             <Link href={`/casestudies/${cinema.slug}`} className="absolute inset-0 z-10" aria-label={cinema.frontmatter.title} />
-            <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[#ff7edb]/40 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[#ff7edb]/20">
+            <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[color:var(--shell-accent-bg)]">
               <div className="grid lg:grid-cols-[1fr_1.4fr] h-full">
                 <div className="p-10 sm:p-14 flex flex-col justify-center order-2 lg:order-1">
                   <div className="flex items-start justify-between gap-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#ff7edb]/90">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[color:var(--shell-accent)]/90">
                       {cinema.frontmatter.discipline || "Case study"}
                     </p>
-                    <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#ff7edb]" size={24} />
+                    <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)]" size={24} />
                   </div>
-                  <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-tight text-white transition-colors group-hover:text-[#ff7edb] leading-[1.05]">
+                  <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)] leading-[1.05]">
                     {cinema.frontmatter.title}
                   </h2>
                   <p className="mt-5 text-base leading-7 text-slate-300">
@@ -234,7 +234,7 @@ export default async function CaseStudiesIndexPage() {
                   <div className="mt-6 flex flex-wrap gap-2 relative z-20">
                     {(cinema.frontmatter.tags || cinema.frontmatter.techStack || []).slice(0, 4).map((tag) => (
                       <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                        <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[#ff7edb] hover:text-white transition-all">
+                        <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
                           {tag}
                         </Badge>
                       </Link>

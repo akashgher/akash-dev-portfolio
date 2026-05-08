@@ -6,13 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Boxes, FileText, Gamepad2, Hash, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type SearchItem = {
-  title: string;
-  href: string;
-  type: "project" | "blog" | "writing" | "asset" | "tag";
-  summary?: string;
-  tags?: string[];
-};
+import type { SearchItem } from "@/lib/types";
 
 const typeMeta = {
   project: { label: "Project", icon: Gamepad2 },
@@ -47,18 +41,26 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
   const open = focused || query.length > 0;
 
   return (
-    <div className="site-search" onFocus={() => setFocused(true)}>
+    <div className="site-search">
       <div className="site-search-field">
         <Search size={16} aria-hidden="true" />
         <input
           value={query}
+          onFocus={() => setFocused(true)}
           onChange={(event) => setQuery(event.target.value)}
-          onBlur={() => window.setTimeout(() => setFocused(false), 140)}
+          onBlur={() => window.setTimeout(() => setFocused(false), 180)}
           placeholder="Search posts, projects, assets..."
           aria-label="Search posts, projects, and game assets"
         />
         {query ? (
-          <button type="button" onClick={() => setQuery("")} aria-label="Clear search">
+          <button 
+            type="button" 
+            onClick={() => {
+              setQuery("");
+              setFocused(false);
+            }} 
+            aria-label="Clear search"
+          >
             <X size={14} aria-hidden="true" />
           </button>
         ) : null}

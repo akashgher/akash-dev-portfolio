@@ -171,16 +171,20 @@
     ],
     "stack": [
       [
-        "Frontend",
-        "Next.js, React, Tailwind, Framer Motion, PixiJS, R3F"
+        "Game Development",
+        "PixiJS, Phaser, GSAP, HTML5, WebGL, Matter.js, R3F"
       ],
       [
-        "Game craft",
-        "PixiJS, Phaser-friendly UI, Unity, Blender, shaders, VFX"
+        "Web Development",
+        "React, Next.js, Node.js, MongoDB, Express, TypeScript, Tailwind"
       ],
       [
-        "Systems",
-        "Content pipelines, asset stores, admin workflows, launch pages"
+        "Cross-Platform",
+        "Electron.js, React Native, Capacitor"
+      ],
+      [
+        "Design & Tools",
+        "VS Code, GitHub, GitLab, Figma, Docker"
       ]
     ]
   },

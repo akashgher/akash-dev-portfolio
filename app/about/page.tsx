@@ -4,6 +4,11 @@ import { SiteShell } from "@/components/site-shell";
 import { Card, Eyebrow } from "@/components/ui";
 import { getSiteConfig } from "@/lib/content";
 import { LucideIcon } from "@/components/media";
+import dynamic from "next/dynamic";
+
+const TechOrbit = dynamic(() => import("@/components/tech-orbit").then((mod) => mod.TechOrbit), {
+  loading: () => <div className="h-[740px] w-full rounded-[2.5rem] bg-[#161122]/40 animate-pulse" />,
+});
 
 export default async function AboutPage() {
   const config = await getSiteConfig();
@@ -34,15 +39,16 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="site-container px-6 py-20 md:py-24">
-        <div className="grid gap-5 md:grid-cols-3">
-          {about.stack.map(([label, text]) => (
-            <Card key={label}>
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{label}</p>
-              <p className="mt-3 text-lg font-bold leading-7 text-white">{text}</p>
-            </Card>
-          ))}
+      <section className="site-container px-6 py-20 md:py-32">
+        <div className="mb-12 text-center">
+          <Eyebrow className="text-electric">Technical Ecosystem</Eyebrow>
+          <h2 className="mt-4 text-4xl font-black tracking-tight text-white md:text-5xl">My Core Stack</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
+            A diverse toolkit built for high-performance web applications, immersive games, and scalable digital products.
+          </p>
         </div>
+        
+        <TechOrbit stack={about.stack} />
       </section>
     </SiteShell>
   );

@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
         <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
-            <Eyebrow className="text-[#ff7edb] mb-4">Creative case study</Eyebrow>
+            <Eyebrow className="text-[color:var(--shell-accent)] mb-4">Creative case study</Eyebrow>
             <h1 className="text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl leading-tight">{project.frontmatter.title}</h1>
             
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </Badge>
                 {(project.frontmatter.tags || []).map((tag) => (
                   <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                    <Badge className="bg-white/[0.04] text-slate-400 uppercase tracking-wider text-[10px] hover:bg-[#ff7edb] hover:text-white transition-all cursor-pointer">
+                    <Badge className="bg-white/[0.04] text-slate-400 uppercase tracking-wider text-[10px] hover:bg-[color:var(--shell-accent)] hover:text-white transition-all cursor-pointer">
                       {tag}
                     </Badge>
                   </Link>
@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="mt-8 flex flex-wrap gap-2">
               {(project.frontmatter.techStack || []).map((tech) => (
                 <Link key={tech} href={`/tags/${encodeURIComponent(tech)}`}>
-                  <Badge className="hover:bg-[#ff7edb] hover:text-white transition-all cursor-pointer">{tech}</Badge>
+                  <Badge className="hover:bg-[color:var(--shell-accent)] hover:text-white transition-all cursor-pointer">{tech}</Badge>
                 </Link>
               ))}
             </div>
@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {project.frontmatter.discipline ? <Meta label="Discipline" value={project.frontmatter.discipline} /> : null}
             </div>
             {project.frontmatter.videoUrl ? (
-              <a href={project.frontmatter.videoUrl} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#ff7edb] hover:text-white">
+              <a href={project.frontmatter.videoUrl} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[color:var(--shell-accent)] hover:text-white">
                 View prototype reference <ExternalLink size={15} />
               </a>
             ) : null}
@@ -143,7 +143,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
         <TableOfContents items={tocItems} />
-        <RecommendedArticles collection="casestudies" currentSlug={slug} accentColor="[#ff7edb]" />
+        <RecommendedArticles collection="casestudies" currentSlug={slug} accentColor="[color:var(--shell-accent)]" />
       </article>
     </SiteShell>
   );

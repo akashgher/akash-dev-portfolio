@@ -87,7 +87,7 @@ export function ProjectListClient({ projects, accentColor = "electric" }: Projec
       />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project) => (
+        {filteredProjects.map((project, index) => (
           <Card 
             key={project.id} 
             className="group relative flex h-full flex-col overflow-hidden p-0 border border-dashed border-white/10 bg-white/[0.01] hover:border-electric/40 transition-all duration-300 transform-gpu backface-hidden"
@@ -99,6 +99,7 @@ export function ProjectListClient({ projects, accentColor = "electric" }: Projec
               <DemoImage 
                 src={project.coverImage} 
                 alt={project.title} 
+                priority={index < 2}
                 label="Blueprint" 
                 className="aspect-[16/10] w-full mix-blend-luminosity opacity-80 group-hover/img:mix-blend-normal group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-700 ease-out transform-gpu" 
               />

@@ -3,6 +3,7 @@ import { ArrowLeft, Home } from "lucide-react";
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
+import { AdminMobileBottomNav } from "@/components/admin-mobile-bottom-nav";
 
 const nav = [
   ["/admin", "Overview"],
@@ -82,8 +83,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           </div>
         </header>
 
-        <section className="p-6">{children}</section>
+        <section className="p-6 pb-28">{children}</section>
       </main>
+      <AdminMobileBottomNav />
     </div>
   );
 }

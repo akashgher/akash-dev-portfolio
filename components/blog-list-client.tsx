@@ -60,7 +60,7 @@ export function ArticleListClient({
           <Link href={`/${tone === "earth" ? "blogs" : tone === "paper" ? "writings" : "casestudies"}/${featured.slug}`} className="absolute inset-0 z-10" aria-label={featured.frontmatter.title} />
           <Card className="overflow-hidden p-0 border border-white/10 bg-white/[0.02] backdrop-blur-md">
             <div className="grid gap-0 lg:grid-cols-[1.1fr_.9fr]">
-              <DemoImage src={featured.frontmatter.coverImage} alt={featured.frontmatter.title} tone={tone} className="min-h-[420px] border-b border-white/10 lg:border-b-0 lg:border-r" label="Featured article" />
+              <DemoImage src={featured.frontmatter.coverImage} alt={featured.frontmatter.title} priority tone={tone} className="min-h-[420px] border-b border-white/10 lg:border-b-0 lg:border-r" label="Featured article" />
               <div className="p-8">
                 <div className="flex flex-wrap gap-2 relative z-20">
                   <Badge className="bg-white/5 text-slate-400">{featured.frontmatter.publishedAt}</Badge>

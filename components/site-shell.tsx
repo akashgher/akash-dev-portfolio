@@ -3,22 +3,13 @@ import type { ReactNode } from "react";
 import { NavLink } from "@/components/ui";
 import type { SiteTheme } from "@/lib/themes";
 import { cn } from "@/lib/utils";
-import { getAllMdx, getAllProducts, getSiteConfig, getProjectCards, type RouteThemeKey } from "@/lib/content";
+import { getAllMdx, getAllProducts, getSiteConfig, getProjectCards, getGlobalSearchItems, type RouteThemeKey } from "@/lib/content";
 import { ConfigurableIcon } from "@/components/configurable-icon";
 import { NavbarControls } from "@/components/navbar-controls";
-import { SiteSearch, type SearchItem } from "@/components/site-search";
+import { SiteSearch } from "@/components/site-search";
+import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 
-const navItems: { key: RouteThemeKey; href: string; label: string }[] = [
-  { key: "home", href: "/", label: "Home" },
-  { key: "casestudies", href: "/casestudies", label: "Case Studies" },
-  { key: "projects", href: "/projects", label: "Projects" },
-  { key: "blogs", href: "/blogs", label: "Blog" },
-  { key: "writings", href: "/writings", label: "Writing" },
-  { key: "studio", href: "/studio", label: "Studio" },
-  { key: "store", href: "/store", label: "Store" },
-  { key: "labs", href: "/labs", label: "Labs" },
-  { key: "about", href: "/about", label: "About" },
-];
+import type { SearchItem } from "@/lib/types";
 
 function navIconClass(style: string) {
   if (style === "minimal") return "nav-icon nav-icon-muted";
@@ -32,70 +23,6 @@ const maxWidthByConfig = {
   full: "max-w-none",
 } as const;
 
-async function getSearchItems(): Promise<SearchItem[]> {
-  const [casestudies, projects, blogs, writings, products] = await Promise.all([
-    getAllMdx("casestudies"),
-    getProjectCards(),
-    getAllMdx("blogs"),
-    getAllMdx("writings"),
-    getAllProducts(),
-  ]);
-
-  const allItems: SearchItem[] = [
-    ...casestudies.map((item) => ({
-      title: item.frontmatter.title,
-      href: `/casestudies/${item.slug}`,
-      type: "project" as const,
-      summary: item.frontmatter.summary || item.frontmatter.excerpt,
-      tags: [...(item.frontmatter.tags || []), ...(item.frontmatter.techStack || [])],
-    })),
-    ...projects.map((item) => ({
-      title: item.title,
-      href: `/projects`,
-      type: "project" as const,
-      summary: item.feature,
-      tags: [],
-    })),
-    ...blogs.map((item) => ({
-      title: item.frontmatter.title,
-      href: `/blogs/${item.slug}`,
-      type: "blog" as const,
-      summary: item.frontmatter.excerpt || item.frontmatter.summary,
-      tags: item.frontmatter.tags || [],
-    })),
-    ...writings.map((item) => ({
-      title: item.frontmatter.title,
-      href: `/writings/${item.slug}`,
-      type: "writing" as const,
-      summary: item.frontmatter.excerpt || item.frontmatter.summary,
-      tags: item.frontmatter.tags || [],
-    })),
-    ...products.map((item) => ({
-      title: item.title,
-      href: `/store/product/${item.slug}`,
-      type: "asset" as const,
-      summary: item.shortDesc || item.headline,
-      tags: [...(item.category || []), ...(item.compatibleWith || []), ...(item.features || [])],
-    })),
-  ];
-
-  // Extract unique tags and add them as "Topic" search items
-  const uniqueTags = new Set<string>();
-  allItems.forEach(item => {
-    item.tags?.forEach(tag => uniqueTags.add(tag));
-  });
-
-  const tagItems: SearchItem[] = Array.from(uniqueTags).map(tag => ({
-    title: tag,
-    href: `/tags/${encodeURIComponent(tag)}`,
-    type: "tag" as const,
-    summary: "Browse all content with this topic",
-    tags: [tag]
-  }));
-
-  return [...allItems, ...tagItems];
-}
-
 export async function SiteShell({
   children,
   theme,
@@ -105,7 +32,7 @@ export async function SiteShell({
   theme?: SiteTheme;
   routeKey?: RouteThemeKey;
 }) {
-  const [config, searchItems] = await Promise.all([getSiteConfig(), getSearchItems()]);
+  const [config, searchItems] = await Promise.all([getSiteConfig(), getGlobalSearchItems()]);
   const resolvedTheme = theme || config.routeThemes[routeKey] || "fiesta";
   const navClass =
     config.navStyle === "minimal"
@@ -162,11 +89,16 @@ export async function SiteShell({
                   </NavLink>
                 ))}
               </div>
-              <SiteSearch items={searchItems} />
+              <div className="md:hidden w-full">
+                <SiteSearch items={searchItems} />
+              </div>
             </div>
           </div>
 
           <div className="site-nav-right">
+            <div className="hidden md:block">
+              <SiteSearch items={searchItems} />
+            </div>
             <NavbarControls initialMode={config.appearance} showAdminLink={config.showAdminLink} />
           </div>
         </nav>
@@ -187,6 +119,7 @@ export async function SiteShell({
           </div>
         </div>
       </footer>
+      <MobileBottomNav />
     </main>
   );
 }

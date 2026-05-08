@@ -18,6 +18,7 @@ type DemoImageProps = HTMLAttributes<HTMLDivElement> & {
   src?: string;
   alt: string;
   label?: string;
+  priority?: boolean;
   tone?: "default" | "cosmos" | "earth" | "paper" | "neon";
 };
 
@@ -29,15 +30,19 @@ const toneClassMap = {
   neon: "bg-[radial-gradient(circle_at_15%_15%,rgba(255,0,212,0.18),transparent_25%),radial-gradient(circle_at_85%_15%,rgba(0,255,255,0.16),transparent_25%),radial-gradient(circle_at_50%_80%,rgba(138,43,226,0.14),transparent_30%)] from-[#120024]/90 via-[#1a0033]/[0.26]",
 };
 
-export function DemoImage({ src, alt, label, tone = "default", className = "", ...props }: DemoImageProps) {
+import Image from "next/image";
+
+export function DemoImage({ src, alt, label, priority, tone = "default", className = "", ...props }: DemoImageProps) {
   return (
     <div className={cn("DemoImage relative overflow-hidden bg-black/20", className)} {...props}>
       {src ? (
-        <img
+        <Image
           src={src}
           alt={alt}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition duration-700 group-hover:scale-105"
         />
       ) : null}
       <div className={cn("absolute inset-0 bg-gradient-to-t to-transparent", toneClassMap[tone])} />

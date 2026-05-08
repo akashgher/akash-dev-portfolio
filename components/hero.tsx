@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { LucideIcon } from "./media";
@@ -67,7 +68,7 @@ export function Hero({ hero }: { hero: SiteConfig["hero"] }) {
         className="relative min-h-[520px] rounded-[2.25rem] border border-white/10 bg-white/[0.04] p-3 shadow-glow backdrop-blur-xl"
       >
         <div className="soft-orb relative h-full overflow-hidden rounded-[1.8rem] border border-white/10 p-6">
-          <img src={hero.image} alt="Colorful arcade game setup" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-[0.38]" />
+          <Image src={hero.image} alt="Hero background" priority fill className="object-cover opacity-[0.38]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#140f1d] via-[#140f1d]/50 to-[#140f1d]/10" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_10%,rgba(255,190,61,0.24),transparent_30%),radial-gradient(circle_at_80%_25%,rgba(53,215,255,0.18),transparent_30%)] mix-blend-screen" />
           <div className="absolute left-8 top-8 flex gap-2">
