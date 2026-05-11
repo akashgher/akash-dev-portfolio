@@ -19,11 +19,19 @@ const typeMeta = {
 export function SiteSearch({ items }: { items: SearchItem[] }) {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+  const [activeType, setActiveType] = useState<keyof typeof typeMeta | "all">("all");
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return items.slice(0, 6);
-    return items
+    
+    let filteredItems = items;
+    if (activeType !== "all") {
+      filteredItems = items.filter(item => item.type === activeType);
+    }
+
+    if (!q) return filteredItems.slice(0, 6);
+    
+    return filteredItems
       .map((item) => {
         const haystack = [item.title, item.summary, item.type, ...(item.tags || [])]
           .filter(Boolean)
@@ -36,7 +44,7 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
       .sort((a, b) => b.score - a.score)
       .map(({ item }) => item)
       .slice(0, 8);
-  }, [items, query]);
+  }, [items, query, activeType]);
 
   const open = focused || query.length > 0;
 
@@ -58,6 +66,7 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
             onClick={() => {
               setQuery("");
               setFocused(false);
+              setActiveType("all");
             }} 
             aria-label="Clear search"
           >
@@ -79,6 +88,48 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
               <span>{query ? `Results for “${query}”` : "Quick search"}</span>
               <span>{results.length} found</span>
             </div>
+
+            {/* Gmail-style Category Filters */}
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveType("all");
+                }}
+                onMouseDown={(e) => e.preventDefault()} // Prevent blur
+                className={cn(
+                  "flex-shrink-0 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all",
+                  activeType === "all" 
+                    ? "bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] shadow-lg shadow-[color:var(--shell-accent-soft)]" 
+                    : "bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                )}
+              >
+                All
+              </button>
+              {(Object.entries(typeMeta) as [keyof typeof typeMeta, typeof typeMeta.blog][]).map(([type, meta]) => {
+                const Icon = meta.icon;
+                return (
+                  <button
+                    key={type}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActiveType(type);
+                    }}
+                    onMouseDown={(e) => e.preventDefault()} // Prevent blur
+                    className={cn(
+                      "flex-shrink-0 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5",
+                      activeType === type 
+                        ? "bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] shadow-lg shadow-[color:var(--shell-accent-soft)]" 
+                        : "bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                    )}
+                  >
+                    <Icon size={12} />
+                    {meta.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="site-search-results">
               {results.length ? (
                 results.map((item, index) => {
@@ -99,7 +150,12 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
                   );
                 })
               ) : (
-                <div className="site-search-empty">No matching content found.</div>
+                <div className="site-search-empty">
+                  {activeType !== 'all' 
+                    ? `No ${typeMeta[activeType].label.toLowerCase()}s found matching your search.`
+                    : "No matching content found."
+                  }
+                </div>
               )}
             </div>
           </motion.div>

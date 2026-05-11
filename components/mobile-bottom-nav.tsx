@@ -97,7 +97,7 @@ export function MobileBottomNav() {
                 exit={{ opacity: 0, y: 40 }}
                 className="mobile-floating-dock"
               >
-                <div className="flex items-center gap-1 overflow-x-auto scrollbar-none px-4 py-4 mask-fade-edges">
+                <div className="grid grid-cols-5 gap-0.5 px-1 py-4">
                   {extraTabs.map((tab) => {
                     const Icon = tab.icon;
                     const isActive = pathname?.startsWith(tab.href);
@@ -106,20 +106,20 @@ export function MobileBottomNav() {
                         key={tab.href}
                         href={tab.href}
                         className={cn(
-                          "flex flex-col items-center gap-2 flex-shrink-0 min-w-[5.2rem] transition-all active:scale-90", 
+                          "flex flex-col items-center gap-2 transition-all active:scale-90", 
                           isActive ? "text-[color:var(--shell-accent)]" : "text-slate-400"
                         )}
                         onClick={() => setShowMore(false)}
                       >
                         <div className={cn(
-                          "grid h-12 w-12 place-items-center rounded-2xl border transition-all shadow-md", 
+                          "grid h-11 w-11 place-items-center rounded-2xl border transition-all shadow-md", 
                           isActive 
                             ? "border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)]" 
                             : "border-white/10 bg-white/5"
                         )}>
-                          <Icon size={20} />
+                          <Icon size={18} />
                         </div>
-                        <span className="text-[9px] font-bold uppercase tracking-wider">{tab.label.split(" ")[0]}</span>
+                        <span className="text-[8px] font-bold uppercase tracking-tight">{tab.label.split(" ")[0]}</span>
                       </Link>
                     );
                   })}

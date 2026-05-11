@@ -15,6 +15,7 @@ interface ArticleListClientProps {
   accentColor?: string;
   accentText?: string;
   icon?: React.ReactNode;
+  route?: "blogs" | "writings" | "casestudies";
 }
 
 export function ArticleListClient({ 
@@ -23,7 +24,8 @@ export function ArticleListClient({
   tone = "default", 
   accentColor = "orbit", 
   accentText = "text-white",
-  icon
+  icon,
+  route = "blogs"
 }: ArticleListClientProps) {
   const [activeTopic, setActiveTopic] = useState("All");
 
@@ -57,7 +59,7 @@ export function ArticleListClient({
 
       {featured ? (
         <div className="relative group">
-          <Link href={`/${tone === "earth" ? "blogs" : tone === "paper" ? "writings" : "casestudies"}/${featured.slug}`} className="absolute inset-0 z-10" aria-label={featured.frontmatter.title} />
+          <Link href={`/${route}/${featured.slug}`} className="absolute inset-0 z-10" aria-label={featured.frontmatter.title} />
           <Card className="overflow-hidden p-0 border border-white/10 bg-white/[0.02] backdrop-blur-md">
             <div className="grid gap-0 lg:grid-cols-[1.1fr_.9fr]">
               <DemoImage src={featured.frontmatter.coverImage} alt={featured.frontmatter.title} priority tone={tone} className="min-h-[420px] border-b border-white/10 lg:border-b-0 lg:border-r" label="Featured article" />
@@ -87,7 +89,7 @@ export function ArticleListClient({
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {rest.map((post) => (
             <div key={post.slug} className="relative group">
-              <Link href={`/${tone === "earth" ? "blogs" : tone === "paper" ? "writings" : "casestudies"}/${post.slug}`} className="absolute inset-0 z-10" aria-label={post.frontmatter.title} />
+              <Link href={`/${route}/${post.slug}`} className="absolute inset-0 z-10" aria-label={post.frontmatter.title} />
               <Card className="h-full overflow-hidden p-0 border border-white/10 bg-white/[0.02] backdrop-blur-md transition-all hover:border-[color:var(--shell-accent-soft)]">
                 <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} tone={tone} className="aspect-[4/3] border-b border-white/10" />
                 <div className="p-6">

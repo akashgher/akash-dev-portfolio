@@ -106,14 +106,12 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
         <div
           ref={scrollRef}
           onScroll={checkScroll}
-          className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none py-4 px-4 touch-pan-x select-none"
+          className="flex items-center justify-start gap-2 overflow-x-auto scrollbar-none py-4 px-6 touch-pan-x select-none"
           style={{
-            maskImage: 'linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)'
+            maskImage: 'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)'
           }}
         >
-          {/* Leading Spacer */}
-          <div className="w-10 shrink-0" />
           
           <button
             onClick={() => onTopicChange("All")}
@@ -211,9 +209,6 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
               </button>
             );
           })}
-          
-          {/* Trailing Spacer to prevent overlap with right arrow */}
-          <div className="w-10 shrink-0" />
         </div>
       </div>
     </div>

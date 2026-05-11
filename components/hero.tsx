@@ -65,12 +65,12 @@ export function Hero({ hero }: { hero: SiteConfig["hero"] }) {
         initial={{ opacity: 0, scale: 0.96, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ delay: 0.18 }}
-        className="relative min-h-[520px] rounded-[2.25rem] border border-white/10 bg-white/[0.04] p-3 shadow-glow backdrop-blur-xl"
+        className="relative min-h-[520px] rounded-[2.25rem] border border-white/10 bg-white/[0.04] p-3 shadow-glow backdrop-blur-xl hero-card-container"
       >
-        <div className="soft-orb relative h-full overflow-hidden rounded-[1.8rem] border border-white/10 p-6">
-          <Image src={hero.image} alt="Hero background" priority fill className="object-cover opacity-[0.38]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#140f1d] via-[#140f1d]/50 to-[#140f1d]/10" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_10%,rgba(255,190,61,0.24),transparent_30%),radial-gradient(circle_at_80%_25%,rgba(53,215,255,0.18),transparent_30%)] mix-blend-screen" />
+        <div className="soft-orb relative h-full overflow-hidden rounded-[1.8rem] border border-white/10 p-6 hero-card-inner">
+          <Image src={hero.image} alt="Hero background" priority fill className="object-cover opacity-[0.38] hero-bg-image" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#140f1d] via-[#140f1d]/50 to-[#140f1d]/10 hero-bg-gradient" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_10%,rgba(255,190,61,0.24),transparent_30%),radial-gradient(circle_at_80%_25%,rgba(53,215,255,0.18),transparent_30%)] mix-blend-screen hero-bg-orbs" />
           <div className="absolute left-8 top-8 flex gap-2">
             <span className="h-3 w-3 rounded-full bg-laser/80" />
             <span className="h-3 w-3 rounded-full bg-electric/80" />

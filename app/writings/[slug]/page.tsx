@@ -13,6 +13,7 @@ import { readingTime } from "@/lib/utils";
 import { ArticleActions } from "@/components/article-actions";
 import { Clock } from "lucide-react";
 import { RecommendedArticles } from "@/components/recommended-articles";
+import { AuthorBadge } from "@/components/author-badge";
 
 export async function generateStaticParams() {
   const writings = await getAllMdx("writings");
@@ -75,6 +76,7 @@ export default async function WritingPage({ params }: { params: Promise<{ slug: 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             <Badge className="bg-white/[0.04] text-slate-300">{post.frontmatter.publishedAt}</Badge>
+            <AuthorBadge />
             <Badge className="flex items-center gap-1.5 bg-white/[0.04] text-slate-400">
               <Clock size={12} />
               {time} min read

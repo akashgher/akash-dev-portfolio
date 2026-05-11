@@ -23,6 +23,7 @@ export default async function BlogsIndexPage() {
           posts={posts} 
           siteConfig={siteConfig} 
           tone="custom" 
+          route="blogs"
           accentColor="[color:var(--shell-accent)]" 
           icon={siteConfig.icons.sections.enabled && siteConfig.icons.sections.blogCards ? (
             <div className="grid h-10 w-10 place-items-center rounded-2xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">

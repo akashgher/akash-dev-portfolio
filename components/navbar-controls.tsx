@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pin, UserRound, Settings, RotateCcw, BookMarked, Maximize2, Minimize2, X } from "lucide-react";
+import { Pin, UserRound, Settings, RotateCcw, BookMarked, Maximize2, Minimize2, X, LayoutGrid } from "lucide-react";
 import { MagneticIconButton, MagneticIconLink } from "@/components/magnetic-icon";
 import { ThemeModeToggle } from "@/components/theme-mode-toggle";
+import { cn } from "@/lib/utils";
 
 /* ── Reusable toggle row ─────────────────────────────────────────── */
 function ToggleRow({
@@ -71,6 +72,7 @@ export function NavbarControls({
   const [menuOpen, setMenuOpen] = useState(false);
   const [fullWidth, setFullWidth] = useState(false);
   const [tocEnabled, setTocEnabled] = useState(true);
+  const [categoryBarEnabled, setCategoryBarEnabled] = useState(true);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("sky-navbar-pinned");
@@ -89,6 +91,11 @@ export function NavbarControls({
     const isToc = storedToc === null ? true : storedToc === "true";
     setTocEnabled(isToc);
     document.documentElement.dataset.tocEnabled = String(isToc);
+
+    const storedCat = window.localStorage.getItem("sky-category-bar-enabled");
+    const isCat = storedCat === null ? true : storedCat === "true";
+    setCategoryBarEnabled(isCat);
+    document.documentElement.dataset.categoryBar = String(isCat);
   }, []);
 
   useEffect(() => {
@@ -125,7 +132,7 @@ export function NavbarControls({
       <div className="relative" data-settings-panel>
         <MagneticIconButton
           onClick={() => setMenuOpen(!menuOpen)}
-          className={menuOpen ? "site-action-active" : ""}
+          className={cn(menuOpen ? "site-action-active" : "", "hidden md:flex")}
           aria-label="Settings"
           title="Settings"
         >
@@ -184,6 +191,13 @@ export function NavbarControls({
 
                 {/* ── Reading ── */}
                 <SectionLabel>Reading</SectionLabel>
+                <ToggleRow
+                  label="Category Bar"
+                  description="Show topic filters on mobile"
+                  enabled={categoryBarEnabled}
+                  onToggle={() => toggle("sky-category-bar-enabled", categoryBarEnabled, setCategoryBarEnabled, "categoryBar")}
+                  icon={<LayoutGrid size={14} />}
+                />
                 <ToggleRow
                   label="Table of Contents"
                   description="Show floating TOC on articles & case studies"
