@@ -9,7 +9,7 @@ import type { SiteConfig } from "@/lib/content";
 
 export function Hero({ hero }: { hero: SiteConfig["hero"] }) {
   return (
-    <section className="relative site-container grid gap-10 px-6 py-20 md:grid-cols-[1.05fr_.95fr] md:py-28">
+    <section className="relative site-container grid gap-10 px-6 py-20 md:grid-cols-[1.05fr_.95fr] md:py-12">
       <div className="relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 18 }}

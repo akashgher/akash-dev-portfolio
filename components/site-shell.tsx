@@ -8,6 +8,7 @@ import { ConfigurableIcon } from "@/components/configurable-icon";
 import { NavbarControls } from "@/components/navbar-controls";
 import { SiteSearch } from "@/components/site-search";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
+import { SmoothScroll } from "@/components/smooth-scroll";
 
 import type { SearchItem } from "@/lib/types";
 
@@ -27,10 +28,12 @@ export async function SiteShell({
   children,
   theme,
   routeKey = "home",
+  mainClassName,
 }: {
   children: ReactNode;
   theme?: SiteTheme;
   routeKey?: RouteThemeKey;
+  mainClassName?: string;
 }) {
   const [config, searchItems] = await Promise.all([getSiteConfig(), getGlobalSearchItems()]);
   const resolvedTheme = theme || config.routeThemes[routeKey] || "fiesta";
@@ -42,9 +45,9 @@ export async function SiteShell({
         : "nav-cluster nav-cluster-pill";
 
   return (
-    <main
+    <div
       className={cn(
-        "site-bg min-h-screen",
+        "min-h-screen",
         `theme-${resolvedTheme}`,
         `mode-${config.appearance}`,
         `cards-${config.cardStyle}`,
@@ -54,8 +57,14 @@ export async function SiteShell({
       data-theme={resolvedTheme}
       data-mode={config.appearance}
     >
-      <header className="site-header border-b border-white/10 bg-[color:var(--shell-header)] px-4 py-2.5 backdrop-blur-2xl">
-        <nav className={cn("site-nav mx-auto", maxWidthByConfig[config.containerWidth])}>
+      <SmoothScroll />
+      <header className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        "rounded-b-[1.5rem] border-b border-white/10 bg-[color:var(--shell-header)]",
+        "px-4 py-2.5 backdrop-blur-2xl shadow-soft",
+        "flex justify-center"
+      )}>
+        <nav className={cn("site-nav w-full", maxWidthByConfig[config.containerWidth])}>
           <Link href="/" className="site-logo group">
             <span className="grid h-10 w-10 place-items-center rounded-2xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-sm font-black text-[color:var(--shell-accent)] shadow-glow transition group-hover:bg-[color:var(--shell-accent)] group-hover:text-[color:var(--shell-accent-contrast)]">
               SK
@@ -104,22 +113,33 @@ export async function SiteShell({
         </nav>
       </header>
 
+      <main className={cn("site-bg min-h-screen", mainClassName)}>
+
       {children}
 
-      <footer className={cn("relative mx-auto px-6 pb-10 pt-16", maxWidthByConfig[config.containerWidth])}>
+      <footer className={cn("relative mx-auto px-6 pb-20 pt-16 snap-start", maxWidthByConfig[config.containerWidth])}>
         <div className="gradient-line" />
-        <div className="flex flex-col justify-between gap-6 py-8 text-sm text-slate-300/80 md:flex-row md:items-center">
-          <p>{config.footerText}</p>
-          <div className="flex flex-wrap gap-4">
-            {config.footerLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)]">
-                {link.label}
-              </Link>
-            ))}
+        <div className="flex flex-col justify-between gap-8 py-10 text-sm text-slate-300/80 md:flex-row md:items-center">
+          <div className="space-y-2">
+            <p className="font-bold text-white">{config.siteName}</p>
+            <p>{config.footerText}</p>
+          </div>
+          <div className="flex flex-col gap-6 md:items-end">
+            <div className="flex flex-wrap gap-6 font-medium">
+              {config.footerLinks.map((link) => (
+                <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)] transition-colors">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <p className="text-[10px] uppercase tracking-[0.2em] opacity-40">
+              © {new Date().getFullYear()} {config.siteName}. All rights reserved.
+            </p>
           </div>
         </div>
       </footer>
-      <MobileBottomNav />
     </main>
+    <MobileBottomNav />
+  </div>
   );
 }
