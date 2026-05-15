@@ -33,7 +33,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div>
           <div className="overflow-hidden rounded-[2.25rem] border border-white/10 shadow-glow">
             <DemoImage src={product.previewImages?.[0]} alt={product.title} tone="default" label={product.category[0]} className="min-h-[500px]" />
-            <div className="border-t border-white/10 bg-[#140f1d]/80 p-6 backdrop-blur">
+            <div className="border-t border-white/10 bg-white/[0.04] p-6 backdrop-blur">
               <div className="flex items-center justify-between gap-4">
                 <Badge>{product.modelPreviewUrl ? "GLB preview path" : "Demo image preview"}</Badge>
                 <Badge>{product.version || "v1.0"}</Badge>
@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h2 className="text-xl font-black text-white">Licensing tiers</h2>
             <div className="mt-5 space-y-3">
               {product.licenseTiers.map((tier) => (
-                <div key={tier.name} className="rounded-2xl border border-white/10 bg-black/25 p-4">
+                <div key={tier.name} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-bold text-white">{tier.name}</p>
                     <p className="font-black text-orbit">{money(tier.priceCents, product.currency)}</p>
@@ -142,7 +142,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
       <p className="text-xs uppercase tracking-[0.22em] text-slate-400">{label}</p>
       <p className="mt-2 font-black text-white">{value}</p>
     </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { cn, money } from "@/lib/utils";
+import { cn, money, formatDate } from "@/lib/utils";
 import { Badge, Card } from "./ui";
 import { DemoImage } from "./media";
 import { PenTool } from "lucide-react";
@@ -150,7 +150,7 @@ function SwipeCard({
             <Card className="h-full overflow-hidden p-0 bg-[#161220] border-white/10 shadow-2xl flex flex-col">
               <DemoImage src={item.frontmatter.coverImage} alt={item.frontmatter.title} className="aspect-[16/10] border-b border-white/10" />
               <div className="p-6 flex flex-col flex-grow">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400">{item.frontmatter.publishedAt}</p>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400">{formatDate(item.frontmatter.publishedAt || "")}</p>
                 <h3 className="mt-3 text-xl font-black text-white group-hover:text-laser transition-colors">{item.frontmatter.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300 line-clamp-5">{item.frontmatter.excerpt}</p>
                 <div className="mt-auto pt-4 flex justify-end">

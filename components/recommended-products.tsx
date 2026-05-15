@@ -42,14 +42,14 @@ export async function RecommendedProducts({
             className="group block"
           >
             <Card className="h-full overflow-hidden p-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#ffcf70]/40 group-hover:shadow-[0_0_20px_rgba(255,207,112,0.1)]">
-              <div className="aspect-square relative overflow-hidden bg-black/40">
+              <div className="aspect-square relative overflow-hidden bg-white/[0.04]">
                 <DemoImage 
                   src={product.previewImages?.[0]} 
                   alt={product.title} 
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute top-2.5 right-2.5 z-10">
-                  <Badge className="bg-black/60 backdrop-blur-md text-white border-white/10 px-2 py-0.5 text-xs font-bold">
+                  <Badge className="bg-white/10 backdrop-blur-md text-white border-white/10 px-2 py-0.5 text-xs font-bold">
                     {money(product.priceCents, product.currency)}
                   </Badge>
                 </div>
@@ -65,7 +65,7 @@ export async function RecommendedProducts({
                 <h3 className="text-sm font-bold text-white line-clamp-1 leading-tight group-hover:text-[#ffcf70] transition-colors">
                   {product.title}
                 </h3>
-                <div className="mt-2.5 pt-2.5 border-t border-white/5 flex items-center justify-between">
+                <div className="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between">
                   <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
                     {product.version || "v1.0"}
                   </span>

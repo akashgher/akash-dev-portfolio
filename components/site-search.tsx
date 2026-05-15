@@ -16,10 +16,34 @@ const typeMeta = {
   tag: { label: "Topic", icon: Hash },
 };
 
-export function SiteSearch({ items }: { items: SearchItem[] }) {
+export function SiteSearch() {
+  const [items, setItems] = useState<SearchItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [activeType, setActiveType] = useState<keyof typeof typeMeta | "all">("all");
+
+  const fetchItems = async () => {
+    if (items.length > 0 || loading) return;
+    setLoading(true);
+    try {
+      const res = await fetch("/api/search");
+      if (!res.ok) throw new Error("Search failed");
+      const data = await res.json();
+      setItems(data);
+    } catch (err) {
+      console.error(err);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleFocus = () => {
+    setFocused(true);
+    fetchItems();
+  };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -51,13 +75,13 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
   return (
     <div className="site-search">
       <div className="site-search-field">
-        <Search size={16} aria-hidden="true" />
+        {loading ? <Search size={16} className="animate-pulse text-orbit" /> : <Search size={16} aria-hidden="true" />}
         <input
           value={query}
-          onFocus={() => setFocused(true)}
+          onFocus={handleFocus}
           onChange={(event) => setQuery(event.target.value)}
           onBlur={() => window.setTimeout(() => setFocused(false), 180)}
-          placeholder="Search posts, projects, assets..."
+          placeholder={loading ? "Loading index..." : "Search posts, projects, assets..."}
           aria-label="Search posts, projects, and game assets"
         />
         {query ? (
@@ -90,7 +114,7 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
             </div>
 
             {/* Gmail-style Category Filters */}
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none px-4 py-3 border-b border-white/10 bg-white/[0.04]">
               <button
                 onClick={(e) => {
                   e.preventDefault();
@@ -101,7 +125,7 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
                   "flex-shrink-0 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all",
                   activeType === "all" 
                     ? "bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] shadow-lg shadow-[color:var(--shell-accent-soft)]" 
-                    : "bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                    : "bg-white/10 text-slate-400 hover:bg-white/20 hover:text-white"
                 )}
               >
                 All
@@ -120,7 +144,7 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
                       "flex-shrink-0 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5",
                       activeType === type 
                         ? "bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] shadow-lg shadow-[color:var(--shell-accent-soft)]" 
-                        : "bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                        : "bg-white/10 text-slate-400 hover:bg-white/20 hover:text-white"
                     )}
                   >
                     <Icon size={12} />

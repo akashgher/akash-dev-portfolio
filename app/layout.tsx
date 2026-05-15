@@ -1,7 +1,20 @@
 import "./globals.css";
 import "./mobile-portrait.css";
+import { Inter, Outfit } from "next/font/google";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-outfit",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -43,8 +56,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${outfit.variable}`}>
+      <body className="antialiased font-sans ">{children}</body>
     </html>
   );
 }

@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
-import { readingTime } from "@/lib/utils";
+import { readingTime, formatDate } from "@/lib/utils";
 import { ArticleActions } from "@/components/article-actions";
 import { Clock } from "lucide-react";
 import { RecommendedArticles } from "@/components/recommended-articles";
@@ -77,7 +77,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
         <p className="mt-6 max-w-3xl text-pretty text-xl leading-9 text-slate-100/80">{post.frontmatter.excerpt}</p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
-            <Badge className="bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">{post.frontmatter.publishedAt}</Badge>
+            <Badge className="bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">{formatDate(post.frontmatter.publishedAt || "")}</Badge>
             <AuthorBadge />
             <Badge className="flex items-center gap-1.5 bg-white/[0.04] text-slate-400">
               <Clock size={12} />

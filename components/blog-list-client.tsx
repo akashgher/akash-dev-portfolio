@@ -7,11 +7,12 @@ import { TopicBar } from "./topic-bar";
 import { Card, Badge } from "./ui";
 import { DemoImage } from "./media";
 import type { MdxEntry, SiteConfig } from "@/lib/content";
+import { formatDate } from "@/lib/utils";
 
 interface ArticleListClientProps {
   posts: MdxEntry[];
   siteConfig?: SiteConfig;
-  tone?: "earth" | "paper" | "cosmos" | "neon" | "default";
+  tone?: "earth" | "paper" | "cosmos" | "neon" | "default" | "custom";
   accentColor?: string;
   accentText?: string;
   icon?: React.ReactNode;
@@ -65,7 +66,7 @@ export function ArticleListClient({
               <DemoImage src={featured.frontmatter.coverImage} alt={featured.frontmatter.title} priority tone={tone} className="min-h-[420px] border-b border-white/10 lg:border-b-0 lg:border-r" label="Featured article" />
               <div className="p-8">
                 <div className="flex flex-wrap gap-2 relative z-20">
-                  <Badge className="bg-white/5 text-slate-400">{featured.frontmatter.publishedAt}</Badge>
+                  <Badge className="bg-white/5 text-slate-400">{formatDate(featured.frontmatter.publishedAt || "")}</Badge>
                   {(featured.frontmatter.tags || []).slice(0, 3).map((tag) => (
                     <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`} className="relative z-30">
                       <Badge className={`hover:bg-${accentColor} hover:text-white transition-all`}>{tag}</Badge>
@@ -94,7 +95,7 @@ export function ArticleListClient({
                 <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} tone={tone} className="aspect-[4/3] border-b border-white/10" />
                 <div className="p-6">
                   <div className="flex items-center justify-between gap-4">
-                    <Badge className="bg-white/5 text-slate-400">{post.frontmatter.publishedAt}</Badge>
+                    <Badge className="bg-white/5 text-slate-400">{formatDate(post.frontmatter.publishedAt || "")}</Badge>
                     {icon ? <div key={`icon-${post.slug}`}>{icon}</div> : <ArrowUpRight className="text-slate-500 group-hover:text-[color:var(--shell-accent)] transition-colors" />}
                   </div>
                   <h2 className="mt-5 text-2xl font-black tracking-tight text-white group-hover:text-[color:var(--shell-accent)] transition-colors line-clamp-2">{post.frontmatter.title}</h2>

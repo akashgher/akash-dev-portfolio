@@ -84,7 +84,7 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
           <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center pr-16 bg-gradient-to-r from-[color:var(--shell-bg)] via-[color:var(--shell-bg)]/80 to-transparent pointer-events-none">
             <button
               onClick={() => scroll("left")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-200/90 dark:bg-white/10 text-slate-800 dark:text-white/70 hover:bg-slate-300 dark:hover:bg-white/20 hover:text-slate-900 dark:hover:text-white transition-all shadow-xl backdrop-blur-xl pointer-events-auto border border-white/10 ml-1"
+              className="grid h-8 w-8 place-items-center rounded-full bg-[color:var(--topic-bar-bg)] text-[color:var(--topic-bar-text)] hover:opacity-100 hover:text-[color:var(--topic-bar-text-active)] transition-all shadow-xl backdrop-blur-xl pointer-events-auto border border-white/10 ml-1"
             >
               <ChevronLeft size={16} />
             </button>
@@ -96,7 +96,7 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
           <div className="absolute right-0 top-0 bottom-0 z-10 flex items-center pl-16 bg-gradient-to-l from-[color:var(--shell-bg)] via-[color:var(--shell-bg)]/80 to-transparent pointer-events-none">
             <button
               onClick={() => scroll("right")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-200/90 dark:bg-white/10 text-slate-800 dark:text-white/70 hover:bg-slate-300 dark:hover:bg-white/20 hover:text-slate-900 dark:hover:text-white transition-all shadow-xl backdrop-blur-xl pointer-events-auto border border-white/10 mr-1"
+              className="grid h-8 w-8 place-items-center rounded-full bg-[color:var(--topic-bar-bg)] text-[color:var(--topic-bar-text)] hover:opacity-100 hover:text-[color:var(--topic-bar-text-active)] transition-all shadow-xl backdrop-blur-xl pointer-events-auto border border-white/10 mr-1"
             >
               <ChevronRight size={16} />
             </button>
@@ -118,7 +118,7 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
             className={cn(
               "whitespace-nowrap rounded-lg px-4 py-1.5 text-[13px] font-black transition-all",
               activeTopic === "All"
-                ? "bg-slate-900 !text-white dark:bg-white dark:!text-slate-950 ring-2 ring-slate-400/50 dark:ring-0"
+                ? "bg-[color:var(--shell-accent)] !text-[color:var(--shell-accent-contrast)] shadow-[0_0_15px_var(--shell-accent-soft)]"
                 : "bg-[color:var(--topic-bar-bg)] !text-[color:var(--topic-bar-text)] hover:opacity-80"
             )}
           >
@@ -129,7 +129,7 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
               return (
                 <div 
                   key={`sep-${index}`} 
-                  className="h-6 w-px bg-white/10 mx-2 shrink-0 self-center" 
+                  className="h-6 w-px bg-[color:var(--border)] opacity-40 mx-2 shrink-0 self-center" 
                   aria-hidden="true" 
                 />
               );
@@ -167,7 +167,7 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
       if (isUiUx) return "bg-[#06b6d4] !text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]";
       if (isOpenSource) return "bg-[#f97316] !text-white shadow-[0_0_15px_rgba(249,115,22,0.4)]";
       
-      return "bg-slate-900 !text-white dark:bg-white dark:!text-slate-950 ring-2 ring-slate-400/50 dark:ring-0";
+      return "bg-[color:var(--shell-accent)] !text-[color:var(--shell-accent-contrast)] shadow-[0_0_15px_var(--shell-accent-soft)]";
     };
 
             const getTopicIcon = () => {

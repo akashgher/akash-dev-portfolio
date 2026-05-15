@@ -34,8 +34,8 @@ function ToggleRow({
           {icon}
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold" style={{ color: '#ffffff' }}>{label}</p>
-          {description && <p className="text-[11px] leading-tight mt-0.5" style={{ color: 'rgba(100,116,139,1)' }}>{description}</p>}
+          <p className="text-sm font-semibold text-white">{label}</p>
+          {description && <p className="text-[11px] leading-tight mt-0.5 text-slate-400">{description}</p>}
         </div>
       </div>
       {/* Toggle pill */}
@@ -54,7 +54,7 @@ function ToggleRow({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-1 pt-1 pb-1 text-[10px] font-black uppercase tracking-[0.22em]" style={{ color: 'rgba(100,116,139,1)' }}>
+    <p className="px-1 pt-1 pb-1 text-[10px] font-black uppercase tracking-[0.22em] text-slate-500">
       {children}
     </p>
   );
@@ -146,15 +146,15 @@ export function NavbarControls({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="site-settings-popover absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0f0c1a] shadow-2xl backdrop-blur-2xl mode-dark"
+              className="site-settings-popover absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem]"
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
+              <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
                 <div className="flex items-center gap-2">
                   <span className="grid h-7 w-7 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
                     <Settings size={13} />
                   </span>
-                  <p className="text-sm font-black" style={{ color: '#ffffff' }}>Display Settings</p>
+                  <p className="text-sm font-black text-white">Display Settings</p>
                 </div>
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -165,7 +165,7 @@ export function NavbarControls({
               </div>
 
               {/* Settings body */}
-              <div className="p-3 space-y-1" style={{ color: '#ffffff' }}>
+              <div className="p-3 space-y-1 text-white">
 
                 {/* ── Navigation ── */}
                 <SectionLabel>Navigation</SectionLabel>
@@ -209,12 +209,11 @@ export function NavbarControls({
               </div>
 
               {/* Footer */}
-              <div className="border-t border-white/[0.07] px-5 py-3 flex items-center justify-between">
-                <p className="text-[11px]" style={{ color: 'rgba(100,116,139,1)' }}>Saved to your browser</p>
+              <div className="site-settings-footer border-t border-white/[0.07] px-5 py-3 flex items-center justify-between">
+                <p className="text-[11px] text-slate-500">Saved to your browser</p>
                 <button
                   onClick={resetSettings}
-                  className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition hover:bg-white/[0.06]"
-                  style={{ color: 'rgba(148,163,184,1)' }}
+                  className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition hover:bg-white/[0.06] text-slate-400"
                 >
                   <RotateCcw size={11} />
                   Reset

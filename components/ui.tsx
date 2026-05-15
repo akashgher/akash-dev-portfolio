@@ -50,7 +50,7 @@ export function NavLink({ href, children, icon }: { href: string; children: Reac
 
 export function Badge({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-200", className)}>
+    <span className={cn("inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-slate-300", className)}>
       {children}
     </span>
   );
@@ -67,7 +67,7 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 export function Input({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={cn("w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-electric/60 focus:bg-black/30", className)}
+      className={cn("w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-electric/60 focus:bg-white/15", className)}
       {...props}
     />
   );
@@ -76,7 +76,7 @@ export function Input({ className = "", ...props }: InputHTMLAttributes<HTMLInpu
 export function Textarea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
-      className={cn("w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-electric/60 focus:bg-black/30", className)}
+      className={cn("w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-electric/60 focus:bg-white/15", className)}
       {...props}
     />
   );

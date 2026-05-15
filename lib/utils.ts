@@ -35,3 +35,15 @@ export function readingTime(content: string) {
   const time = Math.ceil(words / wordsPerMinute);
   return time;
 }
+
+export function formatDate(dateStr: string) {
+  if (!dateStr) return "";
+  const date = new Date(dateStr);
+  if (isNaN(date.getTime())) return dateStr;
+  
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}

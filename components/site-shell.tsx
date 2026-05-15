@@ -35,7 +35,7 @@ export async function SiteShell({
   routeKey?: RouteThemeKey;
   mainClassName?: string;
 }) {
-  const [config, searchItems] = await Promise.all([getSiteConfig(), getGlobalSearchItems()]);
+  const config = await getSiteConfig();
   const resolvedTheme = theme || config.routeThemes[routeKey] || "fiesta";
   const navClass =
     config.navStyle === "minimal"
@@ -47,7 +47,7 @@ export async function SiteShell({
   return (
     <div
       className={cn(
-        "min-h-screen",
+        "site-bg min-h-screen",
         `theme-${resolvedTheme}`,
         `mode-${config.appearance}`,
         `cards-${config.cardStyle}`,
@@ -59,7 +59,7 @@ export async function SiteShell({
     >
       <SmoothScroll />
       <header className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
+        "site-header sticky top-0 z-50 w-full transition-colors duration-300",
         "rounded-b-[1.5rem] border-b border-white/10 bg-[color:var(--shell-header)]",
         "px-4 py-2.5 backdrop-blur-2xl shadow-soft",
         "flex justify-center"
@@ -99,21 +99,21 @@ export async function SiteShell({
                 ))}
               </div>
               <div className="md:hidden w-full">
-                <SiteSearch items={searchItems} />
+                <SiteSearch />
               </div>
             </div>
           </div>
 
           <div className="site-nav-right">
             <div className="hidden md:block">
-              <SiteSearch items={searchItems} />
+              <SiteSearch />
             </div>
             <NavbarControls initialMode={config.appearance} showAdminLink={config.showAdminLink} />
           </div>
         </nav>
       </header>
 
-      <main className={cn("site-bg min-h-screen", mainClassName)}>
+      <main className={cn("min-h-screen", mainClassName)}>
 
       {children}
 

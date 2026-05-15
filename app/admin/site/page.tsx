@@ -53,7 +53,10 @@ async function saveSiteConfig(formData: FormData) {
   const navbarIconStyle = String(formData.get("navbarIconStyle") || defaultSiteConfig.icons.navbar.style) as IconStyle;
   const sectionIconStyle = String(formData.get("sectionIconStyle") || defaultSiteConfig.icons.sections.style) as IconStyle;
 
+  const currentConfig = await getSiteConfig();
+
   await writeSiteConfig({
+    ...currentConfig,
     siteName: String(formData.get("siteName") || defaultSiteConfig.siteName),
     tagline: String(formData.get("tagline") || defaultSiteConfig.tagline),
     footerText: String(formData.get("footerText") || defaultSiteConfig.footerText),
@@ -65,6 +68,7 @@ async function saveSiteConfig(formData: FormData) {
     animationLevel: String(formData.get("animationLevel") || "rich") as AnimationLevel,
     showAdminLink: formData.get("showAdminLink") === "on",
     showToc: formData.get("showToc") === "on",
+    homeCaseStudyLimit: Number(formData.get("homeCaseStudyLimit") || 2),
     routeThemes,
     icons: {
       navbar: {
@@ -154,6 +158,9 @@ export default async function SiteAdministrationPage() {
                 <input name="showToc" type="checkbox" defaultChecked={config.showToc} className="h-4 w-4" />
                 Show Table of Contents on articles
               </label>
+              <Field label="Home Case Study Limit">
+                <Select name="homeCaseStudyLimit" defaultValue={String(config.homeCaseStudyLimit || 2)} options={["1", "2", "3", "4", "5", "6"]} />
+              </Field>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">

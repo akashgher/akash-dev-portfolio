@@ -1,13 +1,20 @@
-import Link from "next/link";
+import Link from "next/link"; 
+
 import { ArrowRight, PenTool } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Hero } from "@/components/hero";
 import { DemoImage } from "@/components/media";
 import { Badge, Card, Eyebrow } from "@/components/ui";
 import { getAllMdx, getAllProducts, getServices, getSiteConfig } from "@/lib/content";
-import { money } from "@/lib/utils";
+import { money, formatDate } from "@/lib/utils";
 import { StackedDeck } from "@/components/stacked-deck";
 import { MotionSection, MotionDiv } from "@/components/motion-section";
+import dynamic from "next/dynamic";
+
+// Dynamically import heavy components that are not immediately visible above the fold
+const DynamicStackedDeck = dynamic(() => import("@/components/stacked-deck").then(mod => mod.StackedDeck), {
+  ssr: true
+});
 
 import { LucideIcon } from "@/components/media";
 
@@ -21,17 +28,17 @@ export default async function HomePage() {
     getSiteConfig(),
   ]);
 
-  const featuredCaseStudies = casestudies.filter((casestudy) => casestudy.frontmatter.featured).slice(0, 3);
+  const featuredCaseStudies = casestudies.filter((casestudy) => casestudy.frontmatter.featured).slice(0, siteConfig.homeCaseStudyLimit || 2);
   const featuredProducts = products.filter((product) => product.featured).slice(0, 3);
   const latestNotes = [...blogs.slice(0, 2), ...writings.slice(0, 1)];
 
   return (
-    <SiteShell routeKey="home" mainClassName="snap-y snap-mandatory h-[100dvh] overflow-y-auto md:h-auto md:overflow-visible md:snap-none">
-      <div className="snap-start min-h-[100dvh] flex flex-col justify-center md:min-h-0 md:snap-none md:pt-12 md:pb-20 scroll-mt-24">
+    <SiteShell routeKey="home" mainClassName="md:h-auto md:overflow-visible md:snap-none">
+      <div className="min-h-[100dvh] flex flex-col justify-center md:min-h-0 md:pt-12 md:pb-20 scroll-mt-24">
         <Hero hero={siteConfig.hero} />
       </div>
 
-      <MotionSection className="site-container px-6 snap-start min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
+      <MotionSection className="site-container px-6 min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
         <div className="grid gap-4 md:grid-cols-3">
           {siteConfig.principles.map((item) => (
             <MotionDiv key={item.title}>
@@ -49,7 +56,7 @@ export default async function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection className="site-container px-6 overflow-hidden md:overflow-visible snap-start min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
+      <MotionSection className="site-container px-6 overflow-hidden md:overflow-visible min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
         <MotionDiv 
           variants={{
             hidden: { opacity: 0, x: -20 },
@@ -69,7 +76,7 @@ export default async function HomePage() {
         </MotionDiv>
 
         {/* Mobile: Selected Works Stack */}
-        <StackedDeck 
+        <DynamicStackedDeck 
           items={featuredCaseStudies}
           type="works"
           height="min(560px, 65vh)"
@@ -91,7 +98,7 @@ export default async function HomePage() {
                 <Link href={`/casestudies/${casestudy.slug}`} className="block h-full">
                   <Card className="group relative h-full overflow-hidden p-0 shadow-lg transition-all hover:shadow-orbit/10">
                     <div className={isFeatured ? "grid gap-0 lg:grid-cols-[1.1fr_1fr] h-full" : "flex flex-col h-full"}>
-                      <DemoImage src={casestudy.frontmatter.coverImage} alt={casestudy.frontmatter.title} label={casestudy.frontmatter.discipline || "Case study"} className={`border-b border-white/10 ${isFeatured ? 'h-64 lg:h-full lg:border-b-0 lg:border-r min-h-[300px]' : 'aspect-[16/9] shrink-0'}`} />
+                      <DemoImage src={casestudy.frontmatter.coverImage} alt={casestudy.frontmatter.title} priority={index === 0} label={casestudy.frontmatter.discipline || "Case study"} className={`border-b border-white/10 ${isFeatured ? 'h-64 lg:h-full lg:border-b-0 lg:border-r min-h-[300px]' : 'aspect-[16/9] shrink-0'}`} />
                       <div className={`p-8 sm:p-10 flex flex-col justify-center ${!isFeatured ? "flex-grow" : ""}`}>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-orbit/90">{casestudy.frontmatter.impact || "Production-ready interactive experience"}</p>
                         <h3 className="mt-4 text-3xl font-black tracking-tight text-white transition-colors group-hover:text-orbit">{casestudy.frontmatter.title}</h3>
@@ -109,7 +116,7 @@ export default async function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection className="site-container px-6 snap-start min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
+      <MotionSection className="site-container px-6 min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <MotionDiv>
             <Eyebrow className="text-laser">Studio capabilities</Eyebrow>
@@ -149,7 +156,7 @@ export default async function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection className="site-container px-6 snap-start min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
+      <MotionSection className="site-container px-6 min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
         <MotionDiv 
           variants={{
             hidden: { opacity: 0, x: 20 },
@@ -167,7 +174,7 @@ export default async function HomePage() {
         </MotionDiv>
 
         {/* Mobile: Products Stack */}
-        <StackedDeck 
+        <DynamicStackedDeck 
           items={featuredProducts}
           type="products"
           height="min(500px, 60vh)"
@@ -201,12 +208,12 @@ export default async function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection className="site-container px-6 snap-start min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
+      <MotionSection className="site-container px-6 min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
         {/* Mobile: Notes Stack */}
         <div className="md:hidden">
           <Eyebrow className="text-laser">Field notes</Eyebrow>
           <h2 className="mt-4 mb-8 text-3xl font-black tracking-[-0.05em] text-white leading-tight">Technical Insights & Engineering Notes.</h2>
-          <StackedDeck 
+          <DynamicStackedDeck 
             items={latestNotes}
             type="notes"
             height="min(480px, 55vh)"
@@ -233,7 +240,7 @@ export default async function HomePage() {
                   <Link key={`${note.frontmatter.slug}-${note.frontmatter.title}`} href={`/${blogs.some((blog) => blog.slug === note.slug) ? "blogs" : "writings"}/${note.slug}`} className="group grid gap-5 p-6 transition hover:bg-white/[0.04] sm:grid-cols-[160px_1fr_auto] sm:items-center">
                     <DemoImage src={note.frontmatter.coverImage} alt={note.frontmatter.title} className="h-28 rounded-3xl border border-white/10" />
                     <div>
-                      <p className="text-xs uppercase tracking-[0.22em] text-slate-400">{note.frontmatter.publishedAt}</p>
+                      <p className="text-xs uppercase tracking-[0.22em] text-slate-400">{formatDate(note.frontmatter.publishedAt || "")}</p>
                       <h3 className="mt-2 text-xl font-black text-white group-hover:text-laser transition-colors">{note.frontmatter.title}</h3>
                       <p className="mt-2 max-w-2xl text-sm text-slate-200/80">{note.frontmatter.excerpt}</p>
                     </div>

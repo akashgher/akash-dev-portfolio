@@ -3,6 +3,7 @@ import { getAllMdx, type MdxCollection } from "@/lib/content";
 import { Card, Badge, Eyebrow } from "./ui";
 import { DemoImage } from "./media";
 import { ArrowRight } from "lucide-react";
+import { formatDate } from "@/lib/utils";
 
 export async function RecommendedArticles({ 
   collection, 
@@ -66,7 +67,7 @@ export async function RecommendedArticles({
               </div>
               <div className="p-5">
                 <div className="flex flex-wrap gap-2 mb-3">
-                  <Badge className="bg-white/5 text-[10px] text-slate-400 uppercase tracking-wider">{post.frontmatter.publishedAt}</Badge>
+                  <Badge className="bg-white/5 text-[10px] text-slate-400 uppercase tracking-wider">{formatDate(post.frontmatter.publishedAt || "")}</Badge>
                 </div>
                 <h3 className="text-lg font-bold text-white line-clamp-2 leading-tight group-hover:text-electric transition-colors">
                   {post.frontmatter.title}

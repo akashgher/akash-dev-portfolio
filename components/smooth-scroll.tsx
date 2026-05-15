@@ -19,8 +19,6 @@ export function SmoothScroll() {
     };
 
     optimizeForHighRefresh();
-    window.addEventListener("resize", optimizeForHighRefresh);
-    return () => window.removeEventListener("resize", optimizeForHighRefresh);
   }, []);
 
   return null;

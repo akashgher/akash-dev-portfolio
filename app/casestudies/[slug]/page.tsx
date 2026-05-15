@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
-import { readingTime } from "@/lib/utils";
+import { readingTime, formatDate } from "@/lib/utils";
 import { ArticleActions } from "@/components/article-actions";
 import { Clock } from "lucide-react";
 import { RecommendedArticles } from "@/components/recommended-articles";
@@ -77,7 +77,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
               <div className="flex flex-wrap gap-2">
-                <Badge className="bg-white/[0.04] text-slate-300">{project.frontmatter.year || project.frontmatter.publishedAt}</Badge>
+                <Badge className="bg-white/[0.04] text-slate-300">
+                  {project.frontmatter.publishedAt ? formatDate(project.frontmatter.publishedAt) : project.frontmatter.year}
+                </Badge>
                 <AuthorBadge />
                 <Badge className="flex items-center gap-1.5 bg-white/[0.04] text-slate-400">
                   <Clock size={12} />

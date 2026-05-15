@@ -90,7 +90,7 @@ export function ProjectListClient({ projects, accentColor = "electric" }: Projec
         {filteredProjects.map((project, index) => (
           <Card 
             key={project.id} 
-            className="group relative flex h-full flex-col overflow-hidden p-0 border border-dashed border-white/10 bg-white/[0.01] hover:border-electric/40 transition-all duration-300 transform-gpu backface-hidden"
+            className="project-card group relative flex h-full flex-col overflow-hidden p-0 border border-dashed border-white/10 bg-white/[0.01] hover:border-electric/40 transition-all duration-300 transform-gpu backface-hidden"
           >
             <div className="absolute top-2 left-2 text-[10px] font-mono text-white/20 select-none">+{project.id}</div>
             <div className="absolute top-2 right-2 text-[10px] font-mono text-white/20 select-none">v1.0</div>

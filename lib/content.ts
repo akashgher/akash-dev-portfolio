@@ -1,7 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import { cache } from "react";
 import { slugify } from "@/lib/utils";
 import type { SearchItem } from "@/lib/types";
 
@@ -47,6 +46,7 @@ export type SiteConfig = {
   animationLevel: AnimationLevel;
   showAdminLink: boolean;
   showToc: boolean;
+  homeCaseStudyLimit: number;
   hero: {
     eyebrow: string;
     title: string;
@@ -88,6 +88,7 @@ export const defaultSiteConfig: SiteConfig = {
   animationLevel: "rich",
   showAdminLink: true,
   showToc: true,
+  homeCaseStudyLimit: 2,
   navigation: [
     { key: "home", href: "/", label: "Home" },
     { key: "casestudies", href: "/casestudies", label: "Case Studies" },
@@ -404,7 +405,7 @@ async function writeJsonFile<T>(relativePath: string, data: T) {
   await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
-export const getMdxBySlug = cache(async (collection: MdxCollection, slug: string): Promise<MdxEntry | null> => {
+export const getMdxBySlug = async (collection: MdxCollection, slug: string): Promise<MdxEntry | null> => {
   let safeSlug: string;
   try {
     safeSlug = ensureSafeSlug(slug);
@@ -426,9 +427,9 @@ export const getMdxBySlug = cache(async (collection: MdxCollection, slug: string
   } catch {
     return null;
   }
-});
+};
 
-export const getAllMdx = cache(async (collection: MdxCollection, includeDrafts = false): Promise<MdxEntry[]> => {
+export const getAllMdx = async (collection: MdxCollection, includeDrafts = false): Promise<MdxEntry[]> => {
   const dir = path.join(contentRoot, collection);
   await ensureDir(dir);
   const files = await fs.readdir(dir);
@@ -449,7 +450,7 @@ export const getAllMdx = cache(async (collection: MdxCollection, includeDrafts =
       const bDate = new Date(b.frontmatter.publishedAt || 0).getTime();
       return bDate - aDate;
     });
-});
+};
 
 export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmatter, body: string) {
   const slug = ensureSafeSlug(data.slug || data.title);
@@ -469,7 +470,7 @@ export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmat
   return slug;
 }
 
-export const getAllProducts = cache(async (includeDrafts = false): Promise<Product[]> => {
+export const getAllProducts = async (includeDrafts = false): Promise<Product[]> => {
   const dir = path.join(contentRoot, "products");
   await ensureDir(dir);
   const files = await fs.readdir(dir);
@@ -488,9 +489,9 @@ export const getAllProducts = cache(async (includeDrafts = false): Promise<Produ
       if (featured !== 0) return featured;
       return (a.sortOrder || 999) - (b.sortOrder || 999) || a.title.localeCompare(b.title);
     });
-});
+};
 
-export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
+export const getProductBySlug = async (slug: string): Promise<Product | null> => {
   let safeSlug: string;
   try {
     safeSlug = ensureSafeSlug(slug);
@@ -498,7 +499,7 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
     return null;
   }
   return readJsonFile<Product | null>(path.join("products", `${safeSlug}.json`), null);
-});
+};
 
 export async function writeProduct(product: Product) {
   const slug = ensureSafeSlug(product.slug || product.title);
@@ -516,9 +517,9 @@ export async function writeProduct(product: Product) {
   return slug;
 }
 
-export const getServices = cache(async () => {
+export const getServices = async () => {
   return readJsonFile<Service[]>("services.json", []);
-});
+};
 
 export async function getTestimonials() {
   return readJsonFile<Testimonial[]>("testimonials.json", []);
@@ -563,13 +564,13 @@ export async function appendOrder(input: Omit<Order, "id" | "createdAt">) {
 }
 
 
-export const getLabs = cache(async () => {
+export const getLabs = async () => {
   return readJsonFile<LabExperiment[]>("labs.json", []);
-});
+};
 
-export const getProjectCards = cache(async () => {
+export const getProjectCards = async () => {
   return readJsonFile<ProjectCard[]>(path.join("data", "projects.json"), []);
-});
+};
 
 export async function getContentByTag(tag: string) {
   const [blogs, casestudies, writings, projects] = await Promise.all([
@@ -610,7 +611,7 @@ export async function getContentByTag(tag: string) {
 }
 
 
-export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
+export const getSiteConfig = async (): Promise<SiteConfig> => {
   const saved = await readJsonFile<Partial<SiteConfig>>("site-config.json", {});
   return {
     ...defaultSiteConfig,
@@ -634,7 +635,7 @@ export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
       },
     },
   };
-});
+};
 
 export async function writeSiteConfig(config: SiteConfig) {
   const normalized: SiteConfig = {
@@ -663,7 +664,7 @@ export async function writeSiteConfig(config: SiteConfig) {
   return normalized;
 }
 
-export const getGlobalSearchItems = cache(async (): Promise<SearchItem[]> => {
+export const getGlobalSearchItems = async (): Promise<SearchItem[]> => {
   const [casestudies, projects, blogs, writings, products] = await Promise.all([
     getAllMdx("casestudies"),
     getProjectCards(),
@@ -724,4 +725,4 @@ export const getGlobalSearchItems = cache(async (): Promise<SearchItem[]> => {
   }));
 
   return [...allItems, ...tagItems];
-});
+};

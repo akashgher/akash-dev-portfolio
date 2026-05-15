@@ -39,7 +39,7 @@ export function GalleryLightbox({ images, projectTitle }: { images: string[], pr
             onClick={() => setSelectedIndex(i)}
           >
             <div className="absolute inset-0 bg-electric/20 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center backdrop-blur-sm">
-               <span className="bg-black/80 text-white px-4 py-2 rounded-full text-[10px] font-mono font-bold tracking-[0.2em] uppercase border border-white/20">Expand Image</span>
+               <span className="bg-white/90 text-slate-900 px-4 py-2 rounded-full text-[10px] font-mono font-bold tracking-[0.2em] uppercase border border-black/10 shadow-lg">Expand Image</span>
             </div>
             <DemoImage src={img} alt={`Gallery snapshot ${i + 1}`} className="aspect-video w-full transition-transform duration-700 group-hover:scale-105" />
           </div>
@@ -52,21 +52,21 @@ export function GalleryLightbox({ images, projectTitle }: { images: string[], pr
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex flex-col bg-black overflow-hidden"
+            className="gallery-lightbox-overlay fixed inset-0 z-[9999] flex flex-col bg-black overflow-hidden"
           >
             {/* Top Navigation Bar */}
-            <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/80 to-transparent z-[10000] flex items-center justify-between px-6 pointer-events-none">
+            <div className="gallery-nav-bar absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/80 to-transparent z-[10000] flex items-center justify-between px-6 pointer-events-none">
               <div className="pointer-events-auto flex items-center gap-4">
-                <span className="text-white/70 font-mono text-sm tracking-widest">{selectedIndex + 1} / {images.length}</span>
-                <span className="text-white font-medium">{projectTitle || "Project Snapshot"}</span>
+                <span className="gallery-text-muted text-white/70 font-mono text-sm tracking-widest">{selectedIndex + 1} / {images.length}</span>
+                <span className="gallery-text text-white font-medium">{projectTitle || "Project Snapshot"}</span>
               </div>
               <div className="pointer-events-auto">
                  <button 
-                  className="p-3 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-md"
+                  className="gallery-close-btn p-3 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-md border border-white/10"
                   onClick={() => setSelectedIndex(null)}
                   aria-label="Close"
                  >
-                   <X size={24} />
+                   <X size={24} className="gallery-text" />
                  </button>
               </div>
             </div>
@@ -103,7 +103,7 @@ export function GalleryLightbox({ images, projectTitle }: { images: string[], pr
                 className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-[60] p-4 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-all"
                 onClick={(e) => { e.stopPropagation(); setSelectedIndex(selectedIndex - 1); }}
               >
-                <ChevronLeft size={36} />
+                <ChevronLeft size={36} className="gallery-text" />
               </button>
             )}
             {selectedIndex < images.length - 1 && (
@@ -111,13 +111,13 @@ export function GalleryLightbox({ images, projectTitle }: { images: string[], pr
                 className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-[60] p-4 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-all"
                 onClick={(e) => { e.stopPropagation(); setSelectedIndex(selectedIndex + 1); }}
               >
-                <ChevronRight size={36} />
+                <ChevronRight size={36} className="gallery-text" />
               </button>
             )}
 
             {/* Bottom Subtle Thumbnail Strip */}
             <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 z-[60] flex justify-center pointer-events-none px-4">
-              <div className="pointer-events-auto flex gap-2 overflow-x-auto pb-2 scrollbar-none max-w-full bg-black/50 p-2 rounded-xl backdrop-blur-md border border-white/10">
+              <div className="gallery-thumb-strip pointer-events-auto flex gap-2 overflow-x-auto pb-2 scrollbar-none max-w-full bg-black/50 p-2 rounded-xl backdrop-blur-md border border-white/10">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
