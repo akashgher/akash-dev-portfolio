@@ -1,0 +1,289 @@
+/**
+ * Sky AI Local Database Engine
+ * Powered by IndexedDB for high-performance client-side persistence.
+ */
+
+const DB_NAME = "sky_ai_local_db";
+const DB_VERSION = 4;
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: number;
+  attachments?: string[]; // IDs of attachments
+}
+
+export interface Attachment {
+  id: string;
+  name: string;
+  type: string;
+  data: Blob | string;
+  timestamp: number;
+}
+
+export interface QuickNote {
+  id: string;
+  content: string;
+  timestamp: number;
+}
+
+export interface ProjectIdea {
+  id: string;
+  title: string;
+  description: string;
+  timestamp: number;
+}
+
+export interface ToDoItem {
+  id: string;
+  text: string;
+  completed: boolean;
+  timestamp: number;
+}
+
+export interface LocalUser {
+  username: string;
+  password?: string; // Optional for local mode
+  name?: string;
+  avatar?: string;
+  createdAt: number;
+}
+
+export class SkyDB {
+  private db: IDBDatabase | null = null;
+
+  async init(): Promise<void> {
+    if (this.db) return;
+
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = (event) => {
+        const db = (event.target as IDBOpenDBRequest).result;
+
+        // Messages Store
+        if (!db.objectStoreNames.contains("messages")) {
+          db.createObjectStore("messages", { keyPath: "id" });
+        }
+
+        // Attachments Store
+        if (!db.objectStoreNames.contains("attachments")) {
+          db.createObjectStore("attachments", { keyPath: "id" });
+        }
+
+        // Quick Notes Store
+        if (!db.objectStoreNames.contains("notes")) {
+          db.createObjectStore("notes", { keyPath: "id" });
+        }
+
+        // Project Ideas Store
+        if (!db.objectStoreNames.contains("ideas")) {
+          db.createObjectStore("ideas", { keyPath: "id" });
+        }
+
+        // To-Do Store
+        if (!db.objectStoreNames.contains("todos")) {
+          db.createObjectStore("todos", { keyPath: "id" });
+        }
+
+        // Favorites Store
+        if (!db.objectStoreNames.contains("favorites")) {
+          db.createObjectStore("favorites", { keyPath: "id" });
+        }
+
+        // Saved Posts Store
+        if (!db.objectStoreNames.contains("saved_posts")) {
+          db.createObjectStore("saved_posts", { keyPath: "id" });
+        }
+
+        // Cart Store
+        if (!db.objectStoreNames.contains("cart")) {
+          db.createObjectStore("cart", { keyPath: "id" });
+        }
+
+        // Local Users Store
+        if (!db.objectStoreNames.contains("users")) {
+          db.createObjectStore("users", { keyPath: "username" });
+        }
+      };
+
+      request.onsuccess = (event) => {
+        this.db = (event.target as IDBOpenDBRequest).result;
+        
+        this.db.onversionchange = () => {
+          this.db?.close();
+          this.db = null;
+        };
+
+        this.db.onclose = () => {
+          this.db = null;
+        };
+
+        resolve();
+      };
+
+      request.onerror = (event) => {
+        console.error("SkyDB: Initialization failed", event);
+        reject("Failed to open IndexedDB");
+      };
+    });
+  }
+
+  // --- Messages ---
+  async saveMessage(message: ChatMessage): Promise<void> {
+    await this.init();
+    return this.performTransaction("messages", "readwrite", (store) => store.put(message));
+  }
+
+  async getAllMessages(): Promise<ChatMessage[]> {
+    await this.init();
+    const messages = await this.performTransaction("messages", "readonly", (store) => store.getAll()) as ChatMessage[];
+    return messages.sort((a, b) => a.timestamp - b.timestamp);
+  }
+
+  async clearChat(): Promise<void> {
+    await this.init();
+    return this.performTransaction("messages", "readwrite", (store) => store.clear());
+  }
+
+  // --- Quick Notes ---
+  async saveNote(note: QuickNote): Promise<void> {
+    await this.init();
+    return this.performTransaction("notes", "readwrite", (store) => store.put(note));
+  }
+
+  async getAllNotes(): Promise<QuickNote[]> {
+    await this.init();
+    return this.performTransaction("notes", "readonly", (store) => store.getAll()) as Promise<QuickNote[]>;
+  }
+
+  async deleteNote(id: string): Promise<void> {
+    await this.init();
+    return this.performTransaction("notes", "readwrite", (store) => store.delete(id));
+  }
+
+  // --- Project Ideas ---
+  async saveIdea(idea: ProjectIdea): Promise<void> {
+    await this.init();
+    return this.performTransaction("ideas", "readwrite", (store) => store.put(idea));
+  }
+
+  async getAllIdeas(): Promise<ProjectIdea[]> {
+    await this.init();
+    return this.performTransaction("ideas", "readonly", (store) => store.getAll()) as Promise<ProjectIdea[]>;
+  }
+
+  async deleteIdea(id: string): Promise<void> {
+    await this.init();
+    return this.performTransaction("ideas", "readwrite", (store) => store.delete(id));
+  }
+
+  // --- To-Do Items ---
+  async saveTodo(todo: ToDoItem): Promise<void> {
+    await this.init();
+    return this.performTransaction("todos", "readwrite", (store) => store.put(todo));
+  }
+
+  async getAllTodos(): Promise<ToDoItem[]> {
+    await this.init();
+    return this.performTransaction("todos", "readonly", (store) => store.getAll()) as Promise<ToDoItem[]>;
+  }
+
+  async deleteTodo(id: string): Promise<void> {
+    await this.init();
+    return this.performTransaction("todos", "readwrite", (store) => store.delete(id));
+  }
+
+  // --- Favorites ---
+  async saveFavorite(fav: any): Promise<void> {
+    await this.init();
+    return this.performTransaction("favorites", "readwrite", (store) => store.put(fav));
+  }
+
+  async getAllFavorites(): Promise<any[]> {
+    await this.init();
+    return this.performTransaction("favorites", "readonly", (store) => store.getAll()) as Promise<any[]>;
+  }
+
+  // --- Saved Posts ---
+  async savePost(post: any): Promise<void> {
+    await this.init();
+    return this.performTransaction("saved_posts", "readwrite", (store) => store.put(post));
+  }
+
+  async getAllSavedPosts(): Promise<any[]> {
+    await this.init();
+    return this.performTransaction("saved_posts", "readonly", (store) => store.getAll()) as Promise<any[]>;
+  }
+
+  // --- Cart ---
+  async addToCart(item: any): Promise<void> {
+    await this.init();
+    return this.performTransaction("cart", "readwrite", (store) => store.put(item));
+  }
+
+  async getCart(): Promise<any[]> {
+    await this.init();
+    return this.performTransaction("cart", "readonly", (store) => store.getAll()) as Promise<any[]>;
+  }
+
+  // --- Local Users ---
+  async saveUser(user: LocalUser): Promise<void> {
+    await this.init();
+    return this.performTransaction("users", "readwrite", (store) => store.put(user));
+  }
+
+  async getUser(username: string): Promise<LocalUser | undefined> {
+    await this.init();
+    return this.performTransaction("users", "readonly", (store) => store.get(username)) as Promise<LocalUser>;
+  }
+
+  // --- Attachments ---
+  async saveAttachment(attachment: Attachment): Promise<void> {
+    await this.init();
+    return this.performTransaction("attachments", "readwrite", (store) => store.put(attachment));
+  }
+
+  async getAttachment(id: string): Promise<Attachment | undefined> {
+    await this.init();
+    return this.performTransaction("attachments", "readonly", (store) => store.get(id)) as Promise<Attachment>;
+  }
+
+  private performTransaction(
+    storeName: string, 
+    mode: IDBTransactionMode, 
+    action: (store: IDBObjectStore) => IDBRequest
+  ): Promise<any> {
+    return new Promise(async (resolve, reject) => {
+      try {
+        if (!this.db) await this.init();
+        if (!this.db) return reject("DB not initialized");
+        
+        const transaction = this.db.transaction(storeName, mode);
+        const store = transaction.objectStore(storeName);
+        const request = action(store);
+
+        request.onsuccess = () => {
+          if (mode === "readwrite" && typeof window !== "undefined") {
+            window.dispatchEvent(new CustomEvent("sky-db-update", { detail: { store: storeName } }));
+          }
+          resolve(request.result);
+        };
+        request.onerror = () => reject(request.error);
+
+        transaction.onabort = (err) => {
+          console.warn("SkyDB: Transaction aborted", err);
+          this.db = null; // Reset connection
+          reject("Transaction aborted");
+        };
+      } catch (e) {
+        console.error("SkyDB: Transaction failed, re-initializing...", e);
+        this.db = null; // Force re-init on next call
+        reject(e);
+      }
+    });
+  }
+}
+
+export const skyDB = new SkyDB();

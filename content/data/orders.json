@@ -1,5 +1,15 @@
 [
   {
+    "id": "order_1779080137426",
+    "email": "demo-checkout@sky.local",
+    "productSlug": "react-portfolio-template-pack",
+    "productTitle": "React Portfolio Template Pack",
+    "totalCents": 3900,
+    "currency": "usd",
+    "status": "DEMO",
+    "createdAt": "2026-05-18T04:55:37.426Z"
+  },
+  {
     "id": "order_1777871924366",
     "email": "demo-checkout@sky.local",
     "productSlug": "modular-scifi-corridor-kit",

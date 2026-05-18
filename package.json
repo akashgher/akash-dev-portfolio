@@ -9,10 +9,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^3.0.63",
+    "@ai-sdk/react": "^3.0.184",
     "@aws-sdk/client-s3": "latest",
     "@aws-sdk/s3-request-presigner": "latest",
     "@react-three/drei": "latest",
     "@react-three/fiber": "latest",
+    "ai": "^6.0.182",
     "framer-motion": "latest",
     "gray-matter": "latest",
     "lucide-react": "latest",

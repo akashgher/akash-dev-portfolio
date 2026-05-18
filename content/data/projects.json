@@ -1,5 +1,32 @@
 [
   {
+    "id": "project-8",
+    "title": "Sky AI Portfolio v2.0",
+    "feature": "A cinematic, AI-driven 'Command Center' featuring intelligent site control, predictive autocomplete, and hardware-accelerated animations.",
+    "description": "The definitive evolution of the Sky digital space. Built with Next.js 15, this version introduces 'Sky AI'—a high-fidelity site controller that handles navigation, environmental settings (Vibes), and content discovery. The project utilizes a 'Command Center' philosophy, offering a keyboard-first experience via global shortcuts (Ctrl+K) and a Magic Command Palette. It features a robust 'Sky Core' offline fallback system for 100% availability and uses Framer Motion's spring physics for premium, elastic UI transitions. Fully responsive and optimized for cinematic performance.",
+    "role": "Lead Architect & Engineer",
+    "tags": ["Next.js 15", "AI Assistant", "Framer Motion", "Command Center"],
+    "techStack": ["Next.js 15", "TypeScript", "Framer Motion", "Tailwind CSS", "OpenAI GPT-4o"],
+    "featuresList": [
+      "Sky AI: A real-time conversational controller with predictive ghost-text.",
+      "Magic Command Palette: Shorthand triggers (/) for instant site actions.",
+      "Smart Semantic Router: Fuzzy singular/plural matching for error-free navigation.",
+      "Context Intelligence: Page-specific commands (Print, Zen Mode, Sell Inquiry).",
+      "Global Shortcuts: Ctrl+K toggle and Esc close for professional productivity.",
+      "Vibe Engine: 9+ cinematic themes with real-time CSS variable injection.",
+      "Sky Core: Offline simulation engine with persistent health-state monitoring.",
+      "Premium Motion: Hardware-accelerated spring animations and AnimatePresence."
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+    ],
+    "liveDemoUrl": "/",
+    "sourceCodeUrl": "https://github.com/sky-dev/sky-portfolio-v2",
+    "caseStudyUrl": "/casestudies/sky-portfolio"
+  },
+  {
     "id": "project-1",
     "title": "Royal Fortune Slot Game",
     "feature": "A full production-ready HTML5 slot game built with PixiJS v8 — spinning reels, bonus rounds, wild symbols, and mobile-first layout.",

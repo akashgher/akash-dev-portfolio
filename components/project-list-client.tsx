@@ -151,6 +151,14 @@ export function ProjectListClient({ projects, accentColor = "electric" }: Projec
                     </svg>
                   </a>
                 )}
+                {project.caseStudyUrl && (
+                  <Link
+                    href={project.caseStudyUrl}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition-all hover:scale-[1.03] hover:border-white/40 hover:bg-white/[0.1] hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] active:scale-[0.98]"
+                  >
+                    Case Study <ArrowRight size={15} />
+                  </Link>
+                )}
               </div>
             </div>
           </Card>

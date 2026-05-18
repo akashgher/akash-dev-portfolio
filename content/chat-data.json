@@ -1,0 +1,146 @@
+{
+  "topics": {
+    "hire": {
+      "keywords": ["hire", "job", "work", "opportunity", "contract"],
+      "answer": "You can hire me by clicking the 'Hire Me' button in the navigation or by emailing me directly at admin@sky.in. I'm always open to exciting new opportunities!",
+      "links": [
+        { "label": "Go to Hire Section", "url": "/about#hire" },
+        { "label": "Contact Form", "url": "/contact" }
+      ],
+      "followUps": [
+        "What is your availability?",
+        "Do you do freelance work?"
+      ]
+    },
+    "projects": {
+      "keywords": ["project", "work", "portfolio", "gallery", "built", "made"],
+      "answer": "I've built everything from high-performance HTML5 games to complex enterprise dashboards. You can explore my full gallery in the 'Projects' section, including my latest work: the **Sky Portfolio** (this site!).",
+      "links": [
+        { "label": "View All Projects", "url": "/projects" },
+        { "label": "Featured Case Studies", "url": "/casestudies" }
+      ],
+      "followUps": [
+        "Tell me about this portfolio",
+        "What tech stack do you use?",
+        "Show me your best project"
+      ]
+    },
+    "sky portfolio": {
+      "keywords": ["this site", "this portfolio", "sky portfolio", "portfolio tech", "how was this made"],
+      "answer": "This portfolio is a cinematic Next.js 15 application designed for high-performance and premium aesthetics. It features a custom AI Command Center, theme-aware layouts, and hardware-accelerated animations using Framer Motion.",
+      "links": [
+        { "label": "View Case Study", "url": "/casestudies/sky-portfolio" },
+        { "label": "Source Code Inquiry", "url": "/contact" }
+      ],
+      "followUps": [
+        "How was the chatbot built?",
+        "What animations are used?",
+        "Is it SEO optimized?"
+      ]
+    },
+    "experience": {
+      "keywords": ["experience", "background", "history", "career", "skill"],
+      "answer": "I have over 3 years of experience in creative frontend development, specializing in cinematic web experiences and interactive graphics.",
+      "links": [
+        { "label": "Download Resume (PDF)", "url": "/cv.pdf" }
+      ],
+      "followUps": [
+        "Do you have a resume?",
+        "Where have you worked before?"
+      ]
+    },
+    "products": {
+      "keywords": ["buy", "purchase", "product", "price", "shop", "cost"],
+      "answer": "You can browse and purchase my digital products, including UI kits and game templates, in the 'Products' section of the site.",
+      "followUps": [
+        "Is there a discount?",
+        "What's included in the UI kit?"
+      ]
+    },
+    "contact": {
+      "keywords": ["contact", "reach", "email", "mail", "linkedin", "social"],
+      "answer": "The best way to reach me is through the contact form on this site or via LinkedIn. I'm usually very responsive!",
+      "followUps": [
+        "What is your email?",
+        "Can we have a call?"
+      ]
+    },
+    "who": {
+      "keywords": ["who", "you", "sky", "bot", "assistant"],
+      "answer": "I'm Sky, your AI assistant for this portfolio. I'm designed to help you navigate the site and learn about the developer's work.",
+      "followUps": [
+        "Who created you?",
+        "What can you do?"
+      ]
+    },
+    "resume": {
+      "keywords": ["resume", "cv", "cv.pdf", "resume pdf"],
+      "answer": "Sure! You can download my latest CV directly using the button below.",
+      "links": [
+        { "label": "Download CV (PDF)", "url": "/cv.pdf" }
+      ]
+    },
+    "login access": {
+      "keywords": ["how to get an account", "register", "signup", "sign up", "registration", "create account", "account access"],
+      "answer": "Registration is currently restricted to verified clients and moderators. If you have been invited, please use your admin credentials or contact me to create an account.",
+      "links": [
+        { "label": "Contact Admin", "url": "/contact" }
+      ],
+      "followUps": [
+        "Is there a guest login?",
+        "What is the admin panel?"
+      ]
+    },
+    "guest demo": {
+      "keywords": ["guest login", "demo", "login demo", "try account", "test account", "credentials", "guest credentials"],
+      "answer": "You can try out the admin interface using our guest credentials:\n\n**Email**: admin@sky.in\n**Password**: admin123\n\nThis gives you access to full dashboard controls, database analytics, widgets, and live log updates.",
+      "links": [
+        { "label": "Go to Login Page", "url": "/login" }
+      ],
+      "followUps": [
+        "What is the admin panel?",
+        "Security & data?"
+      ]
+    },
+    "admin dashboard info": {
+      "keywords": ["admin panel", "admin controls", "dashboard widgets", "analytics", "real-time logs", "what is admin"],
+      "answer": "The Admin Dashboard provides real-time portfolio analytics, chat connection status, active user sessions, and database maintenance tools. It also features a custom text utility to draft notes, ideas, and project briefs directly into the local store.",
+      "links": [
+        { "label": "Try Dashboard (Guest)", "url": "/login" }
+      ],
+      "followUps": [
+        "Is there a guest login?",
+        "Security & data?"
+      ]
+    },
+    "account security info": {
+      "keywords": ["security", "data safety", "password reset", "recover password", "forgot password"],
+      "answer": "Accounts are secured using NextAuth with encrypted credentials. If you forgot your password or need a recovery link, please reach out directly at admin@sky.in for admin support.",
+      "links": [
+        { "label": "Contact Form", "url": "/contact" }
+      ],
+      "followUps": [
+        "Is there a guest login?"
+      ]
+    }
+  },
+  "subTopics": {
+    "availability": "I am currently open for selective projects and part-time roles starting within 2-4 weeks.",
+    "freelance": "Yes, I love freelance work! Especially projects that involve creative coding, animations, or 3D graphics.",
+    "tech stack": "My core stack includes Next.js, TypeScript, Tailwind CSS, and PixiJS for high-performance rendering.",
+    "best project": "Check out 'Project Neon' in the case studies—it's a high-performance 2D game engine built entirely in TypeScript!",
+    "discount": "I occasionally run sales! Keep an eye on the Products page or reach out directly for bulk license inquiries.",
+    "email": "My official email for all inquiries is admin@sky.in.",
+    "call": "Absolutely! Reach out via email first with some details, and we can schedule a Zoom or Google Meet."
+  },
+  "pageSuggestions": {
+    "projects": ["View tech stack", "Show React projects", "Do you have games?", "Mobile-friendly design?", "Multiplayer examples?", "Case studies?"],
+    "products": ["How to buy this?", "Custom license?", "Sell inquiry", "Bulk discount?", "Do you offer support?", "Project inquiry"],
+    "blogs": ["Print this article", "Copy article link", "Enter Reading Mode", "Latest blog posts", "Share via link", "More articles"],
+    "about": ["How to hire me?", "Download resume", "Core tech stack?", "Work experience?", "Current availability?", "Location/Base?"],
+    "login": ["How to get an account?", "Guest login demo?", "What is Admin panel?", "Security & data?", "Recover password?", "Contact admin?"],
+    "account": ["Create a Note", "Save Quick Idea", "Draft Project Brief", "View Graph", "Add to Album", "View My Dashboard"],
+    "default": ["Search projects", "How to hire me?", "Work experience?", "Switch to Dark Mode", "Latest projects", "Switch to Light Mode"]
+  },
+  "default": "I'm currently in 'Offline Mode' (AI is resting). Please try one of the quick-action buttons or explore the Projects and About sections for more info!"
+}

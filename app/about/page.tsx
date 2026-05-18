@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Card, Eyebrow } from "@/components/ui";
 import { getSiteConfig } from "@/lib/content";
@@ -23,9 +23,18 @@ export default async function AboutPage() {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200/80">
             {about.description}
           </p>
-          <Link href="/studio" className="mt-8 inline-flex items-center gap-2 rounded-full bg-orbit px-5 py-3 text-sm font-black text-[#25110d] transition hover:bg-white">
-            Work together <ArrowRight size={16} />
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/studio" className="inline-flex items-center gap-2 rounded-full bg-orbit px-5 py-3 text-sm font-black text-[#25110d] transition hover:bg-white">
+              Work together <ArrowRight size={16} />
+            </Link>
+            <a 
+              href="/cv.pdf" 
+              download 
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-black text-white transition hover:bg-white/10 hover:border-white/40"
+            >
+              Download Resume <Download size={16} />
+            </a>
+          </div>
         </div>
 
         <div className="grid gap-4">

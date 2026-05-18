@@ -12,7 +12,7 @@ export type NavStyle = "pill" | "minimal" | "boxed";
 export type ContainerWidth = "standard" | "wide" | "ultra" | "full";
 export type CardStyle = "glass" | "minimal" | "solid";
 export type AnimationLevel = "calm" | "rich" | "wild";
-export type SiteThemeName = "fiesta" | "cosmos" | "earth" | "aurora" | "studio" | "market" | "paper" | "doodle" | "neon";
+export type SiteThemeName = "fiesta" | "cosmos" | "earth" | "aurora" | "studio" | "market" | "paper" | "doodle" | "neon" | "amethyst";
 
 export type IconStyle = "line" | "badge" | "minimal";
 export type SiteIconConfig = {
@@ -373,6 +373,7 @@ export type ProjectCard = {
   coverImage: string;
   liveDemoUrl?: string;
   sourceCodeUrl?: string;
+  caseStudyUrl?: string;
 };
 
 const contentRoot = path.join(process.cwd(), "content");

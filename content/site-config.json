@@ -214,7 +214,8 @@
     "studio": "studio",
     "store": "market",
     "labs": "cosmos",
-    "about": "aurora"
+    "about": "aurora",
+    "account": "neon"
   },
   "icons": {
     "navbar": {
@@ -229,7 +230,8 @@
         "studio": "Sparkles",
         "store": "ShoppingBag",
         "labs": "Atom",
-        "about": "UserRound"
+        "about": "UserRound",
+        "account": "Settings2"
       }
     },
     "sections": {

@@ -6,6 +6,7 @@ import { Pin, UserRound, Settings, RotateCcw, BookMarked, Maximize2, Minimize2, 
 import { MagneticIconButton, MagneticIconLink } from "@/components/magnetic-icon";
 import { ThemeModeToggle } from "@/components/theme-mode-toggle";
 import { cn } from "@/lib/utils";
+import { useSession } from "next-auth/react";
 
 /* ── Reusable toggle row ─────────────────────────────────────────── */
 function ToggleRow({
@@ -73,6 +74,20 @@ export function NavbarControls({
   const [fullWidth, setFullWidth] = useState(false);
   const [tocEnabled, setTocEnabled] = useState(true);
   const [categoryBarEnabled, setCategoryBarEnabled] = useState(true);
+
+  const { data: session } = useSession();
+  const [accountHref, setAccountHref] = useState("/login");
+
+  useEffect(() => {
+    const isGuest = window.localStorage.getItem("sky_guest_session") === "true";
+    const isLocalUser = window.localStorage.getItem("sky_local_user") !== null;
+    
+    if (session || isGuest || isLocalUser) {
+      setAccountHref("/account");
+    } else {
+      setAccountHref("/login");
+    }
+  }, [session]);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("sky-navbar-pinned");
@@ -227,9 +242,9 @@ export function NavbarControls({
       <ThemeModeToggle initialMode={initialMode} />
 
       <MagneticIconLink
-        href={showAdminLink ? "/admin" : "/login"}
-        ariaLabel={showAdminLink ? "Open admin dashboard" : "Login"}
-        title={showAdminLink ? "Admin" : "Login"}
+        href={accountHref}
+        ariaLabel="Login or Account"
+        title="Login / Account"
       >
         <UserRound size={20} strokeWidth={2.5} aria-hidden="true" />
       </MagneticIconLink>

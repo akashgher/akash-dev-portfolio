@@ -7,9 +7,15 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 });
 
+import Google from "next-auth/providers/google";
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
   providers: [
+    Google({
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    }),
     Credentials({
       name: "Admin Login",
       credentials: {
@@ -40,7 +46,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.role = user.role || "USER";
+        token.role = (user as any).role || "USER";
       }
       return token;
     },
