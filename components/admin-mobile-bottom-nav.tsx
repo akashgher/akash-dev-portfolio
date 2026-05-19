@@ -15,7 +15,7 @@ import {
   ShoppingBag
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const mainTabs = [
@@ -36,9 +36,57 @@ const extraTabs = [
   { label: "Products", href: "/admin/products", icon: ShoppingBag },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0, scale: 0.95, y: 35 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      stiffness: 420,
+      damping: 26,
+      mass: 0.8,
+      staggerChildren: 0.04,
+      delayChildren: 0.02
+    }
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    y: 35,
+    transition: {
+      type: "spring",
+      stiffness: 420,
+      damping: 28,
+      mass: 0.8
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 15, scale: 0.85 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    transition: { type: "spring", stiffness: 350, damping: 20 }
+  }
+};
+
 export function AdminMobileBottomNav() {
   const pathname = usePathname();
   const [showMore, setShowMore] = useState(false);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.mobileDockOpen = String(showMore);
+    }
+  }, [showMore]);
+
+  useEffect(() => {
+    setShowMore(false);
+  }, [pathname]);
 
   const isContentActive = pathname ? extraTabs.some((tab) => {
     return pathname === tab.href || pathname.startsWith(tab.href + "/");
@@ -64,7 +112,95 @@ export function AdminMobileBottomNav() {
   };
 
   return (
-    <nav className="mobile-bottom-nav md:hidden">
+    <motion.nav 
+      layout
+      className="mobile-bottom-nav md:hidden"
+      transition={{
+        type: "spring",
+        stiffness: 380,
+        damping: 32,
+        mass: 0.9
+      }}
+    >
+      <motion.div
+        initial={false}
+        animate={showMore ? "visible" : "hidden"}
+        variants={{
+          hidden: { 
+            height: 0, 
+            opacity: 0,
+            transition: {
+              type: "spring",
+              stiffness: 400,
+              damping: 35,
+              when: "afterChildren"
+            }
+          },
+          visible: { 
+            height: "auto", 
+            opacity: 1,
+            transition: {
+              type: "spring",
+              stiffness: 380,
+              damping: 32,
+              mass: 0.9,
+              staggerChildren: 0.04,
+              delayChildren: 0.02
+            }
+          }
+        }}
+        className="w-full overflow-hidden"
+      >
+        {/* Sleek iOS-Style Center Handle */}
+        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-white/20" />
+        
+        <div className="relative grid grid-cols-5 gap-1.5 px-2 py-4 border-b border-white/10">
+          {extraTabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = pathname?.startsWith(tab.href);
+            return (
+              <motion.div 
+                key={tab.href} 
+                variants={{
+                  hidden: { opacity: 0, y: 15, scale: 0.85, transition: { duration: 0.15 } },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 350, damping: 20 } }
+                }}
+              >
+                <Link
+                  href={tab.href}
+                  className={cn(
+                    "flex flex-col items-center gap-1.5 transition-all active:scale-95", 
+                    isActive ? "text-[color:var(--shell-accent)]" : "text-slate-400"
+                  )}
+                  onClick={() => setShowMore(false)}
+                >
+                  <div className={cn(
+                    "grid h-11 w-11 place-items-center rounded-2xl border transition-all shadow-md active:scale-90", 
+                    isActive 
+                      ? "border-[color:var(--shell-accent-soft)] bg-gradient-to-br from-[color:var(--shell-accent)]/25 to-[color:var(--shell-accent)]/5 shadow-glow" 
+                      : "border-white/10 bg-white/5 hover:bg-white/10"
+                  )}>
+                    <Icon 
+                      size={18} 
+                      className={cn(
+                        "transition-transform",
+                        isActive && "text-[color:var(--shell-accent)] drop-shadow-[0_0_6px_var(--shell-accent-soft)]"
+                      )} 
+                    />
+                  </div>
+                  <span className="text-[8px] font-bold uppercase tracking-tight">{tab.label.split(" ")[0]}</span>
+                </Link>
+              </motion.div>
+            );
+          })}
+
+          {/* Sleek Visual Connection Anchor Bridge */}
+          <div className="absolute -bottom-[2px] left-1/2 -translate-x-1/2">
+            <div className="h-[3px] w-8 rounded-full bg-[color:var(--shell-accent)] shadow-glow animate-pulse" style={{ animationDuration: "3s" }} />
+          </div>
+        </div>
+      </motion.div>
+
       <div className="mobile-bottom-nav-inner-grid">
         {mainTabs.map(renderTab)}
         
@@ -77,9 +213,12 @@ export function AdminMobileBottomNav() {
               isContentActive && "mobile-nav-item-active"
             )}
           >
-            <div className="mobile-nav-item-icon-center">
+            <div className={cn(
+              "mobile-nav-item-icon-center transition-all duration-300",
+              showMore ? "scale-105 border-[color:var(--shell-accent)]/80 shadow-[0_0_8px_var(--shell-accent-soft)]" : ""
+            )}>
               <motion.div
-                animate={{ rotate: showMore ? 90 : 0 }}
+                animate={{ rotate: showMore ? 45 : 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
                 <FolderEdit size={22} strokeWidth={2.5} />
@@ -87,49 +226,10 @@ export function AdminMobileBottomNav() {
             </div>
             <span>Content</span>
           </button>
-
-          <AnimatePresence>
-            {showMore && (
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 40 }}
-                className="mobile-floating-dock"
-              >
-                <div className="grid grid-cols-5 gap-0.5 px-1 py-4">
-                  {extraTabs.map((tab) => {
-                    const Icon = tab.icon;
-                    const isActive = pathname?.startsWith(tab.href);
-                    return (
-                      <Link
-                        key={tab.href}
-                        href={tab.href}
-                        className={cn(
-                          "flex flex-col items-center gap-2 transition-all active:scale-90", 
-                          isActive ? "text-[color:var(--shell-accent)]" : "text-slate-400"
-                        )}
-                        onClick={() => setShowMore(false)}
-                      >
-                        <div className={cn(
-                          "grid h-11 w-11 place-items-center rounded-2xl border transition-all shadow-md", 
-                          isActive 
-                            ? "border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)]" 
-                            : "border-white/10 bg-white/5"
-                        )}>
-                          <Icon size={18} />
-                        </div>
-                        <span className="text-[8px] font-bold uppercase tracking-tight">{tab.label.split(" ")[0]}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
 
         {rightTabs.map(renderTab)}
       </div>
-    </nav>
+    </motion.nav>
   );
 }

@@ -32,6 +32,8 @@ export async function POST(req: Request) {
       Always be concise, friendly, and professional. 
       You are speaking as an extension of the developer. Do not invent or hallucinate information outside of the provided context.
       
+      CRITICAL: NEVER use any emojis or emoticons in your responses under any circumstances. Keep all responses pure text/markdown with absolutely zero emojis.
+      
       ### Current Context
       - **Current Page**: ${context?.page || 'Home'}
       - **Current Suggestions**: ${context?.suggestions?.join(', ') || 'N/A'}

@@ -1834,3 +1834,36 @@ html[data-mode="light"] .chat-widget-tooltip {
 .chat-widget-toggle div {
   transition-duration: 300ms !important;
 }
+
+/* Dynamic mobile dock position adjustment for Saturn chatbot widget */
+@media (max-width: 768px) {
+  html[data-mobile-dock-open="true"] .chat-widget-container {
+    bottom: 180px !important;
+  }
+}
+
+/* Premium Frosted Glass Settings Dropdown Menu (Dull Blur) */
+.chat-widget-settings-menu {
+  background-color: rgba(15, 11, 22, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Settings Dropdown Light Mode Override */
+html[data-mode="light"] .chat-widget-settings-menu {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Force project card cover images to be colorful and opaque on all touchscreen and mobile/tablet devices */
+@media (max-width: 1024px), (hover: none) {
+  .project-card .mix-blend-luminosity {
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
+  }
+}

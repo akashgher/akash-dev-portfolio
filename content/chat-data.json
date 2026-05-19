@@ -142,5 +142,35 @@
     "account": ["Create a Note", "Add New Task", "Draft Project Brief", "View Graph", "Add to Album", "View My Dashboard"],
     "default": ["Search projects", "How to hire me?", "Work experience?", "Switch to Dark Mode", "Latest projects", "Switch to Light Mode"]
   },
-  "default": "I'm currently in 'Offline Mode' (AI is resting). Please try one of the quick-action buttons or explore the Projects and About sections for more info!"
+  "default": "I'm currently in 'Offline Mode' (AI is resting). Please try one of the quick-action buttons or explore the Projects and About sections for more info!",
+  "interactiveTours": {
+    "greeting": {
+      "keywords": ["hi", "hey", "hello", "yo", "hola", "greetings", "hey there", "hi there", "hello there", "sup", "what's up", "whats up"],
+      "answer": "Hello there! Welcome to Sky Portfolio! I'd love to show you around.\n\nTell me, **are you a Recruiter or Hiring Manager looking to hire, or are you a curious Visitor exploring my work?**",
+      "links": [
+        { "label": "I am a Recruiter / Hiring Manager", "url": "#recruiter-tour", "icon": "Briefcase" },
+        { "label": "I am a curious Visitor / Explorer", "url": "#visitor-tour", "icon": "Compass" }
+      ]
+    },
+    "recruiter": {
+      "keywords": ["recruiter", "hiring manager", "hiring", "#recruiter-tour"],
+      "answer": "Fantastic! I've prepared a **fast-track recruiter tour** for you! Here are the core professional items you can explore to quickly evaluate my skills and experience:",
+      "links": [
+        { "label": "Download CV (PDF)", "url": "/cv.pdf", "icon": "Download" },
+        { "label": "Core Tech Stack & Skills", "url": "/about#skills", "icon": "Layers" },
+        { "label": "Featured Case Studies", "url": "/casestudies", "icon": "Briefcase" },
+        { "label": "Contact / Hire Me", "url": "/contact", "icon": "Mail" }
+      ]
+    },
+    "visitor": {
+      "keywords": ["visitor", "explorer", "creator", "#visitor-tour"],
+      "answer": "Welcome, fellow creator! I'm thrilled to have you here. Here are some of the most exciting, interactive, and creative spaces on the site for you to explore:",
+      "links": [
+        { "label": "Interactive Games & Projects", "url": "/projects", "icon": "Gamepad2" },
+        { "label": "Interactive Sandbox (Labs)", "url": "/labs", "icon": "Atom" },
+        { "label": "Digital Products & UI Templates", "url": "/store", "icon": "ShoppingBag" },
+        { "label": "Read Latest Blog Articles", "url": "/blogs", "icon": "BookOpen" }
+      ]
+    }
+  }
 }

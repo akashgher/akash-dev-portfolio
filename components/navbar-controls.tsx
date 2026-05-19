@@ -75,7 +75,7 @@ export function NavbarControls({
   const [fullWidth, setFullWidth] = useState(false);
   const [tocEnabled, setTocEnabled] = useState(true);
   const [categoryBarEnabled, setCategoryBarEnabled] = useState(true);
-  const [topicBarTopMount, setTopicBarTopMount] = useState(false);
+  const [topicBarTopMount, setTopicBarTopMount] = useState(true);
   const [mobileWidgetEnabled, setMobileWidgetEnabled] = useState(true);
 
   const { data: session } = useSession();
@@ -129,7 +129,7 @@ export function NavbarControls({
     document.documentElement.dataset.categoryBar = String(isCat);
 
     const storedTBT = window.localStorage.getItem("sky-topic-bar-top-mount");
-    const isTBT = storedTBT === "true";
+    const isTBT = storedTBT === null ? true : storedTBT === "true";
     setTopicBarTopMount(isTBT);
     document.documentElement.dataset.topicBarTopMount = String(isTBT);
 
@@ -165,17 +165,17 @@ export function NavbarControls({
     setPinned(true);
     setFullWidth(false);
     setTocEnabled(true);
-    setTopicBarTopMount(false);
+    setTopicBarTopMount(true);
     setMobileWidgetEnabled(true);
     window.localStorage.setItem("sky-navbar-pinned", "true");
     window.localStorage.setItem("sky-full-width", "false");
     window.localStorage.setItem("sky-toc-enabled", "true");
-    window.localStorage.setItem("sky-topic-bar-top-mount", "false");
+    window.localStorage.setItem("sky-topic-bar-top-mount", "true");
     window.localStorage.setItem("sky_mobile_widget", "enabled");
     document.documentElement.dataset.navPinned = "true";
     document.documentElement.dataset.fullWidth = "false";
     document.documentElement.dataset.tocEnabled = "true";
-    document.documentElement.dataset.topicBarTopMount = "false";
+    document.documentElement.dataset.topicBarTopMount = "true";
     document.documentElement.dataset.mobileWidget = "enabled";
   }
 
@@ -197,16 +197,16 @@ export function NavbarControls({
           <Settings size={20} strokeWidth={2.5} aria-hidden="true" />
         </MagneticIconButton>
 
-        {/* 1. DESKTOP VIEW: Absolute Popover Dropdown */}
+        {/* 1. DESKTOP VIEW: Floating Aside Sidebar Settings Panel */}
         <div className="hidden md:block">
           <AnimatePresence>
             {menuOpen && (
               <motion.div
-                initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="site-settings-popover absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem]"
+                initial={{ opacity: 0, x: 35, scale: 0.95 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 35, scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                className="site-settings-popover fixed right-4 md:right-6 top-24 w-72 z-[100] overflow-hidden rounded-[1.5rem]"
               >
                 {/* Header */}
                 <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
@@ -274,7 +274,7 @@ export function NavbarControls({
                   <SectionLabel>Widgets</SectionLabel>
                   <ToggleRow
                     label="Saturn Widget"
-                    description="Enable floating chatbot on mobile portrait"
+                    description="Enable or disable the interactive 3D chatbot globally"
                     enabled={mobileWidgetEnabled}
                     onToggle={() => {
                       const next = !mobileWidgetEnabled;
@@ -391,7 +391,7 @@ export function NavbarControls({
                       <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-1 mt-1.5">
                         <ToggleRow
                           label="Saturn Widget"
-                          description="Show interactive 3D chatbot on mobile"
+                          description="Enable or disable the interactive 3D chatbot globally"
                           enabled={mobileWidgetEnabled}
                           onToggle={() => {
                             const next = !mobileWidgetEnabled;
