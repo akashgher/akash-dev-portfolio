@@ -12,6 +12,7 @@ export interface ChatMessage {
   content: string;
   timestamp: number;
   attachments?: string[]; // IDs of attachments
+  links?: Array<{ label: string; url: string; icon?: string }>;
 }
 
 export interface Attachment {
@@ -26,6 +27,8 @@ export interface QuickNote {
   id: string;
   content: string;
   timestamp: number;
+  title?: string;
+  coverImg?: string;
 }
 
 export interface ProjectIdea {

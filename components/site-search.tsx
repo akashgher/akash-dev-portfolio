@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Boxes, FileText, Gamepad2, Hash, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -23,6 +23,17 @@ export function SiteSearch() {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [activeType, setActiveType] = useState<keyof typeof typeMeta | "all">("all");
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const fetchItems = async () => {
     if (items.length > 0 || loading) return;
@@ -70,7 +81,7 @@ export function SiteSearch() {
       .slice(0, 8);
   }, [items, query, activeType]);
 
-  const open = focused || query.length > 0;
+  const open = isMobile ? query.trim().length > 0 : (focused || query.length > 0);
 
   return (
     <div className="site-search">

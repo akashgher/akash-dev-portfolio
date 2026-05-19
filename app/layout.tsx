@@ -56,6 +56,7 @@ export const metadata: Metadata = {
 
 
 import { Providers } from "@/components/providers";
+import { ChatWidget } from "@/components/chat-widget";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="antialiased font-sans">
         <Providers>
           {children}
+          <ChatWidget />
         </Providers>
       </body>
     </html>

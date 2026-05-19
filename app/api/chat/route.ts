@@ -14,7 +14,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const { messages, context } = await req.json();
-    
+
     // Fetch site data dynamically
     const config = await getSiteConfig();
     const [casestudies, blogs, writings, products, projectCards] = await Promise.all([
@@ -40,11 +40,11 @@ export async function POST(req: Request) {
 
       ### About the Developer
       Name/Title: ${config.hero.title}
-      Subtitle: ${config.hero.subtitle}
+      Description: ${config.hero.description}
       Tagline: ${config.tagline}
       
       ### Core Principles
-      ${config.principles.map(p => `- **${p.title}**: ${p.description}`).join('\n')}
+      ${config.principles.map(p => `- **${p.title}**: ${p.text}`).join('\n')}
 
       ### Frequently Asked Questions
       - **How to hire me?**: Explain that the best way to get in touch for hiring or freelance work is by using the contact links on the site or emailing directly. Mention that the developer is open to creative and challenging opportunities!
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       - **Projects**: Guide them to the projects below. Pick 1 or 2 that fit their query and describe them enthusiastically.
 
       ### Projects (Case Studies)
-      ${casestudies.map(p => `- **${p.frontmatter.title}**: ${p.frontmatter.summary} (Tech: ${p.frontmatter.tech?.join(', ') || 'N/A'})`).join('\n')}
+      ${casestudies.map(p => `- **${p.frontmatter.title}**: ${p.frontmatter.summary} (Tech: ${p.frontmatter.techStack?.join(', ') || 'N/A'})`).join('\n')}
 
       ### Blog Posts
       ${blogs.map(b => `- **${b.frontmatter.title}**: ${b.frontmatter.summary}`).join('\n')}
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
     });
 
     return new Response(result.textStream, {
-      headers: { 
+      headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-cache"
       }
@@ -95,8 +95,8 @@ export async function POST(req: Request) {
       console.error("--- [Sky AI] Chat API Error ---");
       console.dir(error, { depth: null });
     }
-    
-    return Response.json({ 
+
+    return Response.json({
       error: errorMessage,
       type: errorType,
       code: errorCode

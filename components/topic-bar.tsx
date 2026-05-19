@@ -81,24 +81,24 @@ export function TopicBar({ topics, activeTopic, onTopicChange, className, hideAr
       <div className="relative group max-w-7xl mx-auto">
         {/* Left Fade/Arrow */}
         {showLeftArrow && !hideArrows && (
-          <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center pr-16 bg-gradient-to-r from-[color:var(--shell-bg)] via-[color:var(--shell-bg)]/80 to-transparent pointer-events-none">
+          <div className="hidden md:flex absolute left-0 top-0 bottom-0 z-10 items-center pr-12 bg-gradient-to-r from-[color:var(--shell-bg)] via-[color:var(--shell-bg)]/60 to-transparent pointer-events-none">
             <button
               onClick={() => scroll("left")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-[color:var(--topic-bar-bg)] text-[color:var(--topic-bar-text)] hover:opacity-100 hover:text-[color:var(--topic-bar-text-active)] transition-all shadow-xl backdrop-blur-xl pointer-events-auto border border-white/10 ml-1"
+              className="grid h-9 w-9 place-items-center rounded-full bg-slate-950/80 border border-white/15 text-white hover:bg-slate-900 hover:border-white/30 transition-all duration-200 active:scale-75 shadow-2xl backdrop-blur-md pointer-events-auto ml-1.5"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={18} strokeWidth={2.5} />
             </button>
           </div>
         )}
 
         {/* Right Fade/Arrow */}
         {showRightArrow && !hideArrows && (
-          <div className="absolute right-0 top-0 bottom-0 z-10 flex items-center pl-16 bg-gradient-to-l from-[color:var(--shell-bg)] via-[color:var(--shell-bg)]/80 to-transparent pointer-events-none">
+          <div className="hidden md:flex absolute right-0 top-0 bottom-0 z-10 items-center pl-12 bg-gradient-to-l from-[color:var(--shell-bg)] via-[color:var(--shell-bg)]/60 to-transparent pointer-events-none">
             <button
               onClick={() => scroll("right")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-[color:var(--topic-bar-bg)] text-[color:var(--topic-bar-text)] hover:opacity-100 hover:text-[color:var(--topic-bar-text-active)] transition-all shadow-xl backdrop-blur-xl pointer-events-auto border border-white/10 mr-1"
+              className="grid h-9 w-9 place-items-center rounded-full bg-slate-950/80 border border-white/15 text-white hover:bg-slate-900 hover:border-white/30 transition-all duration-200 active:scale-75 shadow-2xl backdrop-blur-md pointer-events-auto mr-1.5"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={18} strokeWidth={2.5} />
             </button>
           </div>
         )}

@@ -9,7 +9,6 @@ import { NavbarControls } from "@/components/navbar-controls";
 import { SiteSearch } from "@/components/site-search";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { ChatWidget } from "@/components/chat-widget";
 
 import type { SearchItem } from "@/lib/types";
 
@@ -141,7 +140,6 @@ export async function SiteShell({
       </footer>
     </main>
     <MobileBottomNav />
-      <ChatWidget />
     </div>
   );
 }

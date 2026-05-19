@@ -1672,6 +1672,27 @@ html[data-category-bar="false"] .topic-bar-container {
   display: none !important;
 }
 
+/* Mobile Topic Bar Top Mount Override */
+@media (max-width: 768px) {
+  html[data-topic-bar-top-mount="true"] .topic-bar-container,
+  html[data-topic-bar-top-mount="true"] .topic-bar-stuck {
+    position: fixed !important;
+    top: 56px !important;
+    bottom: auto !important;
+    background: var(--shell-header) !important;
+    backdrop-filter: blur(24px) !important;
+    border-top: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  html[data-topic-bar-top-mount="true"][data-mode="light"] .topic-bar-container,
+  html[data-topic-bar-top-mount="true"][data-mode="light"] .topic-bar-stuck {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
 /* HERO LIGHT MODE REFINEMENTS */
 html[data-mode="light"] .hero-card-container {
   background: rgba(255, 255, 255, 0.6) !important;
@@ -1753,7 +1774,6 @@ html[data-mode="light"] .chat-widget-window .hover\:bg-white\/10:hover {
   background-color: rgba(0, 0, 0, 0.08) !important;
 }
 
-html[data-mode="light"] .chat-widget-toggle,
 html[data-mode="light"] .chat-widget-accent-dark {
   background-color: #140f1d !important;
   color: #ffffff !important;
@@ -1768,4 +1788,49 @@ html[data-mode="light"] .chat-widget-accent-dark {
 
 .animate-gradient-slow {
   animation: gradient-slow 8s ease infinite;
+}
+
+/* --- Premium Chatbot Hover Effects --- */
+
+/* Celestial floating & drift for live WebGL 3D Saturn Planet */
+@keyframes saturn-space-float {
+  0% { transform: translateY(0px) scale(1.0); }
+  50% { transform: translateY(-1.5px) scale(1.0); }
+  100% { transform: translateY(0px) scale(1.0); }
+}
+
+.chat-icon-wiggle {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glassmorphic Tooltip Pill */
+.chat-widget-tooltip {
+  background: rgba(10, 8, 18, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+html[data-mode="light"] .chat-widget-tooltip {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  text-shadow: none;
+}
+
+/* Pulse/glow behind the button */
+.chat-widget-glow {
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Override universal transition latency for snappy responsiveness */
+.chat-widget-glow,
+.chat-widget-tooltip,
+.chat-widget-toggle,
+.chat-widget-toggle .chat-icon-wiggle,
+.chat-widget-toggle div {
+  transition-duration: 300ms !important;
 }

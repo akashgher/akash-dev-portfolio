@@ -87,13 +87,13 @@
         { "label": "Contact Admin", "url": "/contact" }
       ],
       "followUps": [
-        "Is there a guest login?",
+        "Local guest profile?",
         "What is the admin panel?"
       ]
     },
     "guest demo": {
       "keywords": ["guest login", "demo", "login demo", "try account", "test account", "credentials", "guest credentials"],
-      "answer": "You can try out the admin interface using our guest credentials:\n\n**Email**: admin@sky.in\n**Password**: admin123\n\nThis gives you access to full dashboard controls, database analytics, widgets, and live log updates.",
+      "answer": "To try out the system, you can register a temporary local account directly on the login page by switching to the 'Workspace Profile' tab. For security reasons, cloud admin credentials are not publicly exposed.",
       "links": [
         { "label": "Go to Login Page", "url": "/login" }
       ],
@@ -106,10 +106,10 @@
       "keywords": ["admin panel", "admin controls", "dashboard widgets", "analytics", "real-time logs", "what is admin"],
       "answer": "The Admin Dashboard provides real-time portfolio analytics, chat connection status, active user sessions, and database maintenance tools. It also features a custom text utility to draft notes, ideas, and project briefs directly into the local store.",
       "links": [
-        { "label": "Try Dashboard (Guest)", "url": "/login" }
+        { "label": "Try Dashboard (Local Profile)", "url": "/login" }
       ],
       "followUps": [
-        "Is there a guest login?",
+        "Local guest profile?",
         "Security & data?"
       ]
     },
@@ -120,7 +120,7 @@
         { "label": "Contact Form", "url": "/contact" }
       ],
       "followUps": [
-        "Is there a guest login?"
+        "Local guest profile?"
       ]
     }
   },
@@ -138,8 +138,8 @@
     "products": ["How to buy this?", "Custom license?", "Sell inquiry", "Bulk discount?", "Do you offer support?", "Project inquiry"],
     "blogs": ["Print this article", "Copy article link", "Enter Reading Mode", "Latest blog posts", "Share via link", "More articles"],
     "about": ["How to hire me?", "Download resume", "Core tech stack?", "Work experience?", "Current availability?", "Location/Base?"],
-    "login": ["How to get an account?", "Guest login demo?", "What is Admin panel?", "Security & data?", "Recover password?", "Contact admin?"],
-    "account": ["Create a Note", "Save Quick Idea", "Draft Project Brief", "View Graph", "Add to Album", "View My Dashboard"],
+    "login": ["How to get an account?", "Local guest profile?", "What is Admin panel?", "Security & data?", "Recover password?", "Contact admin?"],
+    "account": ["Create a Note", "Add New Task", "Draft Project Brief", "View Graph", "Add to Album", "View My Dashboard"],
     "default": ["Search projects", "How to hire me?", "Work experience?", "Switch to Dark Mode", "Latest projects", "Switch to Light Mode"]
   },
   "default": "I'm currently in 'Offline Mode' (AI is resting). Please try one of the quick-action buttons or explore the Projects and About sections for more info!"

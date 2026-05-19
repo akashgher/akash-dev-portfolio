@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pin, UserRound, Settings, RotateCcw, BookMarked, Maximize2, Minimize2, X, LayoutGrid } from "lucide-react";
+import { Pin, UserRound, Settings, RotateCcw, BookMarked, Maximize2, Minimize2, X, LayoutGrid, Smartphone } from "lucide-react";
 import { MagneticIconButton, MagneticIconLink } from "@/components/magnetic-icon";
 import { ThemeModeToggle } from "@/components/theme-mode-toggle";
 import { cn } from "@/lib/utils";
@@ -74,9 +75,24 @@ export function NavbarControls({
   const [fullWidth, setFullWidth] = useState(false);
   const [tocEnabled, setTocEnabled] = useState(true);
   const [categoryBarEnabled, setCategoryBarEnabled] = useState(true);
+  const [topicBarTopMount, setTopicBarTopMount] = useState(false);
+  const [mobileWidgetEnabled, setMobileWidgetEnabled] = useState(true);
 
   const { data: session } = useSession();
   const [accountHref, setAccountHref] = useState("/login");
+  const pathname = usePathname();
+  const prevPathname = useRef(pathname);
+
+  // Auto-close settings popover/drawer on route (pathname) changes
+  useEffect(() => {
+    if (prevPathname.current !== pathname) {
+      setMenuOpen(false);
+      prevPathname.current = pathname;
+    }
+  }, [pathname]);
+
+
+
 
   useEffect(() => {
     const isGuest = window.localStorage.getItem("sky_guest_session") === "true";
@@ -111,10 +127,25 @@ export function NavbarControls({
     const isCat = storedCat === null ? true : storedCat === "true";
     setCategoryBarEnabled(isCat);
     document.documentElement.dataset.categoryBar = String(isCat);
+
+    const storedTBT = window.localStorage.getItem("sky-topic-bar-top-mount");
+    const isTBT = storedTBT === "true";
+    setTopicBarTopMount(isTBT);
+    document.documentElement.dataset.topicBarTopMount = String(isTBT);
+
+    const storedMobile = window.localStorage.getItem("sky_mobile_widget");
+    const isMobileWidget = storedMobile === null ? true : storedMobile !== "disabled";
+    setMobileWidgetEnabled(isMobileWidget);
+    document.documentElement.dataset.mobileWidget = isMobileWidget ? "enabled" : "disabled";
   }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
+      // Ignore click-outside triggers on all touch viewports (mobiles & tablets) where there is no hover capability.
+      // Touch-based viewports are robustly and safely closed exclusively via backdrop overlay taps or drag-down swipes!
+      if (typeof window !== "undefined" && (window.innerWidth < 768 || window.matchMedia("(hover: none)").matches)) {
+        return;
+      }
       if (menuOpen && !(e.target as Element).closest("[data-settings-panel]")) {
         setMenuOpen(false);
       }
@@ -134,66 +165,78 @@ export function NavbarControls({
     setPinned(true);
     setFullWidth(false);
     setTocEnabled(true);
+    setTopicBarTopMount(false);
+    setMobileWidgetEnabled(true);
     window.localStorage.setItem("sky-navbar-pinned", "true");
     window.localStorage.setItem("sky-full-width", "false");
     window.localStorage.setItem("sky-toc-enabled", "true");
+    window.localStorage.setItem("sky-topic-bar-top-mount", "false");
+    window.localStorage.setItem("sky_mobile_widget", "enabled");
     document.documentElement.dataset.navPinned = "true";
     document.documentElement.dataset.fullWidth = "false";
     document.documentElement.dataset.tocEnabled = "true";
+    document.documentElement.dataset.topicBarTopMount = "false";
+    document.documentElement.dataset.mobileWidget = "enabled";
   }
 
   return (
     <div className="nav-actions" aria-label="Site actions">
       <div className="relative" data-settings-panel>
+        {/* Settings button is visible on BOTH desktop and mobile headers! */}
+        {/* Settings button is visible on BOTH desktop and mobile headers with Touch-Safe Ghost click prevention! */}
         <MagneticIconButton
-          onClick={() => setMenuOpen(!menuOpen)}
-          className={cn(menuOpen ? "site-action-active" : "", "hidden md:flex")}
+          onTouchEnd={(e) => {
+            e.preventDefault();
+            setMenuOpen((prev) => !prev);
+          }}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className={cn(menuOpen ? "site-action-active" : "", "flex")}
           aria-label="Settings"
           title="Settings"
         >
           <Settings size={20} strokeWidth={2.5} aria-hidden="true" />
         </MagneticIconButton>
 
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.96 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="site-settings-popover absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem]"
-            >
-              {/* Header */}
-              <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="grid h-7 w-7 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
-                    <Settings size={13} />
-                  </span>
-                  <p className="text-sm font-black text-white">Display Settings</p>
+        {/* 1. DESKTOP VIEW: Absolute Popover Dropdown */}
+        <div className="hidden md:block">
+          <AnimatePresence>
+            {menuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="site-settings-popover absolute top-full right-0 mt-3 w-72 z-[100] overflow-hidden rounded-[1.5rem]"
+              >
+                {/* Header */}
+                <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-7 w-7 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
+                      <Settings size={13} />
+                    </span>
+                    <p className="text-sm font-black text-white">Display Settings</p>
+                  </div>
+                  <button
+                    onClick={() => setMenuOpen(false)}
+                    className="grid h-6 w-6 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <X size={13} />
+                  </button>
                 </div>
-                <button
-                  onClick={() => setMenuOpen(false)}
-                  className="grid h-6 w-6 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 hover:text-white"
-                >
-                  <X size={13} />
-                </button>
-              </div>
 
-              {/* Settings body */}
-              <div className="p-3 space-y-1 text-white">
+                {/* Settings body */}
+                <div className="p-3 space-y-1 text-white">
+                  {/* ── Navigation ── */}
+                  <SectionLabel>Navigation</SectionLabel>
+                  <ToggleRow
+                    label="Pin Navbar"
+                    description="Keep navbar always visible while scrolling"
+                    enabled={pinned}
+                    onToggle={() => toggle("sky-navbar-pinned", pinned, setPinned, "navPinned")}
+                    icon={<Pin size={14} />}
+                  />
 
-                {/* ── Navigation ── */}
-                <SectionLabel>Navigation</SectionLabel>
-                <ToggleRow
-                  label="Pin Navbar"
-                  description="Keep navbar always visible while scrolling"
-                  enabled={pinned}
-                  onToggle={() => toggle("sky-navbar-pinned", pinned, setPinned, "navPinned")}
-                  icon={<Pin size={14} />}
-                />
-
-                {/* ── Layout (Desktop Only) ── */}
-                <div className="hidden md:block">
+                  {/* ── Layout ── */}
                   <SectionLabel>Layout</SectionLabel>
                   <ToggleRow
                     label="Full Width"
@@ -202,41 +245,182 @@ export function NavbarControls({
                     onToggle={() => toggle("sky-full-width", fullWidth, setFullWidth, "fullWidth")}
                     icon={fullWidth ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
                   />
+
+                  {/* ── Reading ── */}
+                  <SectionLabel>Reading</SectionLabel>
+                  <ToggleRow
+                    label="Category Bar"
+                    description="Show topic filters on mobile"
+                    enabled={categoryBarEnabled}
+                    onToggle={() => toggle("sky-category-bar-enabled", categoryBarEnabled, setCategoryBarEnabled, "categoryBar")}
+                    icon={<LayoutGrid size={14} />}
+                  />
+                  <ToggleRow
+                    label="Top Mount Topics"
+                    description="Mount category bar directly below header"
+                    enabled={topicBarTopMount}
+                    onToggle={() => toggle("sky-topic-bar-top-mount", topicBarTopMount, setTopicBarTopMount, "topicBarTopMount")}
+                    icon={<LayoutGrid size={14} />}
+                  />
+                  <ToggleRow
+                    label="Table of Contents"
+                    description="Show floating TOC on articles & case studies"
+                    enabled={tocEnabled}
+                    onToggle={() => toggle("sky-toc-enabled", tocEnabled, setTocEnabled, "tocEnabled")}
+                    icon={<BookMarked size={14} />}
+                  />
+
+                  {/* ── Widgets ── */}
+                  <SectionLabel>Widgets</SectionLabel>
+                  <ToggleRow
+                    label="Saturn Widget"
+                    description="Enable floating chatbot on mobile portrait"
+                    enabled={mobileWidgetEnabled}
+                    onToggle={() => {
+                      const next = !mobileWidgetEnabled;
+                      setMobileWidgetEnabled(next);
+                      window.localStorage.setItem("sky_mobile_widget", next ? "enabled" : "disabled");
+                      document.documentElement.dataset.mobileWidget = next ? "enabled" : "disabled";
+                    }}
+                    icon={<Smartphone size={14} />}
+                  />
                 </div>
 
-                {/* ── Reading ── */}
-                <SectionLabel>Reading</SectionLabel>
-                <ToggleRow
-                  label="Category Bar"
-                  description="Show topic filters on mobile"
-                  enabled={categoryBarEnabled}
-                  onToggle={() => toggle("sky-category-bar-enabled", categoryBarEnabled, setCategoryBarEnabled, "categoryBar")}
-                  icon={<LayoutGrid size={14} />}
-                />
-                <ToggleRow
-                  label="Table of Contents"
-                  description="Show floating TOC on articles & case studies"
-                  enabled={tocEnabled}
-                  onToggle={() => toggle("sky-toc-enabled", tocEnabled, setTocEnabled, "tocEnabled")}
-                  icon={<BookMarked size={14} />}
+                {/* Footer */}
+                <div className="site-settings-footer border-t border-white/[0.07] px-5 py-3 flex items-center justify-between">
+                  <p className="text-[11px] text-slate-500">Saved to your browser</p>
+                  <button
+                    onClick={resetSettings}
+                    className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition hover:bg-white/[0.06] text-slate-400"
+                  >
+                    <RotateCcw size={11} />
+                    Reset
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* 2. MOBILE PORTRAIT VIEW: Spring-Animated Centered Modal Dialog */}
+        <div className="md:hidden">
+          <AnimatePresence>
+            {menuOpen && (
+              <div className="fixed inset-0 z-[9999] flex justify-center p-4">
+                {/* Fullscreen Backdrop Overlay with Touch-Lock Scroll Protection */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.5 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setMenuOpen(false)}
+                  onTouchMove={(e) => e.preventDefault()}
+                  className="absolute inset-0 bg-black/60 backdrop-blur-xs touch-none"
                 />
 
-              </div>
-
-              {/* Footer */}
-              <div className="site-settings-footer border-t border-white/[0.07] px-5 py-3 flex items-center justify-between">
-                <p className="text-[11px] text-slate-500">Saved to your browser</p>
-                <button
-                  onClick={resetSettings}
-                  className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition hover:bg-white/[0.06] text-slate-400"
+                {/* Dead-Center Modal Preferences Card */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="relative mt-[60px] mb-auto w-full max-h-[calc(100dvh-5.5rem)] bg-slate-950/95 border border-white/10 rounded-[2.25rem] p-5 shadow-2xl backdrop-blur-2xl z-[10000] flex flex-col select-none overflow-hidden"
                 >
-                  <RotateCcw size={11} />
-                  Reset
-                </button>
+                  {/* Header */}
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5 mb-4 shrink-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-8 w-8 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
+                        <Settings size={15} />
+                      </span>
+                      <p className="text-base font-black text-white">Display Preferences</p>
+                    </div>
+                    <button
+                      onClick={() => setMenuOpen(false)}
+                      className="grid h-8 w-8 place-items-center rounded-full text-slate-400 bg-white/5 transition active:scale-95"
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+
+                  {/* Scrollable preference list */}
+                  <div className="space-y-3.5 overflow-y-auto pr-0.5 pb-2 flex-1 text-white">
+                    {/* Navigation Category */}
+                    <div>
+                      <SectionLabel>Navigation</SectionLabel>
+                      <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-1 mt-1.5">
+                        <ToggleRow
+                          label="Pin Navbar"
+                          description="Keep navbar always visible while scrolling"
+                          enabled={pinned}
+                          onToggle={() => toggle("sky-navbar-pinned", pinned, setPinned, "navPinned")}
+                          icon={<Pin size={14} />}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Reading Layout Category */}
+                    <div>
+                      <SectionLabel>Reading Layout</SectionLabel>
+                      <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-1 mt-1.5 space-y-1">
+                        <ToggleRow
+                          label="Category Bar"
+                          description="Show topic filters on list views"
+                          enabled={categoryBarEnabled}
+                          onToggle={() => toggle("sky-category-bar-enabled", categoryBarEnabled, setCategoryBarEnabled, "categoryBar")}
+                          icon={<LayoutGrid size={14} />}
+                        />
+                        <ToggleRow
+                          label="Top Mount Topics"
+                          description="Mount category bar directly below header"
+                          enabled={topicBarTopMount}
+                          onToggle={() => toggle("sky-topic-bar-top-mount", topicBarTopMount, setTopicBarTopMount, "topicBarTopMount")}
+                          icon={<LayoutGrid size={14} />}
+                        />
+                        <ToggleRow
+                          label="Table of Contents"
+                          description="Show floating TOC on case studies"
+                          enabled={tocEnabled}
+                          onToggle={() => toggle("sky-toc-enabled", tocEnabled, setTocEnabled, "tocEnabled")}
+                          icon={<BookMarked size={14} />}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Interactive Widgets Category */}
+                    <div>
+                      <SectionLabel>Interactive Widgets</SectionLabel>
+                      <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-1 mt-1.5">
+                        <ToggleRow
+                          label="Saturn Widget"
+                          description="Show interactive 3D chatbot on mobile"
+                          enabled={mobileWidgetEnabled}
+                          onToggle={() => {
+                            const next = !mobileWidgetEnabled;
+                            setMobileWidgetEnabled(next);
+                            window.localStorage.setItem("sky_mobile_widget", next ? "enabled" : "disabled");
+                            document.documentElement.dataset.mobileWidget = next ? "enabled" : "disabled";
+                          }}
+                          icon={<Smartphone size={14} />}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Reset defaults button in footer */}
+                  <div className="border-t border-white/[0.06] pt-3.5 mt-auto flex items-center justify-between shrink-0">
+                    <p className="text-[11px] text-slate-500">Saved to local browser</p>
+                    <button
+                      onClick={resetSettings}
+                      className="flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-bold transition active:scale-95 text-slate-300"
+                    >
+                      <RotateCcw size={13} />
+                      Reset Defaults
+                    </button>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       <ThemeModeToggle initialMode={initialMode} />

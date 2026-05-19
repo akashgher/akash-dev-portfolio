@@ -6,7 +6,8 @@ import {
   Image as ImageIcon, Trash2, StickyNote, 
   User as UserIcon, LogIn, Clock, Plus, 
   MoreVertical, Settings, Move, Maximize, 
-  RefreshCw 
+  RefreshCw, Download, ExternalLink,
+  Sparkles, Cloud, Smartphone
 } from "lucide-react";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
@@ -16,8 +17,60 @@ import chatData from "@/content/chat-data.json";
 import type { SearchItem } from "@/lib/types";
 import { skyDB, type ChatMessage } from "@/lib/idb";
 
+const LinkIconMap: Record<string, React.ComponentType<any>> = {
+  "StickyNote": StickyNote,
+  "UserIcon": UserIcon,
+  "Bot": Bot,
+  "LogIn": LogIn,
+  "ExternalLink": ExternalLink
+};
+
+import dynamic from "next/dynamic";
+
+const SaturnCanvas = dynamic(
+  () => import("./saturn-canvas"),
+  { 
+    ssr: false,
+    loading: () => <div className="h-16 w-16 sm:h-24 sm:w-24 bg-transparent" />
+  }
+);
+
 export function ChatWidget() {
   const pathname = usePathname();
+  
+  const activeTheme = useMemo(() => {
+    if (!pathname) return "fiesta";
+    if (pathname === "/") return "fiesta";
+    if (pathname.startsWith("/projects")) return "doodle";
+    if (pathname.startsWith("/casestudies")) return "neon";
+    if (pathname.startsWith("/blogs")) return "earth";
+    if (pathname.startsWith("/writings")) return "paper";
+    if (pathname.startsWith("/studio")) return "studio";
+    if (pathname.startsWith("/store")) return "market";
+    if (pathname.startsWith("/labs")) return "cosmos";
+    if (pathname.startsWith("/about")) return "aurora";
+    if (pathname.startsWith("/admin") || pathname.startsWith("/login")) return "neon";
+  }, [pathname]);
+
+  const themeStyles = useMemo(() => {
+    const palette: Record<string, { accent: string; contrast: string }> = {
+      fiesta: { accent: "#ffbe3d", contrast: "#25110d" },
+      cosmos: { accent: "#7fd4ff", contrast: "#07111a" },
+      earth: { accent: "#79d6a1", contrast: "#082018" },
+      aurora: { accent: "#79d6a1", contrast: "#082018" },
+      doodle: { accent: "#94a3b8", contrast: "#ffffff" },
+      neon: { accent: "#3bf4fb", contrast: "#04181a" },
+      studio: { accent: "#ff9a5a", contrast: "#2b120b" },
+      market: { accent: "#ffcf70", contrast: "#2b1907" },
+      paper: { accent: "#ffd08a", contrast: "#2c1906" },
+    };
+    const colors = palette[activeTheme] || palette.fiesta;
+    return {
+      "--shell-accent": colors.accent,
+      "--shell-accent-contrast": colors.contrast,
+    } as React.CSSProperties;
+  }, [activeTheme]);
+
   const router = useRouter();
   const { data: session } = useSession();
   const [isOpen, setIsOpen] = useState(false);
@@ -35,6 +88,7 @@ export function ChatWidget() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [placement, setPlacement] = useState<"left" | "right">("right");
   const [size, setSize] = useState<"compact" | "default">("default");
+  const [mobileWidgetEnabled, setMobileWidgetEnabled] = useState<boolean>(true);
 
   const [currentMode, setCurrentMode] = useState<"light" | "dark">("dark");
 
@@ -45,20 +99,30 @@ export function ChatWidget() {
       }
       return "dark";
     };
+    const getMobileWidget = () => {
+      if (typeof document !== "undefined") {
+        return document.documentElement.dataset.mobileWidget !== "disabled";
+      }
+      return true;
+    };
     
     setCurrentMode(getMode());
+    setMobileWidgetEnabled(getMobileWidget());
 
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.attributeName === "data-mode") {
           setCurrentMode(getMode());
         }
+        if (mutation.attributeName === "data-mobile-widget") {
+          setMobileWidgetEnabled(getMobileWidget());
+        }
       });
     });
 
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-mode"]
+      attributeFilter: ["data-mode", "data-mobile-widget"]
     });
 
     return () => observer.disconnect();
@@ -86,8 +150,10 @@ export function ChatWidget() {
   useEffect(() => {
     const savedPlacement = localStorage.getItem("sky_chat_placement") as "left" | "right";
     const savedSize = localStorage.getItem("sky_chat_size") as "compact" | "default";
+    const savedMobile = localStorage.getItem("sky_mobile_widget");
     if (savedPlacement) setPlacement(savedPlacement);
     if (savedSize) setSize(savedSize);
+    if (savedMobile) setMobileWidgetEnabled(savedMobile !== "disabled");
   }, []);
 
   const togglePlacement = () => {
@@ -100,6 +166,15 @@ export function ChatWidget() {
     const newSize = size === "default" ? "compact" : "default";
     setSize(newSize);
     localStorage.setItem("sky_chat_size", newSize);
+  };
+
+  const toggleMobileWidget = () => {
+    const next = !mobileWidgetEnabled;
+    setMobileWidgetEnabled(next);
+    localStorage.setItem("sky_mobile_widget", next ? "enabled" : "disabled");
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.mobileWidget = next ? "enabled" : "disabled";
+    }
   };
 
   const [showHistory, setShowHistory] = useState(false);
@@ -299,7 +374,7 @@ export function ChatWidget() {
     setIsOpen(!isOpen);
   };
 
-  const handleCommandResponse = async (response: string, action: () => void, userContent: string) => {
+  const handleCommandResponse = async (response: string, action: () => void, userContent: string, links?: Array<{label: string, url: string}>) => {
     setIsLoading(true);
     setLocalInput("");
     
@@ -318,7 +393,8 @@ export function ChatWidget() {
         id: msgId, 
         role: 'assistant', 
         content: "", 
-        timestamp: Date.now() 
+        timestamp: Date.now(),
+        links: links
       };
       setMessages(prev => [...prev, botMsg]);
       setIsLoading(false);
@@ -333,7 +409,7 @@ export function ChatWidget() {
         } else {
           clearInterval(interval);
           // Save final bot message
-          await skyDB.saveMessage({ ...botMsg, content: currentText });
+          await skyDB.saveMessage({ ...botMsg, content: currentText, links });
           // TRIGGER ACTION ONLY AFTER TYPING IS FINISHED
           setTimeout(action, 400); 
         }
@@ -360,6 +436,30 @@ export function ChatWidget() {
     "minimize chat"
   ], []);
 
+  const handleDownloadMD = () => {
+    const rawNote = localInput.substring(6).trim();
+    if (!rawNote) return;
+
+    const dateStr = new Date().toISOString().split('T')[0];
+    const mdContent = `---
+title: Quick Note - ${dateStr}
+date: ${new Date().toLocaleString()}
+type: quick-note
+---
+
+${rawNote}
+`;
+
+    const blob = new Blob([mdContent], { type: "text/markdown;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `note-${Date.now()}.md`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const handleSend = async (content: string) => {
     if (!content.trim() || isLoading) return;
     setGhostText("");
@@ -368,7 +468,6 @@ export function ChatWidget() {
 
     // Mapping suggestions to magic commands
     if (lowerContent === "create a note") { setLocalInput("/note "); inputRef.current?.focus(); return; }
-    if (lowerContent === "save quick idea") { setLocalInput("/idea "); inputRef.current?.focus(); return; }
     if (lowerContent === "draft project brief") { setLocalInput("/brief "); inputRef.current?.focus(); return; }
     if (lowerContent === "view graph") { handleSend("/graph"); return; }
     if (lowerContent === "add to album") { setLocalInput("/album "); inputRef.current?.focus(); return; }
@@ -454,13 +553,22 @@ export function ChatWidget() {
     if (lowerContent.startsWith("/note") || lowerContent.startsWith("remember") || lowerContent.startsWith("save note")) {
       const noteContent = content.replace(/^\/note |^remember |^save note /i, "").trim();
       if (noteContent) {
-        handleCommandResponse(`I've saved that as a **Quick Note** for you! 📝\n\n*"${noteContent}"*`, async () => {
+        const isGuest = !session?.user;
+        const msg = isGuest
+          ? `I've successfully saved that as a **Quick Note** to your local **Guest Account**!\n\n*"${noteContent}"*\n\nSince you are a guest user, would you like to view this note in your **Guest Profile Dashboard**?`
+          : `I've successfully saved that as a **Quick Note** for you!\n\n*"${noteContent}"*`;
+
+        const links = isGuest
+          ? [{ label: "Go to Guest Dashboard", url: "/account", icon: "UserIcon" }]
+          : undefined;
+
+        handleCommandResponse(msg, async () => {
           await skyDB.saveNote({
             id: `note-${Date.now()}`,
             content: noteContent,
             timestamp: Date.now()
           });
-        }, content);
+        }, content, links);
       } else {
         handleCommandResponse("What would you like me to remember? (Usage: /note [your idea])", () => {}, content);
       }
@@ -623,7 +731,7 @@ export function ChatWidget() {
       let firstChunkChecked = false;
       
       // Add an initial empty bot message
-      setMessages(prev => [...prev, { id: currentBotMsgId, role: 'assistant', content: "" }]);
+      setMessages(prev => [...prev, { id: currentBotMsgId, role: 'assistant', content: "", timestamp: Date.now() }]);
 
       while (true) {
         const { done, value } = await reader.read();
@@ -687,7 +795,8 @@ export function ChatWidget() {
     setMessages(prev => [...prev, { 
       id: navId, 
       role: 'assistant', 
-      content: `Excellent choice! 🚀 Preparing the **${label}** for you...` 
+      content: `Excellent choice! 🚀 Preparing the **${label}** for you...`,
+      timestamp: Date.now()
     }]);
 
     // Small delay for the animation to be felt
@@ -721,6 +830,7 @@ export function ChatWidget() {
         id: fallbackId, 
         role: 'assistant', 
         content: "",
+        timestamp: Date.now(),
         links: (fallback as any).links
       }]);
       
@@ -787,11 +897,56 @@ export function ChatWidget() {
     }
   };
 
+  const renderFormattedContent = (content: string) => {
+    if (!content) return null;
+    
+    // Split by ** to find bold matches
+    const boldParts = content.split(/\*\*([^*]+)\*\*/g);
+    
+    return boldParts.map((part, index) => {
+      // Every odd index is a bold group
+      if (index % 2 === 1) {
+        return (
+          <span 
+            key={index} 
+            className="mx-0.5 inline-block rounded-md border border-[color:var(--shell-accent)]/30 bg-[color:var(--shell-accent)]/10 px-1.5 py-0.5 text-xs font-bold text-[color:var(--shell-accent)] shadow-glow-sm"
+          >
+            {part}
+          </span>
+        );
+      }
+      
+      // Handle italics and quotes with *
+      const italicParts = part.split(/\*([^*]+)\*/g);
+      return italicParts.map((subPart, subIndex) => {
+        if (subIndex % 2 === 1) {
+          const isQuote = subPart.startsWith('"') && subPart.endsWith('"');
+          return (
+            <span 
+              key={subIndex} 
+              className={cn(
+                "text-slate-300 font-medium italic", 
+                isQuote && "block border-l-2 border-[color:var(--shell-accent)]/50 bg-white/5 pl-3 py-1.5 my-2 rounded-r-lg not-italic text-sm text-[color:var(--shell-accent)] font-semibold"
+              )}
+            >
+              {subPart}
+            </span>
+          );
+        }
+        return subPart;
+      });
+    });
+  };
+
   return (
-    <div className={cn(
-      "fixed bottom-24 md:bottom-6 z-[110] flex flex-col items-end transition-all duration-500 ease-in-out",
-      placement === "right" ? "right-4 md:right-6" : "left-4 md:left-6 items-start"
-    )}>
+    <div 
+      style={themeStyles}
+      className={cn(
+        "fixed bottom-24 md:bottom-6 z-[110] flex flex-col items-end transition-all duration-500 ease-in-out",
+        !mobileWidgetEnabled && "hidden sm:flex",
+        placement === "right" ? "right-4 md:right-6" : "left-4 md:left-6 items-start"
+      )}
+    >
       {/* The Chat Window */}
       <AnimatePresence>
         {isOpen && (
@@ -875,6 +1030,10 @@ export function ChatWidget() {
                             <button onClick={toggleSize} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:bg-white/5 hover:text-white transition-all">
                               <div className="flex items-center gap-3"><Maximize size={14} /> Interface</div>
                               <span className="text-[9px] text-[color:var(--shell-accent)] uppercase">{size}</span>
+                            </button>
+                            <button onClick={toggleMobileWidget} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:bg-white/5 hover:text-white transition-all">
+                              <div className="flex items-center gap-3"><Smartphone size={14} /> Mobile Widget</div>
+                              <span className="text-[9px] text-[color:var(--shell-accent)] uppercase">{mobileWidgetEnabled ? "Enabled" : "Disabled"}</span>
                             </button>
                           </div>
                         </motion.div>
@@ -969,7 +1128,17 @@ export function ChatWidget() {
                   ? "bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] rounded-tr-sm shadow-md" 
                   : "bg-white/10 text-slate-200 rounded-tl-sm border border-white/5"
               )}>
-                <div className="whitespace-pre-wrap leading-relaxed">{m.content}</div>
+                {m.role === 'assistant' && m.content.includes("Quick Note") ? (
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-slate-300 bg-white/5 px-2.5 py-1.5 rounded-xl border border-white/5">
+                      <StickyNote size={14} className="text-[color:var(--shell-accent)] shrink-0" />
+                      <span>Note Captured</span>
+                    </div>
+                    <div className="whitespace-pre-wrap leading-relaxed">{renderFormattedContent(m.content)}</div>
+                  </div>
+                ) : (
+                  <div className="whitespace-pre-wrap leading-relaxed">{renderFormattedContent(m.content)}</div>
+                )}
                 
                 {/* Image Attachments */}
                 {m.attachments && m.attachments.map(id => (
@@ -980,16 +1149,20 @@ export function ChatWidget() {
 
                 {m.links && (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {m.links.map((link: any, i: number) => (
-                      <a 
-                        key={i} 
-                        href={link.url}
-                        onClick={(e) => handleLinkClick(e, link.url, link.label)}
-                        className="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white transition hover:bg-white/20 hover:scale-[1.02] active:scale-95 border border-white/10"
-                      >
-                        {link.label}
-                      </a>
-                    ))}
+                    {m.links.map((link: any, i: number) => {
+                      const IconComponent = link.icon ? LinkIconMap[link.icon] : null;
+                      return (
+                        <a 
+                          key={i} 
+                          href={link.url}
+                          onClick={(e) => handleLinkClick(e, link.url, link.label)}
+                          className="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white transition hover:bg-white/20 hover:scale-[1.02] active:scale-95 border border-white/10"
+                        >
+                          {IconComponent && <IconComponent size={12} className="text-[color:var(--shell-accent)] shrink-0" />}
+                          {link.label}
+                        </a>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -1023,7 +1196,6 @@ export function ChatWidget() {
                   { cmd: "/fullscreen", label: "Toggle Fullscreen", action: () => handleSend("toggle fullscreen") },
                   { cmd: "/fullwidth", label: "Toggle Full Width Content", action: () => handleSend("toggle full width") },
                   { cmd: "/note", label: "Save a Quick Note", action: () => { setLocalInput("/note "); inputRef.current?.focus(); } },
-                  { cmd: "/idea", label: "Save a Quick Idea", action: () => { setLocalInput("/idea "); inputRef.current?.focus(); } },
                   { cmd: "/album", label: "Create Local Album", action: () => { setLocalInput("/album "); inputRef.current?.focus(); } },
                   { cmd: "/graph", label: "Open Graph View", action: () => handleSend("open graph view") },
                   { cmd: "/brief", label: "Draft Project Brief", action: () => { setLocalInput("/brief "); inputRef.current?.focus(); } },
@@ -1049,7 +1221,6 @@ export function ChatWidget() {
                   { cmd: "/fullscreen", label: "Toggle Fullscreen", action: () => handleSend("toggle fullscreen") },
                   { cmd: "/fullwidth", label: "Toggle Full Width Content", action: () => handleSend("toggle full width") },
                   { cmd: "/note", label: "Save a Quick Note", action: () => { setLocalInput("/note "); inputRef.current?.focus(); } },
-                  { cmd: "/idea", label: "Save a Quick Idea", action: () => { setLocalInput("/idea "); inputRef.current?.focus(); } },
                   { cmd: "/album", label: "Create Local Album", action: () => { setLocalInput("/album "); inputRef.current?.focus(); } },
                   { cmd: "/graph", label: "Open Graph View", action: () => handleSend("open graph view") },
                   { cmd: "/brief", label: "Draft Project Brief", action: () => { setLocalInput("/brief "); inputRef.current?.focus(); } },
@@ -1088,108 +1259,227 @@ export function ChatWidget() {
               handleSend(localInput);
               setLocalInput("");
             }} 
-            className="flex items-center gap-2"
+            className={cn("w-full transition-all duration-300", localInput.toLowerCase().startsWith("/note ") ? "flex flex-col gap-2" : "flex items-center gap-2")}
           >
-            <div className="relative flex-1 group">
-              <input
-                ref={inputRef}
-                value={localInput}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setLocalInput(val);
-                  const low = val.toLowerCase();
-                  if (low.length >= 2) {
-                    // Smart match: check startsWith OR if the keyword is inside the command
-                    const match = possibleCommands.find(c => c.startsWith(low) || c.includes(low));
-                    if (match && match !== low) {
-                      // If it's a prefix match, show ghost text at the end
-                      if (match.startsWith(low)) {
-                        setGhostText(match.substring(low.length));
+            {localInput.toLowerCase().startsWith("/note ") ? (
+              <div 
+                className="w-full rounded-[2rem] border border-amber-500/20 bg-[#fefbe9] text-slate-800 shadow-2xl relative overflow-hidden transition-all duration-500 animate-in zoom-in-95"
+                style={{
+                  backgroundImage: 'linear-gradient(rgba(147, 197, 253, 0.25) 1px, transparent 1px)',
+                  backgroundSize: '100% 2.25rem',
+                  paddingTop: '2.5rem',
+                  paddingBottom: '3.5rem'
+                }}
+              >
+                {/* Note Header (Binding) */}
+                <div className="absolute top-0 left-0 right-0 h-9 bg-amber-500/10 border-b border-amber-500/10 px-4 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-amber-900/60 font-mono">
+                  <span className="flex items-center gap-1.5">
+                    <StickyNote size={12} className="text-amber-600 animate-bounce" />
+                    Quick Note Pad
+                  </span>
+                  <button 
+                    type="button" 
+                    onClick={() => setLocalInput("")}
+                    className="hover:text-red-500 transition-colors py-1 px-2.5 rounded-lg bg-amber-500/5 hover:bg-red-500/10"
+                  >
+                    Cancel
+                  </button>
+                </div>
+                
+                {/* Lined Margin & Rule Lines Area */}
+                <div className="relative border-l border-red-400/40 ml-8 pl-4 pr-4">
+                  <textarea
+                    autoFocus
+                    value={localInput.substring(6)}
+                    onChange={(e) => {
+                      setLocalInput("/note " + e.target.value);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (localInput.trim() !== "/note") {
+                          handleSend(localInput);
+                          setLocalInput("");
+                        }
+                      }
+                    }}
+                    placeholder="Type your quick note here... (Enter to save)"
+                    rows={4}
+                    style={{
+                      lineHeight: '2.25rem',
+                      background: 'transparent',
+                      resize: 'none'
+                    }}
+                    className="w-full text-slate-800 text-sm font-semibold outline-none border-none p-0 placeholder:text-slate-400 font-sans"
+                  />
+                </div>
+
+                {/* Note Footer Action Bar */}
+                <div className="absolute bottom-2 left-8 right-3 flex items-center justify-between">
+                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest font-mono">
+                    {localInput.substring(6).length} characters
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleDownloadMD}
+                      disabled={localInput.trim() === "/note"}
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-[10px] uppercase tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-50 shadow-soft"
+                      title="Download as Markdown (.md) file"
+                    >
+                      <Download size={10} />
+                      Export MD
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={localInput.trim() === "/note" || isLoading}
+                      className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-black text-[10px] uppercase tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-50 shadow-md shadow-amber-500/20"
+                    >
+                      <Send size={10} />
+                      Save Note
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="relative flex-1 group">
+                <input
+                  ref={inputRef}
+                  value={localInput}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setLocalInput(val);
+                    const low = val.toLowerCase();
+                    if (low.length >= 2) {
+                      const match = possibleCommands.find(c => c.startsWith(low) || c.includes(low));
+                      if (match && match !== low) {
+                        if (match.startsWith(low)) {
+                          setGhostText(match.substring(low.length));
+                        } else {
+                          setGhostText(` (Tab to: ${match})`);
+                        }
                       } else {
-                        // If it's a keyword match (middle of string), show the whole command as a suggestion
-                        setGhostText(` (Tab to: ${match})`);
+                        setGhostText("");
                       }
                     } else {
                       setGhostText("");
                     }
-                  } else {
-                    setGhostText("");
-                  }
-                }}
-                onKeyDown={(e) => {
-                  if ((e.key === 'Tab' || e.key === 'ArrowRight') && ghostText) {
-                    e.preventDefault();
-                    // Find the command again to perform the full replacement if needed
-                    const low = localInput.toLowerCase();
-                    const match = possibleCommands.find(c => c.startsWith(low) || c.includes(low));
-                    if (match) {
-                      setLocalInput(match);
+                  }}
+                  onKeyDown={(e) => {
+                    if ((e.key === 'Tab' || e.key === 'ArrowRight') && ghostText) {
+                      e.preventDefault();
+                      const low = localInput.toLowerCase();
+                      const match = possibleCommands.find(c => c.startsWith(low) || c.includes(low));
+                      if (match) {
+                        setLocalInput(match);
+                      }
+                      setGhostText("");
                     }
-                    setGhostText("");
-                  }
-                }}
-                placeholder="Ask Sky anything..."
-                style={{
-                  color: 
-                    localInput.toLowerCase() === "home" ? "var(--shell-accent)" :
-                    localInput.toLowerCase().includes("project") ? "#a855f7" :
-                    (localInput.toLowerCase().includes("blog") || localInput.toLowerCase().includes("article")) ? "#14b8a6" :
-                    localInput.toLowerCase().includes("about") ? "#10b981" :
-                    (localInput.toLowerCase().includes("store") || localInput.toLowerCase().includes("shop") || localInput.toLowerCase().includes("product")) ? "#f59e0b" :
-                    "white"
-                }}
-                className="w-full rounded-full border border-white/10 bg-white/5 pl-10 pr-12 py-2.5 text-sm outline-none transition focus:border-[color:var(--shell-accent)] focus:bg-white/10 font-medium"
-              />
-              <button 
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[color:var(--shell-accent)] transition-colors"
-              >
-                <ImageIcon size={18} />
-              </button>
-              <input 
-                type="file" 
-                ref={fileInputRef} 
-                onChange={handleFileChange} 
-                accept="image/*" 
-                className="hidden" 
-              />
-              {ghostText && (
-                <div className="absolute left-10 top-1/2 -translate-y-1/2 pointer-events-none text-sm whitespace-pre">
-                  <span className="text-transparent">{localInput}</span>
-                  <span className="text-slate-500 opacity-60">{ghostText}</span>
-                </div>
-              )}
-              <button 
-                type="submit" 
-                disabled={(!localInput.trim() && !attachment) || isLoading}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] transition disabled:opacity-50 hover:scale-105 active:scale-95 shadow-lg z-10"
-              >
-                <Send size={14} />
-              </button>
-            </div>
+                  }}
+                  placeholder="Ask Sky anything..."
+                  style={{
+                    color: 
+                      localInput.toLowerCase() === "home" ? "var(--shell-accent)" :
+                      localInput.toLowerCase().includes("project") ? "#a855f7" :
+                      (localInput.toLowerCase().includes("blog") || localInput.toLowerCase().includes("article")) ? "#14b8a6" :
+                      localInput.toLowerCase().includes("about") ? "#10b981" :
+                      (localInput.toLowerCase().includes("store") || localInput.toLowerCase().includes("shop") || localInput.toLowerCase().includes("product")) ? "#f59e0b" :
+                      "white"
+                  }}
+                  className="w-full rounded-full border border-white/10 bg-white/5 pl-10 pr-12 py-2.5 text-sm outline-none transition focus:border-[color:var(--shell-accent)] focus:bg-white/10 font-medium"
+                />
+                <button 
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[color:var(--shell-accent)] transition-colors"
+                >
+                  <ImageIcon size={18} />
+                </button>
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  onChange={handleFileChange} 
+                  accept="image/*" 
+                  className="hidden" 
+                />
+                {ghostText && (
+                  <div className="absolute left-10 top-1/2 -translate-y-1/2 pointer-events-none text-sm whitespace-pre">
+                    <span className="text-transparent">{localInput}</span>
+                    <span className="text-slate-500 opacity-60">{ghostText}</span>
+                  </div>
+                )}
+                <button 
+                  type="submit" 
+                  disabled={(!localInput.trim() && !attachment) || isLoading}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] transition disabled:opacity-50 hover:scale-105 active:scale-95 shadow-lg z-10"
+                >
+                  <Send size={14} />
+                </button>
+              </div>
+            )}
           </form>
         </div>
       </motion.div>
     )}
   </AnimatePresence>
 
-      {/* The Floating Button */}
-      <button
-        onClick={toggleChat}
-        aria-label="Toggle chat"
-        className={cn(
-          "chat-widget-toggle relative grid h-14 w-14 place-items-center rounded-full shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden group",
-          pathname === "/" 
-            ? "bg-gradient-to-br from-electric via-purple-500 to-amber-500 bg-[length:200%_200%] animate-gradient-slow text-white shadow-[0_0_20px_rgba(30,144,255,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.5)]"
-            : "bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] shadow-glow"
+      {/* The Floating Button and Tooltip Container */}
+      <div className="relative flex items-center group z-10">
+        {/* Glow Aura (rendered behind the button) */}
+        <div className={cn(
+          "chat-widget-glow absolute rounded-full opacity-0 group-hover:opacity-25 transition-all duration-500 blur-xl pointer-events-none",
+          isOpen 
+            ? "h-10 w-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-105" 
+            : "inset-0 -inset-2 scale-95 group-hover:scale-105",
+          pathname === "/"
+            ? "bg-gradient-to-r from-electric via-purple-500 to-amber-500"
+            : "bg-[color:var(--shell-accent)]"
+        )} />
+
+        {/* Hover Tooltip Label (Minimalist below-planet look) */}
+        {!isOpen && (
+          <div className="absolute top-[92%] left-1/2 -translate-x-1/2 pointer-events-none opacity-0 translate-y-2 group-hover:opacity-90 group-hover:translate-y-0 transition-all duration-500 ease-out flex items-center gap-1.5 z-50 whitespace-nowrap">
+            <span className="h-1 w-1 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse shrink-0" />
+            <span className="text-[8px] font-semibold tracking-[0.22em] text-slate-500 dark:text-slate-400 uppercase">
+              Ask Sky AI
+            </span>
+          </div>
         )}
-      >
-        <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors" />
-        <div className="relative z-10 transition-transform duration-500 group-hover:rotate-12">
-          {isOpen ? <X size={26} strokeWidth={2.5} /> : <MessageCircle size={26} strokeWidth={2.5} />}
-        </div>
-      </button>
+
+        {/* The Toggle Button */}
+        <button
+          onClick={toggleChat}
+          aria-label="Toggle chat"
+          className="chat-widget-toggle relative h-16 w-16 sm:h-24 sm:w-24 bg-transparent border-none shadow-none z-10 overflow-visible cursor-pointer"
+        >
+          {/* Shimmer Sweep Effect (only active in standard button state) */}
+          {isOpen && (
+            <div className="absolute h-10 w-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full overflow-hidden pointer-events-none">
+              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none z-20" />
+            </div>
+          )}
+          
+          {/* Closed State Saturn Planet */}
+          <div className={cn(
+            "absolute inset-0 flex items-center justify-center transition-all duration-500 ease-out z-10",
+            isOpen ? "opacity-0 scale-50 pointer-events-none" : "opacity-100 scale-100"
+          )}>
+            <div className="chat-icon-wiggle w-full h-full flex items-center justify-center overflow-visible">
+              <SaturnCanvas />
+            </div>
+          </div>
+
+          {/* Open State Close Button */}
+          <div className={cn(
+            "absolute inset-0 flex items-center justify-center transition-all duration-500 ease-out z-20",
+            isOpen ? "opacity-100 scale-100" : "opacity-0 scale-50 pointer-events-none"
+          )}>
+            <div className="h-10 w-10 rounded-full shadow-2xl flex items-center justify-center bg-[color:var(--shell-accent)] text-[color:var(--shell-accent-contrast)] shadow-glow">
+              <X size={20} strokeWidth={2.2} />
+            </div>
+          </div>
+        </button>
+      </div>
     </div>
   );
 }
