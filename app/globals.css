@@ -2201,9 +2201,4 @@ html[data-mode="light"] .chat-widget-settings-menu {
     mix-blend-mode: normal !important;
     opacity: 1 !important;
   }
-}
-
-/* --- Premium Desktop Layout Transition & Shifting for Chatbot Sidebar Mode --- */
-
-display: flex !important;
-flex-direction: column !important;
+}
