@@ -1046,17 +1046,14 @@ ${rawNote}
     });
   };
 
-  const renderSettingsSidebar = (xOffset: number) => (
+  const renderSettingsInline = () => (
     <motion.div
       ref={sidebarRef}
-      initial={{ opacity: 0, x: xOffset, scale: 0.95 }}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      exit={{ opacity: 0, x: xOffset, scale: 0.95 }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 10 }}
       transition={{ type: "spring", stiffness: 350, damping: 28 }}
-      className={cn(
-        "hidden md:flex flex-col w-64 rounded-[1.5rem] border border-white/10 bg-[color:var(--shell-bg)] p-5 shadow-glow backdrop-blur-2xl text-white select-none shrink-0 mb-5",
-        layout === "sidebar" ? "h-[calc(100vh-240px)]" : "h-[450px]"
-      )}
+      className="flex flex-col flex-1 text-white select-none overflow-y-auto"
     >
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4 shrink-0">
         <div className="flex items-center gap-2">
@@ -1175,6 +1172,9 @@ ${rawNote}
     </motion.div>
   );
 
+  // Keep legacy function name for compatibility but not used as separate panel
+  const renderSettingsSidebar = renderSettingsInline;
+
   return (
     <div 
       style={{
@@ -1189,15 +1189,8 @@ ${rawNote}
           : (layout === "sidebar" ? "left-0.5 items-start" : "left-4 md:left-6 items-start")
       )}
     >
-      {/* The Chat Window & Settings Wrapper */}
-      <div className={cn(
-        "flex items-stretch gap-4",
-        placement === "right" ? "flex-row" : "flex-row-reverse"
-      )}>
-        {/* Desktop Settings Sidebar */}
-        <AnimatePresence>
-          {isOpen && isMenuOpen && renderSettingsSidebar(placement === "right" ? 35 : -35)}
-        </AnimatePresence>
+      {/* The Chat Window Wrapper */}
+      <div className="flex items-stretch gap-4">
         
         {/* Main Chat Window */}
         <AnimatePresence>
@@ -1342,7 +1335,28 @@ ${rawNote}
             )}
           </AnimatePresence>
 
-        <div className="flex-1 overflow-y-auto space-y-4 pr-2 scrollbar-none">
+        {/* Crossfade between Settings and Chat Body */}
+        <AnimatePresence mode="wait">
+          {isMenuOpen ? (
+            <motion.div
+              key="settings-panel"
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
+              className="flex flex-col flex-1 overflow-hidden"
+            >
+              {renderSettingsInline()}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="chat-body"
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
+              className="flex-1 overflow-y-auto space-y-4 pr-2 scrollbar-none"
+            >
           {messages.length === 0 && (
             <div className="flex flex-col items-center justify-center h-full text-center space-y-6 py-4">
               <div className="relative">
@@ -1450,7 +1464,9 @@ ${rawNote}
             </div>
           )}
           <div ref={messagesEndRef} />
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="relative border-t border-white/10 p-4">
           {localInput.startsWith("/") && (
