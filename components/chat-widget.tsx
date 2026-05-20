@@ -9,7 +9,8 @@ import {
   RefreshCw, Download, ExternalLink,
   Sparkles, Cloud, Smartphone,
   Briefcase, Compass, Layers, Mail,
-  Gamepad2, Atom, ShoppingBag, BookOpen
+  Gamepad2, Atom, ShoppingBag, BookOpen,
+  PanelRight
 } from "lucide-react";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
@@ -61,6 +62,7 @@ export function ChatWidget() {
     if (pathname.startsWith("/labs")) return "cosmos";
     if (pathname.startsWith("/about")) return "aurora";
     if (pathname.startsWith("/admin") || pathname.startsWith("/login")) return "neon";
+    return "fiesta";
   }, [pathname]);
 
   const themeStyles = useMemo(() => {
@@ -95,10 +97,12 @@ export function ChatWidget() {
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [placement, setPlacement] = useState<"left" | "right">("right");
   const [size, setSize] = useState<"compact" | "default">("default");
+  const [layout, setLayout] = useState<"popup" | "sidebar">("popup");
   const [mobileWidgetEnabled, setMobileWidgetEnabled] = useState<boolean>(true);
   const [isDockOpen, setIsDockOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -165,7 +169,11 @@ export function ChatWidget() {
   // Close menu on click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const clickedMenu = menuRef.current && menuRef.current.contains(target);
+      const clickedSidebar = sidebarRef.current && sidebarRef.current.contains(target);
+
+      if (!clickedMenu && !clickedSidebar) {
         setIsMenuOpen(false);
       }
     };
@@ -183,11 +191,34 @@ export function ChatWidget() {
   useEffect(() => {
     const savedPlacement = localStorage.getItem("sky_chat_placement") as "left" | "right";
     const savedSize = localStorage.getItem("sky_chat_size") as "compact" | "default";
+    const savedLayout = localStorage.getItem("sky_chat_layout") as "popup" | "sidebar";
     const savedMobile = localStorage.getItem("sky_mobile_widget");
     if (savedPlacement) setPlacement(savedPlacement);
     if (savedSize) setSize(savedSize);
+    if (savedLayout) setLayout(savedLayout);
     if (savedMobile) setMobileWidgetEnabled(savedMobile !== "disabled");
   }, []);
+
+  // Set HTML attributes for layout sidebar mode to adjust page margins/padding
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    if (isOpen && layout === "sidebar") {
+      root.dataset.chatSidebarOpen = "true";
+      root.dataset.chatPlacement = placement;
+      root.dataset.chatMenuOpen = isMenuOpen ? "true" : "false";
+    } else {
+      root.dataset.chatSidebarOpen = "false";
+      delete root.dataset.chatPlacement;
+      delete root.dataset.chatMenuOpen;
+    }
+    
+    return () => {
+      root.dataset.chatSidebarOpen = "false";
+      delete root.dataset.chatPlacement;
+      delete root.dataset.chatMenuOpen;
+    };
+  }, [isOpen, layout, placement, isMenuOpen]);
 
   const togglePlacement = () => {
     const newPlacement = placement === "right" ? "left" : "right";
@@ -199,6 +230,12 @@ export function ChatWidget() {
     const newSize = size === "default" ? "compact" : "default";
     setSize(newSize);
     localStorage.setItem("sky_chat_size", newSize);
+  };
+
+  const toggleLayout = () => {
+    const newLayout = layout === "popup" ? "sidebar" : "popup";
+    setLayout(newLayout);
+    localStorage.setItem("sky_chat_layout", newLayout);
   };
 
   const toggleMobileWidget = () => {
@@ -1011,12 +1048,14 @@ ${rawNote}
 
   const renderSettingsSidebar = (xOffset: number) => (
     <motion.div
+      ref={sidebarRef}
       initial={{ opacity: 0, x: xOffset, scale: 0.95 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: xOffset, scale: 0.95 }}
       transition={{ type: "spring", stiffness: 350, damping: 28 }}
       className={cn(
-        "hidden md:flex flex-col w-64 rounded-[2rem] border border-white/10 bg-[color:var(--shell-bg)] p-5 shadow-glow backdrop-blur-2xl text-white select-none shrink-0 mb-4"
+        "hidden md:flex flex-col w-64 rounded-[1.5rem] border border-white/10 bg-[color:var(--shell-bg)] p-5 shadow-glow backdrop-blur-2xl text-white select-none shrink-0 mb-5",
+        layout === "sidebar" ? "h-[calc(100vh-240px)]" : "h-[450px]"
       )}
     >
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4 shrink-0">
@@ -1064,6 +1103,20 @@ ${rawNote}
               className="px-2 py-0.5 rounded bg-[color:var(--shell-accent)] text-[8px] font-black uppercase text-[color:var(--shell-accent-contrast)] hover:scale-105 active:scale-95 transition-all shadow-md shadow-[color:var(--shell-accent)]/20"
             >
               {size}
+            </button>
+          </div>
+
+          {/* Chat Layout Row */}
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/5">
+            <div className="flex items-center gap-2 text-xs text-slate-300 font-bold">
+              <Layers size={12} className="text-slate-400" />
+              <span>Layout</span>
+            </div>
+            <button 
+              onClick={toggleLayout}
+              className="px-2 py-0.5 rounded bg-[color:var(--shell-accent)] text-[8px] font-black uppercase text-[color:var(--shell-accent-contrast)] hover:scale-105 active:scale-95 transition-all shadow-md shadow-[color:var(--shell-accent)]/20"
+            >
+              {layout}
             </button>
           </div>
 
@@ -1131,25 +1184,36 @@ ${rawNote}
       className={cn(
         "chat-widget-container fixed bottom-24 md:bottom-6 z-[110] flex flex-col items-end transition-all duration-500 ease-in-out",
         !mobileWidgetEnabled && "hidden",
-        placement === "right" ? "right-4 md:right-6" : "left-4 md:left-6 items-start"
+        placement === "right"
+          ? (layout === "sidebar" ? "right-0.5" : "right-4 md:right-6")
+          : (layout === "sidebar" ? "left-0.5 items-start" : "left-4 md:left-6 items-start")
       )}
     >
-      {/* The Chat Window */}
-      <AnimatePresence>
-        {isOpen && (
-          <div className="flex items-stretch gap-4 flex-row">
-            {/* Desktop Settings Sidebar on Left (when placement is left) */}
-            <AnimatePresence>
-              {placement === "left" && isMenuOpen && renderSettingsSidebar(-35)}
-            </AnimatePresence>
+      {/* The Chat Window & Settings Wrapper */}
+      <div className={cn(
+        "flex items-stretch gap-4",
+        placement === "right" ? "flex-row" : "flex-row-reverse"
+      )}>
+        {/* Desktop Settings Sidebar */}
+        <AnimatePresence>
+          {isOpen && isMenuOpen && renderSettingsSidebar(placement === "right" ? 35 : -35)}
+        </AnimatePresence>
+        
+        {/* Main Chat Window */}
+        <AnimatePresence>
+          {isOpen && (
             <motion.div 
               initial={{ opacity: 0, scale: 0.8, y: 20, transformOrigin: placement === "right" ? "bottom right" : "bottom left" }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.8, y: 20 }}
               transition={{ type: "spring", stiffness: 400, damping: 30, mass: 0.8 }}
               className={cn(
-                "chat-widget-window mb-4 flex flex-col rounded-[2rem] border border-white/10 bg-[color:var(--shell-bg)] p-4 shadow-glow backdrop-blur-2xl overflow-hidden",
-                size === "default" ? "h-[75vh] max-h-[650px] w-[calc(100vw-2rem)] sm:w-[420px]" : "h-[50vh] max-h-[400px] w-[320px]"
+                "chat-widget-window mb-5 flex flex-col rounded-[1.5rem] border border-white/10 bg-[color:var(--shell-bg)] p-4 shadow-glow backdrop-blur-2xl overflow-hidden",
+                layout === "sidebar"
+                  ? "h-[calc(100vh-240px)] w-[calc(100vw-2rem)] sm:w-80 md:w-80"
+                  : size === "default"
+                    ? "h-[75vh] max-h-[650px] w-[calc(100vw-2rem)] sm:w-[420px]"
+                    : "h-[50vh] max-h-[400px] w-[320px]"
               )}
             >
             <div className="mb-4 flex flex-col gap-3 border-b border-white/10 pb-4">
@@ -1187,6 +1251,17 @@ ${rawNote}
                     <p className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Assistant</p>
                   </div>
                   
+                    <div className="flex items-center gap-1">
+                      <button 
+                        onClick={toggleLayout}
+                        title={layout === "sidebar" ? "Switch to popup" : "Switch to sidebar"}
+                        className={cn(
+                          "p-2 rounded-xl transition-all hover:bg-white/5",
+                          layout === "sidebar" ? "text-[color:var(--shell-accent)] bg-[color:var(--shell-accent)]/10" : "text-slate-500"
+                        )}
+                      >
+                        <PanelRight size={16} />
+                      </button>
                     <div className="relative" ref={menuRef}>
                       <button 
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -1223,6 +1298,10 @@ ${rawNote}
                               <div className="flex items-center gap-3"><Maximize size={14} /> Interface</div>
                               <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{size}</span>
                             </button>
+                            <button onClick={toggleLayout} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
+                              <div className="flex items-center gap-3"><Layers size={14} /> Layout</div>
+                              <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{layout}</span>
+                            </button>
                             <button onClick={toggleMobileWidget} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
                               <div className="flex items-center gap-3"><Smartphone size={14} /> Mobile Widget</div>
                               <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{mobileWidgetEnabled ? "Enabled" : "Disabled"}</span>
@@ -1231,6 +1310,7 @@ ${rawNote}
                         </motion.div>
                       )}
                     </AnimatePresence>
+                  </div>
                   </div>
                 </div>
               </div>
@@ -1611,15 +1691,10 @@ ${rawNote}
             )}
           </form>
         </div>
-      </motion.div>
-
-      {/* Desktop Settings Sidebar on Right (when placement is right) */}
-      <AnimatePresence>
-        {placement === "right" && isMenuOpen && renderSettingsSidebar(35)}
+          </motion.div>
+        )}
       </AnimatePresence>
     </div>
-  )}
-</AnimatePresence>
 
       {/* The Floating Button and Tooltip Container */}
       <div className="relative flex items-center group z-10">

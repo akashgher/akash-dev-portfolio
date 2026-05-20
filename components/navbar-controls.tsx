@@ -206,26 +206,38 @@ export function NavbarControls({
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 35, scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                className="site-settings-popover fixed right-4 md:right-6 top-24 w-72 z-[100] overflow-hidden rounded-[1.5rem]"
+                className="site-settings-popover fixed right-4 md:right-6 top-24 w-72 z-[100] flex flex-col rounded-[1.5rem] max-h-[calc(100vh-240px)] overflow-hidden"
               >
                 {/* Header */}
-                <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
+                <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4 shrink-0">
                   <div className="flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-xl border border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)]">
                       <Settings size={13} />
                     </span>
                     <p className="text-sm font-black text-white">Display Settings</p>
                   </div>
-                  <button
-                    onClick={() => setMenuOpen(false)}
-                    className="grid h-6 w-6 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 hover:text-white"
-                  >
-                    <X size={13} />
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={resetSettings}
+                      title="Reset settings to default"
+                      aria-label="Reset settings"
+                      className="grid h-6 w-6 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <RotateCcw size={13} />
+                    </button>
+                    <button
+                      onClick={() => setMenuOpen(false)}
+                      title="Close settings"
+                      aria-label="Close settings"
+                      className="grid h-6 w-6 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <X size={13} />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Settings body */}
-                <div className="p-3 space-y-1 text-white">
+                <div className="p-3 space-y-1 text-white overflow-y-auto scrollbar-none flex-1">
                   {/* ── Navigation ── */}
                   <SectionLabel>Navigation</SectionLabel>
                   <ToggleRow
@@ -284,18 +296,6 @@ export function NavbarControls({
                     }}
                     icon={<Smartphone size={14} />}
                   />
-                </div>
-
-                {/* Footer */}
-                <div className="site-settings-footer border-t border-white/[0.07] px-5 py-3 flex items-center justify-between">
-                  <p className="text-[11px] text-slate-500">Saved to your browser</p>
-                  <button
-                    onClick={resetSettings}
-                    className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition hover:bg-white/[0.06] text-slate-400"
-                  >
-                    <RotateCcw size={11} />
-                    Reset
-                  </button>
                 </div>
               </motion.div>
             )}
