@@ -360,6 +360,395 @@
     box-shadow: none !important;
     border: none !important;
   }
+
+  /* User dashboard — Material Design 3 (mobile portrait, SaaS only) */
+  .user-dashboard.dashboard-material {
+    --m3-surface: #12101c;
+    --m3-surface-container: #1c1828;
+    --m3-surface-container-high: #262236;
+    --m3-on-surface: #e8e4f0;
+    --m3-on-surface-variant: #9b94ad;
+    --m3-outline: rgba(255, 255, 255, 0.12);
+    --m3-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --m3-elevation-2: 0 2px 6px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.28);
+    --m3-elevation-3: 0 6px 16px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.32);
+    font-family: system-ui, "Roboto", "Segoe UI", sans-serif;
+    background: var(--m3-surface);
+  }
+
+  html[data-mode="light"] .user-dashboard.dashboard-material {
+    --m3-surface: #f8f7fc;
+    --m3-surface-container: #ffffff;
+    --m3-surface-container-high: #eeecf4;
+    --m3-on-surface: #1a1625;
+    --m3-on-surface-variant: #5c5670;
+    --m3-outline: rgba(0, 0, 0, 0.1);
+    --m3-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+    --m3-elevation-2: 0 2px 8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
+    --m3-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .user-dashboard.dashboard-material h1,
+  .user-dashboard.dashboard-material h2,
+  .user-dashboard.dashboard-material h3 {
+    font-size: inherit !important;
+    letter-spacing: inherit !important;
+    line-height: inherit !important;
+  }
+
+  /* M3 top app bar */
+  .dashboard-m3-app-bar {
+    background: var(--m3-surface-container);
+    padding: 0.75rem 1rem 0.625rem;
+    box-shadow: var(--m3-elevation-1);
+    border-bottom: 1px solid var(--m3-outline);
+  }
+
+  .dashboard-m3-app-bar-main {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .dashboard-m3-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    background: var(--m3-surface-container-high);
+    border: 2px solid color-mix(in srgb, var(--shell-accent) 55%, transparent);
+    flex-shrink: 0;
+  }
+
+  .dashboard-m3-overline {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--m3-on-surface-variant);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .dashboard-m3-title {
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--m3-on-surface);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .dashboard-m3-icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    color: var(--m3-on-surface-variant);
+    background: transparent;
+    border: none;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .dashboard-m3-icon-btn:active {
+    background: color-mix(in srgb, var(--m3-on-surface) 8%, transparent);
+  }
+
+  .dashboard-m3-app-bar-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-m3-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: none;
+  }
+
+  .dashboard-m3-chip-info {
+    background: color-mix(in srgb, #3b82f6 18%, transparent);
+    color: #93c5fd;
+  }
+
+  .dashboard-m3-chip-success {
+    background: color-mix(in srgb, #10b981 18%, transparent);
+    color: #6ee7b7;
+  }
+
+  .dashboard-m3-chip-warning {
+    background: color-mix(in srgb, #f59e0b 18%, transparent);
+    color: #fcd34d;
+  }
+
+  .dashboard-m3-meta-text {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--m3-on-surface-variant);
+  }
+
+  /* M3 scrollable tabs with indicator */
+  .user-dashboard.dashboard-material .dashboard-tabs {
+    top: 0;
+    background: var(--m3-surface-container);
+    box-shadow: var(--m3-elevation-1);
+  }
+
+  .user-dashboard.dashboard-material .dashboard-tabs-track {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .dashboard-m3-tab {
+    border-radius: 0 !important;
+    background: transparent !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    border-bottom: 2px solid transparent;
+    min-width: 4.5rem;
+  }
+
+  .dashboard-m3-tab-active {
+    border-radius: 0 !important;
+    background: transparent !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid var(--shell-accent) !important;
+    box-shadow: none !important;
+  }
+
+  .user-dashboard.dashboard-material .dashboard-tab-btn {
+    min-height: 3rem;
+  }
+
+  /* M3 surfaces & cards */
+  .dashboard-m3-content {
+    background: var(--m3-surface);
+  }
+
+  .dashboard-m3-card {
+    background: var(--m3-surface-container) !important;
+    border: 1px solid var(--m3-outline) !important;
+    border-radius: 1rem !important;
+    box-shadow: var(--m3-elevation-1) !important;
+  }
+
+  .dashboard-m3-stats .dashboard-m3-card h4 {
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+  }
+
+  .dashboard-m3-stats .dashboard-m3-card p {
+    font-size: 0.6875rem !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  /* M3 filled search field */
+  .dashboard-m3-search {
+    background: var(--m3-surface-container-high) !important;
+    border: none !important;
+    border-radius: 1.75rem !important;
+    min-height: 3rem;
+    box-shadow: none !important;
+  }
+
+  .dashboard-m3-search:focus {
+    outline: 2px solid color-mix(in srgb, var(--shell-accent) 40%, transparent) !important;
+    outline-offset: 0 !important;
+  }
+
+  /* M3 filter chips (notes toolbar) */
+  .user-dashboard.dashboard-material .dashboard-m3-content button[class*="rounded-xl"][class*="uppercase"] {
+    text-transform: none !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    border-radius: 0.5rem !important;
+    min-height: 2rem;
+  }
+
+  /* M3 list tiles (todos) */
+  .user-dashboard.dashboard-material .dashboard-m3-content [class*="rounded-xl"][class*="bg-white/"][class*="03"] {
+    border-radius: 0.75rem !important;
+    min-height: 3rem;
+  }
+
+  /* Section titles — label large */
+  .user-dashboard.dashboard-material .dashboard-m3-content h2 {
+    font-size: 1.125rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  /* Reader toolbar: horizontal scroll */
+  .user-dashboard .dashboard-reader-toolbar {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .user-dashboard .dashboard-reader-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .user-dashboard .dashboard-reader-actions {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .user-dashboard .dashboard-reader-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .user-dashboard .dashboard-reader-actions button {
+    flex-shrink: 0;
+  }
+
+  .dashboard-modal-root > div:last-child {
+    max-height: calc(100dvh - 5.5rem - env(safe-area-inset-bottom, 0px)) !important;
+    width: 100%;
+    border-radius: 1.75rem 1.75rem 0 0 !important;
+  }
+
+  .user-dashboard.dashboard-material .dashboard-modal-root > div:last-child {
+    background: var(--m3-surface-container) !important;
+  }
+
+  .dashboard-m3-sheet {
+    background: var(--m3-surface-container) !important;
+    border-color: var(--m3-outline) !important;
+    box-shadow: var(--m3-elevation-3) !important;
+  }
+
+  .dashboard-m3-sheet label {
+    text-transform: none !important;
+    letter-spacing: 0.02em !important;
+    font-weight: 500 !important;
+  }
+
+  /* Login page (/login) — Material-style mobile portrait */
+  .login-page-main {
+    align-items: stretch !important;
+  }
+
+  .login-page h1.login-page-title,
+  .login-page .login-page-title {
+    font-size: 1.625rem !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+  }
+
+  .login-page-card {
+    --login-surface: #1a1628;
+    --login-outline: rgba(255, 255, 255, 0.1);
+    background: var(--login-surface) !important;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 4px 16px rgba(0, 0, 0, 0.4) !important;
+    border-color: var(--login-outline) !important;
+  }
+
+  html[data-mode="light"] .login-page-card {
+    --login-surface: #ffffff;
+    --login-outline: rgba(0, 0, 0, 0.08);
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      0 6px 20px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  .login-page-tabs {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 20;
+    background: color-mix(in srgb, var(--shell-header) 92%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
+  .login-tab-btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .login-m3-input {
+    font-size: 1rem !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-radius: 0.75rem !important;
+  }
+
+  html[data-mode="light"] .login-m3-input {
+    background: rgba(0, 0, 0, 0.04) !important;
+    color: #0f172a !important;
+  }
+
+  html[data-mode="light"] .login-m3-input::placeholder {
+    color: #64748b !important;
+  }
+
+  .login-m3-btn-primary {
+    border-radius: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+  }
+
+  .login-m3-btn-outlined {
+    border-radius: 0.75rem !important;
+  }
+
+  .login-guest-btn {
+    width: 100%;
+    max-width: 16rem;
+  }
+
+  .login-page-trust {
+    padding-bottom: 0.5rem;
+  }
+
+  html[data-mode="light"] .login-page-hero p,
+  html[data-mode="light"] .login-page-trust span {
+    color: #64748b !important;
+  }
+
+  html[data-mode="light"] .login-page-card .login-m3-label {
+    color: #475569 !important;
+  }
+
+  .login-page-main .site-footer-compact {
+    padding-top: 1.5rem !important;
+  }
+
+  .login-page-main .site-footer-compact p {
+    font-size: 0.8125rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .login-page-main .site-footer-compact-copy {
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+  }
 }
 
 /* Mobile Landscape Optimizations */

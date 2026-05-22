@@ -3,6 +3,8 @@ import "./mobile-portrait.css";
 import { Inter, Outfit } from "next/font/google";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ThemeInitScript } from "@/components/theme-init-script";
+import { getServerThemeMode } from "@/lib/theme-preference";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -58,10 +60,17 @@ export const metadata: Metadata = {
 import { Providers } from "@/components/providers";
 import { ChatWidget } from "@/components/chat-widget";
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const serverMode = await getServerThemeMode("dark");
+
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${outfit.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${outfit.variable}`}
+    >
       <body className="antialiased font-sans">
+        <ThemeInitScript />
         <Providers>
           {children}
           <ChatWidget />

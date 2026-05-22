@@ -9,6 +9,7 @@ import { NavbarControls } from "@/components/navbar-controls";
 import { SiteSearch } from "@/components/site-search";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { getServerThemeMode } from "@/lib/theme-preference";
 
 import type { SearchItem } from "@/lib/types";
 
@@ -29,13 +30,20 @@ export async function SiteShell({
   theme,
   routeKey = "home",
   mainClassName,
+  hideFooter = false,
+  footerVariant = "default",
 }: {
   children: ReactNode;
   theme?: SiteTheme;
   routeKey?: RouteThemeKey;
   mainClassName?: string;
+  hideFooter?: boolean;
+  footerVariant?: "default" | "compact";
 }) {
   const config = await getSiteConfig();
+  const appearanceMode = await getServerThemeMode(
+    config.appearance === "light" ? "light" : "dark"
+  );
   const resolvedTheme = theme || config.routeThemes[routeKey] || "fiesta";
   const navClass =
     config.navStyle === "minimal"
@@ -49,13 +57,11 @@ export async function SiteShell({
       className={cn(
         "site-bg min-h-screen",
         `theme-${resolvedTheme}`,
-        `mode-${config.appearance}`,
         `cards-${config.cardStyle}`,
         `motion-${config.animationLevel}`,
         `width-${config.containerWidth}`
       )}
       data-theme={resolvedTheme}
-      data-mode={config.appearance}
     >
       <SmoothScroll />
       <header className={cn(
@@ -108,7 +114,7 @@ export async function SiteShell({
             <div className="hidden md:block">
               <SiteSearch />
             </div>
-            <NavbarControls initialMode={config.appearance} showAdminLink={config.showAdminLink} />
+            <NavbarControls initialMode={appearanceMode} showAdminLink={config.showAdminLink} />
           </div>
         </nav>
       </header>
@@ -117,27 +123,50 @@ export async function SiteShell({
 
       {children}
 
-      <footer className={cn("relative mx-auto px-6 pb-20 pt-16 snap-start", maxWidthByConfig[config.containerWidth])}>
-        <div className="gradient-line" />
-        <div className="flex flex-col justify-between gap-8 py-10 text-sm text-slate-300/80 md:flex-row md:items-center">
-          <div className="space-y-2">
-            <p className="font-bold text-white">{config.siteName}</p>
-            <p>{config.footerText}</p>
-          </div>
-          <div className="flex flex-col gap-6 md:items-end">
-            <div className="flex flex-wrap gap-6 font-medium">
-              {config.footerLinks.map((link) => (
-                <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)] transition-colors">
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-            <p className="text-[10px] uppercase tracking-[0.2em] opacity-40">
-              © {new Date().getFullYear()} {config.siteName}. All rights reserved.
+      {!hideFooter && footerVariant === "compact" ? (
+        <footer
+          className={cn(
+            "site-footer-compact relative mx-auto w-full px-4 sm:px-6 pt-8 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-12 snap-start",
+            maxWidthByConfig[config.containerWidth]
+          )}
+        >
+          <div className="gradient-line mb-6" />
+          <div className="text-center space-y-2 max-w-md mx-auto">
+            <p className="text-sm text-slate-300/90 leading-snug">
+              <span className="font-semibold text-white">{config.siteName}</span>
+              <span className="text-slate-500 mx-1.5" aria-hidden>
+                ·
+              </span>
+              <span>{config.footerText}</span>
+            </p>
+            <p className="site-footer-compact-copy text-[11px] text-slate-500">
+              © {new Date().getFullYear()} {config.siteName}
             </p>
           </div>
-        </div>
-      </footer>
+        </footer>
+      ) : !hideFooter ? (
+        <footer className={cn("relative mx-auto px-6 pb-20 pt-16 snap-start", maxWidthByConfig[config.containerWidth])}>
+          <div className="gradient-line" />
+          <div className="flex flex-col justify-between gap-8 py-10 text-sm text-slate-300/80 md:flex-row md:items-center">
+            <div className="space-y-2">
+              <p className="font-bold text-white">{config.siteName}</p>
+              <p>{config.footerText}</p>
+            </div>
+            <div className="flex flex-col gap-6 md:items-end">
+              <div className="flex flex-wrap gap-6 font-medium">
+                {config.footerLinks.map((link) => (
+                  <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)] transition-colors">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+              <p className="text-[10px] uppercase tracking-[0.2em] opacity-40">
+                © {new Date().getFullYear()} {config.siteName}. All rights reserved.
+              </p>
+            </div>
+          </div>
+        </footer>
+      ) : null}
     </main>
     <MobileBottomNav />
     </div>

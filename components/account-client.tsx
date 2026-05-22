@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { skyDB, type QuickNote, type ProjectIdea, type ToDoItem } from "@/lib/idb";
 import { 
   User, 
@@ -18,7 +19,13 @@ import {
   Save,
   Check,
   LogOut,
-  Loader2
+  Loader2,
+  MoreVertical,
+  SlidersHorizontal,
+  LayoutGrid,
+  List,
+  Search,
+  ArrowUpDown
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn, money } from "@/lib/utils";
@@ -43,6 +50,8 @@ const getCoverStyle = (coverImg?: string) => {
   if (coverImg === "gradient-cyberpunk") return { background: "linear-gradient(135deg, #701a75 0%, #4c0519 50%, #1c1917 100%)" };
   return { backgroundImage: `url(${coverImg})`, backgroundSize: "cover", backgroundPosition: "center" };
 };
+
+const MOBILE_PORTRAIT_MQ = "(max-width: 768px) and (orientation: portrait)";
 
 const THEME_CLASSES = {
   obsidian: {
@@ -166,7 +175,13 @@ function parseMarkdownWithIds(text: string): string {
   return html;
 }
 
-export function AccountClient() {
+export function AccountClient({ footerData }: { 
+  footerData?: { 
+    siteName: string; 
+    footerText: string; 
+    footerLinks: { label: string; href: string }[] 
+  } 
+} = {}) {
   const [data, setData] = useState<any>({
     notes: [],
     todos: [],
@@ -176,10 +191,25 @@ export function AccountClient() {
   });
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"overview" | "notes" | "todos" | "cart" | "saved-products" | "saved-articles">("overview");
+
+  // Notes UI State
+  const [isNotesSidebarOpen, setIsNotesSidebarOpen] = useState(false);
+  const [notesSearch, setNotesSearch] = useState("");
+  const [notesSort, setNotesSort] = useState<"newest" | "oldest" | "a-z">("newest");
+  const [notesView, setNotesView] = useState<"grid" | "list">("grid");
   
   const { data: session } = useSession();
   const router = useRouter();
   const [localUser, setLocalUser] = useState<{ username: string; name: string } | null>(null);
+  const [layoutStyle, setLayoutStyle] = useState<"saas" | "classic">("saas");
+  const [isMobilePortrait, setIsMobilePortrait] = useState(false);
+
+  const toggleLayout = () => {
+    if (typeof window !== "undefined" && window.matchMedia(MOBILE_PORTRAIT_MQ).matches) return;
+    const next = layoutStyle === "saas" ? "classic" : "saas";
+    setLayoutStyle(next);
+    localStorage.setItem("sky_dashboard_layout", next);
+  };
 
   // Selected note for immersive reading
   const [selectedNote, setSelectedNote] = useState<QuickNote | null>(null);
@@ -220,6 +250,43 @@ export function AccountClient() {
 
     return headers;
   };
+
+  const filteredAndSortedNotes = useMemo(() => {
+    let result = [...data.notes];
+
+    // Filter
+    if (notesSearch.trim() !== "") {
+      const q = notesSearch.toLowerCase();
+      result = result.filter(n => {
+        const title = (n.title || getNoteTitle(n.content)).toLowerCase();
+        const content = n.content.toLowerCase();
+        return title.includes(q) || content.includes(q);
+      });
+    }
+
+    // Sort
+    result.sort((a, b) => {
+      if (notesSort === "newest") return b.timestamp - a.timestamp;
+      if (notesSort === "oldest") return a.timestamp - b.timestamp;
+      if (notesSort === "a-z") {
+        const titleA = (a.title || getNoteTitle(a.content)).toLowerCase();
+        const titleB = (b.title || getNoteTitle(b.content)).toLowerCase();
+        return titleA.localeCompare(titleB);
+      }
+      return 0;
+    });
+
+    return result;
+  }, [data.notes, notesSearch, notesSort]);
+
+  const dashboardTabs = useMemo(() => [
+    { id: "overview" as const, label: "Overview", shortLabel: "Overview" },
+    { id: "notes" as const, label: `Notes (${data.notes.length})`, shortLabel: `Notes (${data.notes.length})` },
+    { id: "todos" as const, label: `Focus List (${data.todos.length})`, shortLabel: "Tasks" },
+    { id: "cart" as const, label: `Cart (${data.cart.length})`, shortLabel: "Cart", icon: ShoppingCart },
+    { id: "saved-products" as const, label: `Liked Products (${data.favorites.length})`, shortLabel: "Liked", icon: Heart },
+    { id: "saved-articles" as const, label: `Bookmarks (${data.savedPosts.length})`, shortLabel: "Saved", icon: Bookmark },
+  ], [data.notes.length, data.todos.length, data.cart.length, data.favorites.length, data.savedPosts.length]);
 
   // Edit States
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -270,6 +337,23 @@ export function AccountClient() {
       }
     }
 
+    const storedLayout = localStorage.getItem("sky_dashboard_layout");
+    const portrait = window.matchMedia(MOBILE_PORTRAIT_MQ).matches;
+    if (portrait) {
+      setLayoutStyle("saas");
+    } else if (storedLayout === "saas" || storedLayout === "classic") {
+      setLayoutStyle(storedLayout);
+    }
+
+    const portraitMq = window.matchMedia(MOBILE_PORTRAIT_MQ);
+    const onPortraitChange = () => {
+      const matches = portraitMq.matches;
+      setIsMobilePortrait(matches);
+      if (matches) setLayoutStyle("saas");
+    };
+    onPortraitChange();
+    portraitMq.addEventListener("change", onPortraitChange);
+
     const handleDBUpdate = (e: Event) => {
       loadLocalData();
     };
@@ -277,10 +361,26 @@ export function AccountClient() {
     window.addEventListener("sky-db-update", handleDBUpdate);
     const interval = setInterval(loadLocalData, 2000);
     return () => {
+      portraitMq.removeEventListener("change", onPortraitChange);
       window.removeEventListener("sky-db-update", handleDBUpdate);
       clearInterval(interval);
     };
   }, []);
+
+  useEffect(() => {
+    const lockScroll = () => {
+      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+      const useSaasLayout = isMobilePortrait || layoutStyle === "saas";
+      document.body.style.overflow =
+        useSaasLayout && isDesktop ? "hidden" : "auto";
+    };
+    lockScroll();
+    window.addEventListener("resize", lockScroll);
+    return () => {
+      window.removeEventListener("resize", lockScroll);
+      document.body.style.overflow = "auto";
+    };
+  }, [layoutStyle, isMobilePortrait]);
 
   useEffect(() => {
     if (session?.user?.email) {
@@ -470,68 +570,185 @@ export function AccountClient() {
     );
   }
 
-  return (
-    <div className="space-y-12">
-      {/* Local Profile Header */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col md:flex-row items-center gap-8 p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl"
-      >
-        <div className="relative">
-          <div className="h-32 w-32 rounded-full bg-slate-800 grid place-items-center border-4 border-[color:var(--shell-accent)] shadow-glow overflow-hidden">
-            <User size={64} className="text-slate-500" />
-          </div>
-        </div>
-        
-        <div className="flex-1 text-center md:text-left space-y-2">
-          <h1 className="text-4xl font-black text-white tracking-tight">
-            {getDisplayName()} <span className="text-[color:var(--shell-accent)]">Dashboard</span>
-          </h1>
-          <p className="text-slate-300 font-medium max-w-md text-pretty">
-            {session ? (
-              <>Welcome back! You are logged in via secure cloud authentication. All administrative dashboard and profile features are available.</>
-            ) : localUser ? (
-              <>Welcome back, {localUser.name}! You are using a local account. All your workspace data is stored securely in your browser's IndexedDB.</>
-            ) : (
-              <>Welcome back! You are in local mode. All your workspace data is stored securely in your browser's IndexedDB.</>
-            )}
-          </p>
-          <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
-            <div className={cn(
-              "flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest border",
-              session 
-                ? "bg-blue-500/10 text-blue-400 border-blue-500/20" 
-                : localUser 
-                  ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                  : "bg-amber-500/10 text-amber-500 border-amber-500/20"
-            )}>
-              <div className={cn(
-                "h-1.5 w-1.5 rounded-full animate-pulse",
-                session ? "bg-blue-500" : localUser ? "bg-emerald-500" : "bg-amber-500"
-              )} />
-              {session ? "Cloud Connected" : localUser ? "Local Account Active" : "Guest Mode Active"}
+  /** Mobile portrait always uses SaaS layout; classic is desktop-only. */
+  const layout = isMobilePortrait ? "saas" : layoutStyle;
+
+  const renderProfileCard = () => {
+    if (isMobilePortrait) {
+      const statusLabel = session
+        ? "Cloud"
+        : localUser
+          ? "Local"
+          : "Guest";
+      const statusClass = session
+        ? "dashboard-m3-chip-info"
+        : localUser
+          ? "dashboard-m3-chip-success"
+          : "dashboard-m3-chip-warning";
+
+      return (
+        <header className="dashboard-m3-app-bar">
+          <div className="dashboard-m3-app-bar-main">
+            <div className="dashboard-m3-avatar" aria-hidden>
+              <User className="h-7 w-7 text-slate-300" strokeWidth={1.75} />
             </div>
-            
+            <div className="dashboard-m3-headline min-w-0 flex-1">
+              <p className="dashboard-m3-overline">My workspace</p>
+              <h1 className="dashboard-m3-title truncate">{getDisplayName()}</h1>
+            </div>
             <button
+              type="button"
               onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all duration-300 text-[10px] font-bold uppercase tracking-widest shadow-soft hover:shadow-glow"
+              className="dashboard-m3-icon-btn"
+              aria-label={session ? "Sign out" : localUser ? "Log out" : "Exit guest mode"}
             >
-              <LogOut size={12} />
-              {session ? "Sign Out" : localUser ? "Log Out" : "Exit Guest Mode"}
+              <LogOut size={20} />
             </button>
           </div>
-        </div>
-      </motion.div>
+          <div className="dashboard-m3-app-bar-meta">
+            <span className={cn("dashboard-m3-chip", statusClass)}>{statusLabel}</span>
+            <span className="dashboard-m3-meta-text">
+              {data.notes.length} notes · {data.todos.length} tasks
+            </span>
+          </div>
+        </header>
+      );
+    }
 
-      <AnimatePresence mode="wait">
-        {selectedNote ? (
+    return (
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className={cn(
+        "rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 dashboard-profile-card",
+        layout === "saas" 
+          ? "flex flex-col items-center gap-4 p-4 sm:gap-6 sm:p-6 lg:p-8 text-center shadow-2xl max-lg:flex-row max-lg:items-center max-lg:text-left max-lg:gap-4" 
+          : "flex flex-col md:flex-row items-center gap-6 p-5 sm:gap-8 sm:p-8"
+      )}
+    >
+      <div className="relative shrink-0">
+        <div className={cn(
+          "rounded-full bg-slate-800 grid place-items-center border-4 border-[color:var(--shell-accent)] shadow-glow overflow-hidden",
+          layout === "saas" ? "h-16 w-16 sm:h-24 sm:w-24 lg:h-32 lg:w-32" : "h-24 w-24 sm:h-32 sm:w-32"
+        )}>
+          <User className="text-slate-500 h-8 w-8 sm:h-12 sm:w-12 lg:h-16 lg:w-16" strokeWidth={1.5} />
+        </div>
+      </div>
+      
+      <div className={cn(
+        "space-y-2 sm:space-y-3 min-w-0 flex-1",
+        layout === "saas" ? "w-full text-center max-lg:text-left" : "flex-1 text-center md:text-left"
+      )}>
+        <h1 className={cn(
+          "font-black text-white tracking-tight transition-all",
+          layout === "saas" ? "text-xl sm:text-2xl leading-tight" : "text-2xl sm:text-4xl"
+        )}>
+          {getDisplayName()}{" "}
+          <span className={cn("text-[color:var(--shell-accent)] transition-all", layout === "saas" ? "text-base sm:text-lg" : "")}>Dashboard</span>
+        </h1>
+        <p className={cn(
+          "text-slate-400 font-medium text-pretty transition-all",
+          layout === "saas" ? "text-[11px] sm:text-xs leading-relaxed max-lg:line-clamp-2" : "text-sm max-w-md"
+        )}>
+          {session ? (
+            <>Welcome back! You are logged in via secure cloud authentication. {layout === 'classic' && "All administrative dashboard and profile features are available."}</>
+          ) : localUser ? (
+            <>Welcome back, {localUser.name}! You are using a local account. {layout === 'classic' && "All your workspace data is stored securely in your browser."}</>
+          ) : (
+            <>Welcome back! You are in local mode. {layout === 'classic' && "All your workspace data is stored securely in your browser."}</>
+          )}
+        </p>
+        
+        <div className={cn(
+          "flex pt-2 sm:pt-4",
+          layout === "saas"
+            ? "flex-col gap-2 sm:gap-3 max-lg:flex-row max-lg:flex-wrap max-lg:justify-start"
+            : "flex-wrap justify-center md:justify-start gap-3 sm:gap-4"
+        )}>
+          <div className={cn(
+            "flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-widest border",
+            layout === "saas" ? "justify-center max-lg:justify-start max-lg:w-auto" : "",
+            session 
+              ? "bg-blue-500/10 text-blue-400 border-blue-500/20" 
+              : localUser 
+                ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                : "bg-amber-500/10 text-amber-500 border-amber-500/20"
+          )}>
+            <div className={cn(
+              "h-1.5 w-1.5 rounded-full animate-pulse",
+              session ? "bg-blue-500" : localUser ? "bg-emerald-500" : "bg-amber-500"
+            )} />
+            {session ? "Cloud Connected" : localUser ? (layout === "saas" ? "Local Account" : "Local Account Active") : (layout === "saas" ? "Guest Mode" : "Guest Mode Active")}
+          </div>
+          
+          <button
+            onClick={handleLogout}
+            className={cn(
+              "flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all duration-300 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest shadow-soft hover:shadow-glow",
+              layout === "saas" ? "justify-center max-lg:justify-start max-lg:w-auto" : ""
+            )}
+          >
+            <LogOut size={12} />
+            {session ? "Sign Out" : localUser ? "Log Out" : "Exit Guest Mode"}
+          </button>
+
+          <button
+            onClick={toggleLayout}
+            className={cn(
+              "hidden lg:flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 hover:bg-white/10 text-slate-300 hover:text-white transition-all duration-300 text-[10px] font-bold uppercase tracking-widest shadow-soft"
+            )}
+          >
+            {layout === "saas" ? "Switch to Classic View" : "Switch to SaaS View"}
+          </button>
+        </div>
+      </div>
+    </motion.div>
+    );
+  };
+
+  return (
+    <div className={cn(
+      "user-dashboard w-full transition-all duration-500",
+      isMobilePortrait && "dashboard-material",
+      layout === "saas" 
+        ? "flex flex-col lg:flex-row lg:h-[calc(100dvh-4.5rem)] lg:overflow-hidden max-lg:min-h-0 max-lg:pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]" 
+        : "space-y-8 sm:space-y-12 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12 max-lg:pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]"
+    )}>
+      {/* Sidebar Profile OR Top Header */}
+      <div className={cn(
+        "shrink-0",
+        layout === "saas" 
+          ? "w-full lg:w-[320px] xl:w-[360px] lg:border-r lg:border-white/10 lg:bg-white/[0.02] lg:h-full lg:overflow-y-auto custom-scrollbar max-lg:border-b max-lg:border-white/10" 
+          : "w-full"
+      )}>
+        <div className={cn(
+          layout === "saas" 
+            ? "p-0 sm:p-4 lg:p-8 flex flex-col gap-0 sm:gap-4 lg:gap-6" 
+            : ""
+        )}>
+          {renderProfileCard()}
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <div className={cn(
+        "flex-1 flex flex-col min-w-0",
+        layout === "saas" 
+          ? "lg:h-full lg:relative lg:overflow-hidden max-lg:min-h-0" 
+          : "space-y-6 sm:space-y-8"
+      )}>
+        <div className={cn(
+          "flex-1 flex flex-col min-h-0",
+          layout === "saas" ? "space-y-0 w-full lg:h-full" : "space-y-6 sm:space-y-8"
+        )}>
+        <AnimatePresence mode="wait">
+          {selectedNote ? (
           <motion.div 
               key="reader-view"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className={cn("p-8 rounded-[2.5rem] border backdrop-blur-2xl space-y-6 relative overflow-hidden transition-all duration-300", currentTheme.panel)}
+              className={cn("p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[2.5rem] border backdrop-blur-2xl space-y-4 sm:space-y-6 relative overflow-hidden transition-all duration-300 mx-3 sm:mx-4 lg:mx-0 mt-3 sm:mt-4 lg:mt-0", currentTheme.panel)}
             >
               {/* Dynamic Theme Styles Injection */}
               <style jsx global>{`
@@ -593,7 +810,7 @@ export function AccountClient() {
                 {(editingId === selectedNote.id ? editCoverImg : selectedNote.coverImg) && (
                   <div 
                     style={getCoverStyle(editingId === selectedNote.id ? editCoverImg : selectedNote.coverImg)} 
-                    className="h-56 md:h-72 w-full rounded-[2.5rem] border border-white/10 shadow-inner relative overflow-hidden transition-all duration-300"
+                    className="h-36 sm:h-48 md:h-72 w-full rounded-2xl sm:rounded-[2.5rem] border border-white/10 shadow-inner relative overflow-hidden transition-all duration-300"
                   />
                 )}
 
@@ -613,7 +830,7 @@ export function AccountClient() {
                       />
                     </div>
                   ) : (
-                    <h1 className={cn("text-3xl md:text-5xl tracking-tight leading-none pt-2 transition-all duration-300", currentTheme.title)}>
+                    <h1 className={cn("text-2xl sm:text-3xl md:text-5xl tracking-tight leading-tight sm:leading-none pt-2 transition-all duration-300", currentTheme.title)}>
                       {selectedNote.title || getNoteTitle(selectedNote.content)}
                     </h1>
                   )}
@@ -623,17 +840,18 @@ export function AccountClient() {
                 <div className={cn("flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b", 
                   readerTheme === 'parchment' ? "border-[#dcd6cd]" : "border-white/10"
                 )}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="dashboard-reader-toolbar flex flex-wrap items-center gap-2 sm:gap-3">
                     <button 
                       onClick={() => {
                         setSelectedNote(null);
                         setEditingId(null);
                       }}
-                      className={cn("flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 w-fit border", 
+                      className={cn("flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 w-fit border shrink-0", 
                         currentTheme.btnSecondary
                       )}
                     >
-                      ← Back to Dashboard
+                      <span className="sm:hidden">← Back</span>
+                      <span className="hidden sm:inline">← Back to Dashboard</span>
                     </button>
 
                     {/* Sleek Theme Selector Segment */}
@@ -673,7 +891,7 @@ export function AccountClient() {
                     </div>
                   </div>
                   
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="dashboard-reader-actions flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -875,36 +1093,53 @@ ${rawNote}
           </div>
         </motion.div>
       ) : (
-          <>
-            {/* Tabs */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10 w-fit mx-auto md:mx-0">
-              {[
-                { id: "overview", label: "Overview" },
-                { id: "notes", label: `Notes (${data.notes.length})` },
-                { id: "todos", label: `Focus List (${data.todos.length})` },
-                { id: "cart", label: `Cart (${data.cart.length})`, icon: ShoppingCart },
-                { id: "saved-products", label: `Liked Products (${data.favorites.length})`, icon: Heart },
-                { id: "saved-articles", label: `Bookmarks (${data.savedPosts.length})`, icon: Bookmark },
-              ].map((tab) => {
-                const IconComponent = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id as any)}
-                    className={cn(
-                      "flex items-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-300",
-                      activeTab === tab.id 
-                        ? "bg-white text-black shadow-glow" 
-                        : "text-slate-400 hover:text-white hover:bg-white/[0.02]"
-                    )}
-                  >
-                    {IconComponent && <IconComponent size={12} className={cn(tab.id === 'saved-products' && activeTab !== tab.id ? "text-rose-500" : tab.id === 'saved-articles' && activeTab !== tab.id ? "text-amber-500" : "")} />}
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
+          <div className={cn("flex-1 flex flex-col", layout === "saas" ? "h-full" : "space-y-8")}>
+            {/* Tabs Header Wrapper */}
+            <div className={cn(
+              "dashboard-tabs z-30 transition-all shrink-0 sticky top-0",
+              layout === "saas" 
+                ? "py-0 sm:py-3 bg-transparent sm:bg-white/[0.02] sm:backdrop-blur-3xl border-b border-white/10 sm:border-white/5 px-0 sm:px-4 mx-0 sm:mx-4 lg:mx-10 xl:mx-12 mt-0 sm:mt-4 lg:mt-10 xl:mt-12 max-w-7xl lg:rounded-2xl lg:border" 
+                : "mb-6 sm:mb-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-2xl py-3 px-3 sm:py-4 sm:px-4"
+            )}>
+              <div className={cn(
+                "dashboard-tabs-track flex items-stretch gap-0 sm:gap-1 md:gap-2 p-0 sm:p-1.5 transition-all relative overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                layout === "saas"
+                  ? "w-full sm:bg-white/[0.02] sm:border sm:border-white/5 sm:rounded-xl md:rounded-2xl sm:shadow-2xl"
+                  : "w-full sm:w-fit mx-auto md:mx-0 rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 backdrop-blur-2xl"
+              )}>
+                {dashboardTabs.map((tab) => {
+                  const IconComponent = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={cn(
+                        "dashboard-tab-btn flex items-center justify-center gap-1.5 px-3 py-3 sm:px-3 sm:py-2 md:px-5 md:py-2.5 text-xs sm:text-[10px] md:text-xs font-medium sm:font-black sm:uppercase sm:tracking-wider transition-all duration-200 relative group shrink-0 snap-start min-h-[3rem] sm:min-h-0 sm:rounded-lg md:rounded-xl",
+                        isMobilePortrait
+                          ? activeTab === tab.id
+                            ? "dashboard-m3-tab-active text-[color:var(--shell-accent)]"
+                            : "dashboard-m3-tab text-slate-400"
+                          : activeTab === tab.id 
+                            ? "bg-white text-black shadow-glow" 
+                            : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                      )}
+                    >
+                      {IconComponent && <IconComponent size={14} className={cn(
+                        tab.id === 'saved-products' && activeTab !== tab.id ? "text-rose-500" : tab.id === 'saved-articles' && activeTab !== tab.id ? "text-amber-500" : ""
+                      )} />}
+                      <span className="truncate md:hidden">{tab.shortLabel}</span>
+                      <span className="truncate hidden md:inline">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
+            <div className={cn(
+              "dashboard-m3-content flex-1 flex flex-col min-h-0",
+              layout === "saas" && "overflow-y-auto custom-scrollbar px-4 py-4 sm:px-6 sm:py-6 lg:p-10 xl:p-12 max-w-7xl w-full space-y-5 sm:space-y-8",
+              layout === "saas" && "lg:pb-12"
+            )}>
             <AnimatePresence mode="wait">
               {activeTab === "overview" && (
                 <motion.div 
@@ -912,53 +1147,53 @@ ${rawNote}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
-                  className="space-y-12"
+                  className="space-y-6 flex-1 flex flex-col"
                 >
-                  {/* Quick Actions */}
-                  <div className="space-y-4">
+                  {/* Quick Actions — desktop; mobile uses FAB */}
+                  <div className={cn("space-y-3", isMobilePortrait && "hidden")}>
                     <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 ml-1">Quick Creation</h3>
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                      <button onClick={addNewNote} className="flex flex-col items-center justify-center gap-3 p-5 rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all group">
-                        <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 group-hover:scale-110 transition-transform"><Plus size={18} /></div>
-                        <span className="text-[11px] font-bold text-slate-300">New Note</span>
+                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                      <button onClick={addNewNote} className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all group">
+                        <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 group-hover:scale-110 transition-transform"><Plus size={16} /></div>
+                        <span className="text-[10px] font-bold text-slate-300">New Note</span>
                       </button>
-                      <button onClick={addNewTodo} className="flex flex-col items-center justify-center gap-3 p-5 rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all group">
-                        <div className="p-3 rounded-2xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform"><Check size={18} /></div>
-                        <span className="text-[11px] font-bold text-slate-300">New Task</span>
+                      <button onClick={addNewTodo} className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all group">
+                        <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform"><Check size={16} /></div>
+                        <span className="text-[10px] font-bold text-slate-300">New Task</span>
                       </button>
                     </div>
                   </div>
 
                   {/* Main Content Grid */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     
                     {/* Recent Notes */}
-                    <div className="lg:col-span-2 space-y-6">
+                    <div className="lg:col-span-2 space-y-3">
                       <div className="flex items-center justify-between px-2">
-                        <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
-                          <StickyNote size={24} className="text-emerald-400" /> Recent Notes
+                        <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                          <StickyNote size={20} className="text-emerald-400" /> Recent Notes
                         </h2>
                         <button onClick={() => setActiveTab("notes")} className="text-[10px] font-bold uppercase tracking-widest text-[color:var(--shell-accent)] hover:underline">View All</button>
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {data.notes.slice(0, 3).map((note: QuickNote) => (
-                          <div key={note.id} className="group rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all overflow-hidden flex flex-col justify-between">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {data.notes.slice(0, 2).map((note: QuickNote) => (
+                          <div key={note.id} className={cn("group rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all overflow-hidden flex flex-col justify-between", isMobilePortrait && "dashboard-m3-card")}>
                             {note.coverImg && (
-                              <div style={getCoverStyle(note.coverImg)} className="h-16 w-full border-b border-white/5" />
+                              <div style={getCoverStyle(note.coverImg)} className="h-12 w-full border-b border-white/5" />
                             )}
-                            <div className="p-6 flex flex-col justify-between flex-1 gap-4">
-                              <div className="space-y-2">
+                            <div className="p-4 flex flex-col justify-between flex-1 gap-3">
+                              <div className="space-y-1.5">
                                 <h4 className="text-sm font-black text-white group-hover:text-[color:var(--shell-accent)] transition-colors leading-tight">
                                   {note.title || getNoteTitle(note.content)}
                                 </h4>
                                 <p className="text-slate-400 text-xs line-clamp-1">
                                   {getNotePreview(note.content)}
                                 </p>
-                                <div className="flex items-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest pt-1">
-                                  <Clock size={12} /> {new Date(note.timestamp).toLocaleString()}
+                                <div className="flex items-center gap-1.5 text-[9px] text-slate-500 font-bold uppercase tracking-widest pt-1">
+                                  <Clock size={10} /> {new Date(note.timestamp).toLocaleString()}
                                 </div>
                               </div>
-                              <div className="flex items-center justify-between border-t border-white/5 pt-3">
+                              <div className="flex items-center justify-between border-t border-white/5 pt-2.5">
                                 <button 
                                   onClick={() => setSelectedNote(note)}
                                   className="px-3.5 py-1.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all text-[10px] font-black uppercase tracking-widest"
@@ -975,23 +1210,23 @@ ${rawNote}
                     </div>
 
                     {/* Todo Mini List */}
-                    <div className="space-y-6">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between px-2">
-                        <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
-                          <CheckCircle2 size={24} className="text-blue-400" /> Focus List
+                        <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                          <CheckCircle2 size={20} className="text-blue-400" /> Focus List
                         </h2>
                       </div>
-                      <div className="space-y-3 p-6 rounded-[2.5rem] bg-white/5 border border-white/10">
+                      <div className={cn("space-y-2 p-4 rounded-3xl bg-white/5 border border-white/10", isMobilePortrait && "dashboard-m3-card rounded-2xl")}>
                         {data.todos.map((todo: ToDoItem) => (
-                          <div key={todo.id} className="flex items-center gap-4 p-3 rounded-2xl bg-white/[0.03] hover:bg-white/5 transition-colors group">
+                          <div key={todo.id} className="flex items-center gap-3 p-2 rounded-xl bg-white/[0.03] hover:bg-white/5 transition-colors group">
                             <button onClick={() => handleToggleTodo(todo)} className={cn("shrink-0 transition-colors", todo.completed ? "text-emerald-500" : "text-slate-600 hover:text-slate-400")}>
-                              {todo.completed ? <CheckCircle2 size={20} /> : <Circle size={20} />}
+                              {todo.completed ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                             </button>
-                            <span className={cn("flex-1 text-sm font-medium transition-all", todo.completed ? "text-slate-600 line-through" : "text-slate-200")}>{todo.text}</span>
-                            <button onClick={() => handleDelete("todos", todo.id)} className="opacity-0 group-hover:opacity-100 p-1 text-slate-600 hover:text-red-400 transition-all"><X size={14} /></button>
+                            <span className={cn("flex-1 text-xs font-medium transition-all", todo.completed ? "text-slate-600 line-through" : "text-slate-200")}>{todo.text}</span>
+                            <button onClick={() => handleDelete("todos", todo.id)} className="opacity-0 group-hover:opacity-100 p-1 text-slate-600 hover:text-red-400 transition-all"><X size={12} /></button>
                           </div>
                         ))}
-                        <button onClick={addNewTodo} className="w-full py-3 mt-4 rounded-2xl border border-dashed border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-white hover:border-white/20 transition-all">
+                        <button onClick={addNewTodo} className="w-full py-2.5 mt-2 rounded-xl border border-dashed border-white/10 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-white hover:border-white/20 transition-all">
                           + Add Task
                         </button>
                       </div>
@@ -1000,81 +1235,186 @@ ${rawNote}
                   </div>
 
                   {/* Stats */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-60 hover:opacity-100 transition-opacity pt-6">
-                     <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
-                       <div className="space-y-1">
-                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Marketplace</p>
-                         <h4 className="text-xl font-bold text-white">{data.cart.length} Items in Cart</h4>
+                  <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 opacity-60 hover:opacity-100 transition-opacity pt-2", isMobilePortrait && "dashboard-m3-stats")}>
+                     <div className={cn("p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between", isMobilePortrait && "dashboard-m3-card")}>
+                       <div className="space-y-0.5">
+                         <p className="text-[9px] font-black uppercase tracking-widest text-slate-500">Marketplace</p>
+                         <h4 className="text-lg font-bold text-white">{data.cart.length} Items in Cart</h4>
                        </div>
-                       <ShoppingCart size={24} className="text-[color:var(--shell-accent)]" />
+                       <ShoppingCart size={20} className="text-[color:var(--shell-accent)]" />
                      </div>
-                     <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
-                       <div className="space-y-1">
-                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Favorites</p>
-                         <h4 className="text-xl font-bold text-white">{data.favorites.length} Liked Items</h4>
+                     <div className={cn("p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between", isMobilePortrait && "dashboard-m3-card")}>
+                       <div className="space-y-0.5">
+                         <p className="text-[9px] font-black uppercase tracking-widest text-slate-500">Favorites</p>
+                         <h4 className="text-lg font-bold text-white">{data.favorites.length} Liked Items</h4>
                        </div>
-                       <Heart size={24} className="text-rose-500" />
+                       <Heart size={20} className="text-rose-500" />
                      </div>
-                     <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
-                       <div className="space-y-1">
-                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Reading List</p>
-                         <h4 className="text-xl font-bold text-white">{data.savedPosts.length} Saved Posts</h4>
+                     <div className={cn("p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between", isMobilePortrait && "dashboard-m3-card")}>
+                       <div className="space-y-0.5">
+                         <p className="text-[9px] font-black uppercase tracking-widest text-slate-500">Reading List</p>
+                         <h4 className="text-lg font-bold text-white">{data.savedPosts.length} Saved Posts</h4>
                        </div>
-                       <Bookmark size={24} className="text-amber-500" />
+                       <Bookmark size={20} className="text-amber-500" />
                      </div>
+                  </div>
+
+                  {/* Compact Overview Footer */}
+                  <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-4 mt-auto border-t border-white/5 text-[9px] uppercase tracking-widest font-black text-slate-600">
+                    <span>© {new Date().getFullYear()} Sky Portfolio. All rights reserved.</span>
+                    <div className="flex items-center gap-6">
+                      <Link href="/" className="hover:text-white transition-colors">Home</Link>
+                      <Link href="/projects" className="hover:text-white transition-colors">Projects</Link>
+                      <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+                    </div>
                   </div>
                 </motion.div>
               )}
 
               {/* Notes Full View */}
               {activeTab === "notes" && (
-                <motion.div key="notes" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                   {data.notes.map((note: QuickNote) => (
-                      <div 
-                        key={note.id} 
-                        onClick={() => setSelectedNote(note)}
-                        className="rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all overflow-hidden flex flex-col justify-between min-h-[220px] cursor-pointer group"
-                      >
-                         {note.coverImg && (
-                           <div style={getCoverStyle(note.coverImg)} className="h-24 w-full border-b border-white/5" />
+                <motion.div key="notes" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 sm:space-y-6">
+                   <div className="flex flex-col gap-3 sm:gap-4 relative z-10">
+                     <div className="flex items-center justify-between gap-3">
+                       <h2 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2 min-w-0">
+                         <StickyNote size={18} className="text-emerald-400 shrink-0" />
+                         <span className="truncate">All Notes</span>
+                       </h2>
+                       <button 
+                         onClick={() => setIsNotesSidebarOpen(!isNotesSidebarOpen)}
+                         className={cn(
+                           "lg:hidden p-2.5 rounded-xl transition-all border shrink-0",
+                           isNotesSidebarOpen ? "bg-white/10 border-white/20 text-white" : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 text-slate-300"
                          )}
-                         <div className="p-6 space-y-3 w-full flex-1">
-                           <div className="flex items-center justify-between">
-                             <div className="flex items-center gap-2 text-emerald-400">
-                               <StickyNote size={18} />
-                               <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Document</span>
+                         aria-label="Notes display options"
+                       >
+                         <SlidersHorizontal size={16} />
+                       </button>
+                     </div>
+                     <div className="flex items-center gap-2 sm:gap-3">
+                       <div className="relative flex-1 min-w-0">
+                         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                         <input 
+                           type="text" 
+                           placeholder="Search notes..." 
+                           value={notesSearch}
+                           onChange={(e) => setNotesSearch(e.target.value)}
+                           className={cn("w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all", isMobilePortrait && "dashboard-m3-search")}
+                         />
+                       </div>
+                       <button 
+                         onClick={() => setIsNotesSidebarOpen(!isNotesSidebarOpen)}
+                         className={cn(
+                           "hidden lg:flex p-2.5 rounded-xl transition-all border shrink-0",
+                           isNotesSidebarOpen ? "bg-white/10 border-white/20 text-white" : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 text-slate-300"
+                         )}
+                         aria-label="Notes display options"
+                       >
+                         <MoreVertical size={16} />
+                       </button>
+                     </div>
+                     {/* Mobile quick controls */}
+                     <div className="flex lg:hidden items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                       <div className="flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-white/5 shrink-0">
+                         <button
+                           onClick={() => setNotesView("grid")}
+                           className={cn("p-2 rounded-lg transition-all", notesView === "grid" ? "bg-white/15 text-white" : "text-slate-500")}
+                           aria-label="Grid view"
+                         >
+                           <LayoutGrid size={16} />
+                         </button>
+                         <button
+                           onClick={() => setNotesView("list")}
+                           className={cn("p-2 rounded-lg transition-all", notesView === "list" ? "bg-white/15 text-white" : "text-slate-500")}
+                           aria-label="List view"
+                         >
+                           <List size={16} />
+                         </button>
+                       </div>
+                       {(["newest", "oldest", "a-z"] as const).map((sort) => (
+                         <button
+                           key={sort}
+                           onClick={() => setNotesSort(sort)}
+                           className={cn(
+                             "shrink-0 px-3 py-2 rounded-xl text-[9px] font-black uppercase tracking-wider border transition-all",
+                             notesSort === sort
+                               ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
+                               : "bg-white/5 border-white/10 text-slate-500"
+                           )}
+                         >
+                           {sort === "newest" ? "Newest" : sort === "oldest" ? "Oldest" : "A–Z"}
+                         </button>
+                       ))}
+                     </div>
+                   </div>
+                   
+                   <div className={notesView === "grid" ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" : "flex flex-col gap-4"}>
+                     <button onClick={addNewNote} className={cn("p-5 sm:p-6 rounded-2xl sm:rounded-3xl border-2 border-dashed border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all group grid place-items-center", notesView === "grid" ? "min-h-[160px] sm:min-h-[220px]" : "min-h-[88px] sm:min-h-[100px]")}>
+                        <div className={cn("flex items-center text-slate-500 group-hover:text-white transition-colors", notesView === "grid" ? "flex-col gap-3" : "flex-row gap-4")}>
+                           <Plus size={notesView === "grid" ? 32 : 24} />
+                           <span className="text-[10px] font-black uppercase tracking-widest">Add New Note</span>
+                        </div>
+                     </button>
+                     {filteredAndSortedNotes.map((note: QuickNote) => (
+                        <div 
+                          key={note.id} 
+                          onClick={() => setSelectedNote(note)}
+                          className={cn("rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 sm:hover:scale-[1.02] active:scale-[0.98] transition-all overflow-hidden flex cursor-pointer group", notesView === "grid" ? "flex-col justify-between min-h-[160px] sm:min-h-[220px]" : "flex-row items-center min-h-[88px] sm:h-[100px]")}
+                        >
+                           {note.coverImg && (
+                             <div style={getCoverStyle(note.coverImg)} className={cn("border-white/5", notesView === "grid" ? "h-24 w-full border-b" : "h-full w-24 border-r shrink-0")} />
+                           )}
+                           <div className={cn("p-6 flex-1 w-full flex justify-between", notesView === "grid" ? "flex-col space-y-3" : "flex-row items-center gap-6")}>
+                             {/* Content Wrapper */}
+                             <div className={cn(notesView === "grid" ? "space-y-3" : "flex-1 flex flex-col justify-center")}>
+                               <div className="flex items-center justify-between">
+                                 <div className="flex items-center gap-2 text-emerald-400">
+                                   <StickyNote size={18} />
+                                   <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Document</span>
+                                 </div>
+                                 {notesView === "grid" && (
+                                   <button 
+                                     onClick={(e) => {
+                                       e.stopPropagation();
+                                       handleDelete("notes", note.id);
+                                     }} 
+                                     className="p-1.5 text-slate-600 hover:text-red-400 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                                   >
+                                     <Trash2 size={12} />
+                                   </button>
+                                 )}
+                               </div>
+                               <h4 className="text-base font-black text-white group-hover:text-[color:var(--shell-accent)] transition-colors leading-tight">
+                                 {note.title || getNoteTitle(note.content)}
+                               </h4>
+                               {notesView === "grid" && (
+                                 <p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">
+                                   {getNotePreview(note.content)}
+                                 </p>
+                               )}
                              </div>
-                             <button 
-                               onClick={(e) => {
-                                 e.stopPropagation();
-                                 handleDelete("notes", note.id);
-                               }} 
-                               className="p-1.5 text-slate-600 hover:text-red-400 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-                             >
-                               <Trash2 size={12} />
-                             </button>
+                             {/* Bottom/Right Action Wrapper */}
+                             <div className={cn(notesView === "grid" ? "pt-3 border-t border-white/5 mt-auto" : "shrink-0 flex items-center gap-6")}>
+                               <div className="text-[10px] text-slate-600 font-bold uppercase tracking-widest flex items-center justify-between w-full">
+                                  <span>{new Date(note.timestamp).toLocaleDateString()}</span>
+                                  {notesView === "grid" && <span className="text-[9px] font-black uppercase tracking-wider text-[color:var(--shell-accent)] group-hover:translate-x-1 transition-transform">Read Note →</span>}
+                               </div>
+                               {notesView === "list" && (
+                                 <button 
+                                   onClick={(e) => {
+                                     e.stopPropagation();
+                                     handleDelete("notes", note.id);
+                                   }} 
+                                   className="p-2 text-slate-600 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity"
+                                 >
+                                   <Trash2 size={16} />
+                                 </button>
+                               )}
+                             </div>
                            </div>
-                           <h4 className="text-base font-black text-white group-hover:text-[color:var(--shell-accent)] transition-colors leading-tight">
-                             {note.title || getNoteTitle(note.content)}
-                           </h4>
-                           <p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">
-                             {getNotePreview(note.content)}
-                           </p>
-                         </div>
-                         <div className="p-6 pt-0 mt-auto">
-                           <div className="text-[10px] text-slate-600 font-bold uppercase tracking-widest flex items-center justify-between pt-3 border-t border-white/5">
-                              <span>{new Date(note.timestamp).toLocaleDateString()}</span>
-                              <span className="text-[9px] font-black uppercase tracking-wider text-[color:var(--shell-accent)] group-hover:translate-x-1 transition-transform">Read Note →</span>
-                           </div>
-                         </div>
-                      </div>
-                   ))}
-                   <button onClick={addNewNote} className="p-6 rounded-3xl border-2 border-dashed border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all group grid place-items-center min-h-[180px]">
-                      <div className="flex flex-col items-center gap-3 text-slate-500 group-hover:text-white transition-colors">
-                         <Plus size={32} />
-                         <span className="text-xs font-black uppercase tracking-widest">Add New Note</span>
-                      </div>
-                   </button>
+                        </div>
+                     ))}
+                   </div>
                 </motion.div>
               )}
 
@@ -1087,19 +1427,19 @@ ${rawNote}
                   exit={{ opacity: 0, y: -20 }}
                   className="space-y-6"
                 >
-                  <div className="flex items-center justify-between px-2">
-                    <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
-                      <CheckCircle2 size={24} className="text-blue-400" /> Focus List & Tasks
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1 sm:px-2">
+                    <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2 sm:gap-3">
+                      <CheckCircle2 size={22} className="text-blue-400 shrink-0" /> Focus List & Tasks
                     </h2>
                     <button
                       onClick={addNewTodo}
-                      className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[color:var(--shell-accent)] hover:text-white transition-all text-xs font-black uppercase tracking-widest shadow-soft"
+                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white text-black hover:bg-[color:var(--shell-accent)] hover:text-white transition-all text-xs font-black uppercase tracking-widest shadow-soft"
                     >
                       + Add Task
                     </button>
                   </div>
 
-                  <div className="space-y-3 p-8 rounded-[2.5rem] bg-white/5 border border-white/10 max-w-2xl">
+                  <div className="space-y-3 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[2.5rem] bg-white/5 border border-white/10 max-w-2xl">
                     {data.todos.map((todo: ToDoItem) => (
                       <div key={todo.id} className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/5 transition-colors group">
                         <button onClick={() => handleToggleTodo(todo)} className={cn("shrink-0 transition-colors", todo.completed ? "text-emerald-500" : "text-slate-600 hover:text-slate-400")}>
@@ -1160,11 +1500,11 @@ ${rawNote}
                   exit={{ opacity: 0, y: -20 }}
                   className="space-y-8"
                 >
-                  <div className="flex items-center justify-between px-2">
-                    <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
-                      <ShoppingCart size={24} className="text-[color:var(--shell-accent)]" /> Your Shopping Cart
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 sm:px-2">
+                    <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2 sm:gap-3">
+                      <ShoppingCart size={22} className="text-[color:var(--shell-accent)] shrink-0" /> Your Shopping Cart
                     </h2>
-                    <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">{data.cart.length} assets selected</span>
+                    <span className="text-[10px] sm:text-xs text-slate-500 font-bold uppercase tracking-widest">{data.cart.length} assets selected</span>
                   </div>
 
                   {data.cart.length === 0 ? (
@@ -1190,10 +1530,10 @@ ${rawNote}
                         {data.cart.map((item: any) => (
                           <div
                             key={item.id}
-                            className="flex items-center gap-5 p-5 rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all group relative overflow-hidden"
+                            className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all group relative overflow-hidden"
                           >
                             {/* Product Image */}
-                            <div className="h-16 w-16 shrink-0 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden relative">
+                            <div className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden relative">
                               {item.image ? (
                                 <img src={item.image} alt={item.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform" />
                               ) : (
@@ -1213,7 +1553,7 @@ ${rawNote}
                             </div>
 
                             {/* Price & Remove */}
-                            <div className="flex items-center gap-6 shrink-0">
+                            <div className="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t border-white/5 sm:border-0">
                               <span className="font-mono font-bold text-white text-sm md:text-base">
                                 {money(item.priceCents, item.currency)}
                               </span>
@@ -1232,8 +1572,8 @@ ${rawNote}
                       </div>
 
                       {/* Order Summary Sidebar */}
-                      <div className="space-y-4">
-                        <div className="p-6 rounded-[2rem] bg-white/5 border border-white/10 space-y-6">
+                      <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+                        <div className="p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] bg-white/5 border border-white/10 space-y-5 sm:space-y-6">
                           <h3 className="text-sm font-black uppercase tracking-widest text-slate-400">Order Summary</h3>
 
                           <div className="space-y-3.5 border-b border-white/5 pb-4">
@@ -1522,14 +1862,42 @@ ${rawNote}
                 </motion.div>
               )}
             </AnimatePresence>
-          </>
+            </div>
+          </div>
         )}
       </AnimatePresence>
+        </div>
+
+        {/* Global Footer for Classic Mode */}
+        {layout === "classic" && !isMobilePortrait && footerData && (
+          <footer className="w-full relative mx-auto px-6 pb-20 pt-16 mt-16 max-w-7xl">
+            <div className="gradient-line" />
+            <div className="flex flex-col justify-between gap-8 py-10 text-sm text-slate-300/80 md:flex-row md:items-center">
+              <div className="space-y-2">
+                <p className="font-bold text-white">{footerData.siteName}</p>
+                <p>{footerData.footerText}</p>
+              </div>
+              <div className="flex flex-col gap-6 md:items-end">
+                <div className="flex flex-wrap gap-6 font-medium">
+                  {footerData.footerLinks.map((link) => (
+                    <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)] transition-colors">
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+                <p className="text-[10px] uppercase tracking-[0.2em] opacity-40">
+                  © {new Date().getFullYear()} {footerData.siteName}. All rights reserved.
+                </p>
+              </div>
+            </div>
+          </footer>
+        )}
+      </div>
 
       {/* Custom Note Creation Modal */}
       <AnimatePresence>
         {isNoteModalOpen && (
-          <div className="fixed inset-0 z-[150] grid place-items-center p-6">
+          <div className="dashboard-modal-root fixed inset-0 z-[150] grid place-items-center p-4 sm:p-6 max-lg:items-end max-lg:pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]">
             {/* Backdrop */}
             <motion.div 
               initial={{ opacity: 0 }}
@@ -1635,10 +2003,11 @@ ${rawNote}
         )}
       </AnimatePresence>
 
+
       {/* Custom Task Creation Modal */}
       <AnimatePresence>
         {isTodoModalOpen && (
-          <div className="fixed inset-0 z-[150] grid place-items-center p-6">
+          <div className="dashboard-modal-root fixed inset-0 z-[150] grid place-items-center p-4 sm:p-6 max-lg:items-end max-lg:pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]">
             {/* Backdrop */}
             <motion.div 
               initial={{ opacity: 0 }}
@@ -1697,7 +2066,7 @@ ${rawNote}
       {/* Checkout Success Modal */}
       <AnimatePresence>
         {isCheckoutSuccessOpen && checkoutSuccessOrders && (
-          <div className="fixed inset-0 z-[150] grid place-items-center p-6">
+          <div className="dashboard-modal-root fixed inset-0 z-[150] grid place-items-center p-4 sm:p-6 max-lg:items-end max-lg:pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]">
             {/* Backdrop */}
             <motion.div 
               initial={{ opacity: 0 }}
@@ -1770,6 +2139,164 @@ ${rawNote}
               </div>
             </motion.div>
           </div>
+        )}
+      </AnimatePresence>
+
+      {/* Notes display settings — mobile bottom sheet + desktop sidebar */}
+      <AnimatePresence>
+        {isNotesSidebarOpen && activeTab === "notes" && (
+          <>
+            <motion.button
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsNotesSidebarOpen(false)}
+              className="lg:hidden fixed inset-0 z-[130] bg-black/60 backdrop-blur-sm"
+              aria-label="Close notes options"
+            />
+            <motion.div
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 28, stiffness: 320 }}
+              className="dashboard-m3-sheet lg:hidden fixed inset-x-0 bottom-0 z-[140] rounded-t-[1.75rem] border-t border-white/10 bg-slate-900/98 backdrop-blur-2xl shadow-2xl max-h-[min(85dvh,32rem)] overflow-y-auto custom-scrollbar pb-[calc(1rem+env(safe-area-inset-bottom,0px))]"
+            >
+              <div className="mx-auto mt-3 mb-2 h-1 w-10 rounded-full bg-white/20" aria-hidden />
+              <div className="space-y-6 p-5 pt-2">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2 text-white font-bold text-sm">
+                    <SlidersHorizontal size={18} className="text-emerald-400" />
+                    Notes Display
+                  </div>
+                  <button onClick={() => setIsNotesSidebarOpen(false)} className="p-2 bg-white/5 hover:bg-white/10 rounded-xl transition-all text-slate-400">
+                    <X size={16} />
+                  </button>
+                </div>
+                <div className="space-y-6">
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Sort By</label>
+                    <div className="grid grid-cols-1 gap-2">
+                      {[
+                        { id: "newest", label: "Newest First" },
+                        { id: "oldest", label: "Oldest First" },
+                        { id: "a-z", label: "Alphabetical (A-Z)" }
+                      ].map(sort => (
+                        <button 
+                          key={sort.id}
+                          onClick={() => setNotesSort(sort.id as typeof notesSort)}
+                          className={cn(
+                            "flex items-center justify-between px-4 py-3 rounded-xl border transition-all text-sm font-medium",
+                            notesSort === sort.id ? "bg-emerald-500/10 border-emerald-500/50 text-emerald-400" : "bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:text-slate-200"
+                          )}
+                        >
+                          {sort.label}
+                          {notesSort === sort.id && <CheckCircle2 size={16} />}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Layout</label>
+                    <div className="grid grid-cols-2 gap-3 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+                      <button 
+                        onClick={() => setNotesView("grid")}
+                        className={cn(
+                          "flex flex-col items-center gap-2 py-4 rounded-xl transition-all",
+                          notesView === "grid" ? "bg-white/10 text-white shadow-lg" : "text-slate-500 hover:text-slate-300 hover:bg-white/5"
+                        )}
+                      >
+                        <LayoutGrid size={24} />
+                        <span className="text-[10px] font-bold tracking-widest uppercase">Grid</span>
+                      </button>
+                      <button 
+                        onClick={() => setNotesView("list")}
+                        className={cn(
+                          "flex flex-col items-center gap-2 py-4 rounded-xl transition-all",
+                          notesView === "list" ? "bg-white/10 text-white shadow-lg" : "text-slate-500 hover:text-slate-300 hover:bg-white/5"
+                        )}
+                      >
+                        <List size={24} />
+                        <span className="text-[10px] font-bold tracking-widest uppercase">List</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: layout === "saas" ? "auto" : 320, opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              className={cn(
+                "shrink-0 relative hidden lg:block overflow-y-auto custom-scrollbar",
+                layout === "saas" 
+                  ? "lg:w-[320px] xl:w-[360px] h-fit mt-12 mr-6 xl:mr-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-xl shadow-2xl" 
+                  : "w-[320px] h-full fixed top-0 bottom-0 right-0 border-l border-white/10 bg-slate-900/95 backdrop-blur-2xl z-50 shadow-2xl"
+              )}
+            >
+              <div className={cn("space-y-6", layout === "saas" ? "p-6 lg:p-8 w-full" : "p-6 w-[320px]")}>
+                <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                  <div className="flex items-center gap-2 text-white font-bold">
+                    <SlidersHorizontal size={18} className="text-emerald-400" />
+                    Notes Display
+                  </div>
+                  <button onClick={() => setIsNotesSidebarOpen(false)} className="p-2 bg-white/5 hover:bg-white/10 rounded-xl transition-all text-slate-400">
+                    <X size={16} />
+                  </button>
+                </div>
+                <div className="space-y-8">
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Sort By</label>
+                    <div className="grid grid-cols-1 gap-2">
+                      {[
+                        { id: "newest", label: "Newest First" },
+                        { id: "oldest", label: "Oldest First" },
+                        { id: "a-z", label: "Alphabetical (A-Z)" }
+                      ].map(sort => (
+                        <button 
+                          key={sort.id}
+                          onClick={() => setNotesSort(sort.id as typeof notesSort)}
+                          className={cn(
+                            "flex items-center justify-between px-4 py-3 rounded-xl border transition-all text-sm font-medium",
+                            notesSort === sort.id ? "bg-emerald-500/10 border-emerald-500/50 text-emerald-400" : "bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:text-slate-200"
+                          )}
+                        >
+                          {sort.label}
+                          {notesSort === sort.id && <CheckCircle2 size={16} />}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Layout</label>
+                    <div className="grid grid-cols-2 gap-3 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+                      <button 
+                        onClick={() => setNotesView("grid")}
+                        className={cn(
+                          "flex flex-col items-center gap-2 py-4 rounded-xl transition-all",
+                          notesView === "grid" ? "bg-white/10 text-white shadow-lg" : "text-slate-500 hover:text-slate-300 hover:bg-white/5"
+                        )}
+                      >
+                        <LayoutGrid size={24} />
+                        <span className="text-[10px] font-bold tracking-widest uppercase">Grid</span>
+                      </button>
+                      <button 
+                        onClick={() => setNotesView("list")}
+                        className={cn(
+                          "flex flex-col items-center gap-2 py-4 rounded-xl transition-all",
+                          notesView === "list" ? "bg-white/10 text-white shadow-lg" : "text-slate-500 hover:text-slate-300 hover:bg-white/5"
+                        )}
+                      >
+                        <List size={24} />
+                        <span className="text-[10px] font-bold tracking-widest uppercase">List</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 

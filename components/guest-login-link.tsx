@@ -13,10 +13,11 @@ export function GuestLoginLink() {
 
   return (
     <button
+      type="button"
       onClick={handleGuestLogin}
-      className="text-[11px] font-bold text-slate-500 hover:text-white underline decoration-slate-700 underline-offset-4 transition-all"
+      className="login-guest-btn min-h-[2.75rem] px-4 py-2 rounded-full text-sm font-medium text-[color:var(--shell-accent)] hover:bg-[color:var(--shell-accent)]/10 border border-[color:var(--shell-accent-soft)] transition-all active:scale-[0.98]"
     >
-      Continue as anonymous guest
+      Continue as guest
     </button>
   );
 }

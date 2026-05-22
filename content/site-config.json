@@ -1,7 +1,7 @@
 {
   "siteName": "Sky Dev",
   "tagline": "Web Developer & HTML5 Game Specialist",
-  "footerText": "Sky Dev - Engineering high-performance web experiences and immersive HTML5 games.",
+  "footerText": "High-performance web experiences ",
   "adminNote": "MDX + JSON control center",
   "appearance": "dark",
   "navStyle": "pill",
@@ -10,6 +10,7 @@
   "animationLevel": "rich",
   "showAdminLink": true,
   "showToc": true,
+  "homeCaseStudyLimit": 2,
   "navigation": [
     {
       "key": "home",
@@ -214,8 +215,7 @@
     "studio": "studio",
     "store": "market",
     "labs": "cosmos",
-    "about": "aurora",
-    "account": "neon"
+    "about": "aurora"
   },
   "icons": {
     "navbar": {
@@ -230,8 +230,7 @@
         "studio": "Sparkles",
         "store": "ShoppingBag",
         "labs": "Atom",
-        "about": "UserRound",
-        "account": "Settings2"
+        "about": "UserRound"
       }
     },
     "sections": {

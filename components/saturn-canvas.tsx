@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { suppressKnownThreeWarnings } from "@/lib/suppress-three-warnings";
 
 interface Saturn3DProps {
   planetTexture: THREE.CanvasTexture | null;
@@ -109,6 +110,7 @@ export default function SaturnCanvas() {
 
   useEffect(() => {
     setMounted(true);
+    return suppressKnownThreeWarnings();
   }, []);
 
   // Generate texture only on client mount

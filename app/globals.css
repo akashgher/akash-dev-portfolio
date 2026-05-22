@@ -57,13 +57,13 @@ span,
 div,
 a {
   transition:
-    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-    background-image 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    backdrop-filter 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background-color 0.15s ease-out,
+    background-image 0.15s ease-out,
+    color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    backdrop-filter 0.15s ease-out,
+    opacity 0.15s ease-out !important;
 }
 
 body {
@@ -78,6 +78,22 @@ body {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   font-feature-settings: "ss01", "cv01", "cv11";
   text-rendering: optimizeLegibility;
+}
+
+html[data-mode="light"] {
+  color-scheme: light;
+}
+
+html[data-mode="light"] body {
+  color-scheme: light;
+  --foreground: #111827;
+  --muted: #475569;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 190, 61, 0.26), transparent 24rem),
+    radial-gradient(circle at 88% 8%, rgba(53, 215, 255, 0.18), transparent 26rem),
+    radial-gradient(circle at 70% 60%, rgba(255, 107, 122, 0.12), transparent 32rem),
+    linear-gradient(180deg, #fffaf0 0%, #f7fbff 42%, #fff7ed 100%);
+  color: #111827;
 }
 
 h1,
@@ -2206,4 +2222,4 @@ html[data-mode="light"] .chat-widget-settings-menu {
 /* Pinned Navbar Display Settings */
 html[data-nav-pinned="false"] .site-header {
   position: relative !important;
-}
+}

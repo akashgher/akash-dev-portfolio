@@ -1,32 +1,54 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { MagneticIconButton } from "@/components/magnetic-icon";
 import { cn } from "@/lib/utils";
+import {
+  persistThemeMode,
+  readThemeModeFromStorage,
+  isThemeMode,
+  type ThemeMode,
+} from "@/lib/theme-preference";
 
 export function ThemeModeToggle({
   initialMode,
   className = "",
 }: {
-  initialMode: "light" | "dark";
+  initialMode: ThemeMode;
   className?: string;
 }) {
-  const [mode, setMode] = useState<"light" | "dark">(initialMode);
+  // Must match SSR (cookie via initialMode). Do not read localStorage during render.
+  const [mode, setMode] = useState<ThemeMode>(initialMode);
+  const [mounted, setMounted] = useState(false);
 
+  // After hydration, align with localStorage or <html data-mode> from ThemeInitScript
   useEffect(() => {
-    const stored = window.localStorage.getItem("sky-mode") as "light" | "dark" | null;
-    const next = stored || initialMode;
-    setMode(next);
-    document.documentElement.dataset.mode = next;
+    setMounted(true);
+    
+    // Check localStorage first (user's explicit preference)
+    const storedMode = readThemeModeFromStorage();
+    if (storedMode) {
+      setMode(storedMode);
+      persistThemeMode(storedMode);
+      return;
+    }
+    
+    // Check DOM data-mode attribute
+    const domMode = document.documentElement.dataset.mode;
+    if (isThemeMode(domMode) && domMode !== initialMode) {
+      setMode(domMode);
+      persistThemeMode(domMode);
+      return;
+    }
+    
+    // Use initialMode from server
+    persistThemeMode(initialMode);
   }, [initialMode]);
 
   function toggle() {
-    const next = mode === "dark" ? "light" : "dark";
+    const next: ThemeMode = mode === "dark" ? "light" : "dark";
     setMode(next);
-    window.localStorage.setItem("sky-mode", next);
-    document.documentElement.dataset.mode = next;
+    persistThemeMode(next);
   }
 
   const isDark = mode === "dark";
@@ -37,6 +59,7 @@ export function ThemeModeToggle({
       className={cn("theme-morph-toggle", className)}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      suppressHydrationWarning
     >
       <span className="relative grid h-5 w-5 place-items-center overflow-visible" aria-hidden="true">
         <motion.span
@@ -45,7 +68,6 @@ export function ThemeModeToggle({
             opacity: isDark ? 0 : 1,
             scale: isDark ? 0.45 : 1,
             rotate: isDark ? -90 : 0,
-            filter: isDark ? "blur(4px)" : "blur(0px)",
           }}
           transition={{ type: "spring", stiffness: 420, damping: 26 }}
         >
@@ -58,7 +80,6 @@ export function ThemeModeToggle({
             opacity: isDark ? 1 : 0,
             scale: isDark ? 1 : 0.45,
             rotate: isDark ? 0 : 90,
-            filter: isDark ? "blur(0px)" : "blur(4px)",
           }}
           transition={{ type: "spring", stiffness: 420, damping: 26 }}
         >

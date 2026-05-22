@@ -16,6 +16,7 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { persistThemeMode } from "@/lib/theme-preference";
 import chatData from "@/content/chat-data.json";
 import type { SearchItem } from "@/lib/types";
 import { skyDB, type ChatMessage } from "@/lib/idb";
@@ -581,15 +582,13 @@ ${rawNote}
     // 1. Appearance Mode (Light/Dark)
     if (lowerContent.includes("light mode") || lowerContent.includes("switch to light")) {
       handleCommandResponse("Switching to **Light Mode** for you... ☀️", () => {
-        document.documentElement.dataset.mode = "light";
-        window.localStorage.setItem("sky-mode", "light");
+        persistThemeMode("light");
       }, content);
       return;
     }
     if (lowerContent.includes("dark mode") || lowerContent.includes("switch to dark")) {
       handleCommandResponse("Turning on **Dark Mode**... 🌙", () => {
-        document.documentElement.dataset.mode = "dark";
-        window.localStorage.setItem("sky-mode", "dark");
+        persistThemeMode("dark");
       }, content);
       return;
     }
@@ -1249,7 +1248,7 @@ ${rawNote}
                         onClick={toggleLayout}
                         title={layout === "sidebar" ? "Switch to popup" : "Switch to sidebar"}
                         className={cn(
-                          "p-2 rounded-xl transition-all hover:bg-white/5",
+                          "hidden md:block p-2 rounded-xl transition-all hover:bg-white/5",
                           layout === "sidebar" ? "text-[color:var(--shell-accent)] bg-[color:var(--shell-accent)]/10" : "text-slate-500"
                         )}
                       >
@@ -1265,44 +1264,6 @@ ${rawNote}
                       >
                         <MoreVertical size={18} />
                       </button>
-
-                      <AnimatePresence>
-                        {isMenuOpen && (
-                          <motion.div 
-                            initial={{ opacity: 0, scale: 0.9, y: 10 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                            className="chat-widget-settings-menu absolute right-0 top-full mt-2 w-48 rounded-2xl p-2 z-[120] md:hidden"
-                          >
-                          <div className="space-y-1">
-                            <button onClick={loadHistory} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
-                              <Clock size={14} /> Chat History
-                            </button>
-                            <button onClick={startNewChat} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
-                              <RefreshCw size={14} /> New Session
-                            </button>
-                            <div className="h-px bg-white/10 my-2" />
-                            <div className="px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">Settings</div>
-                            <button onClick={togglePlacement} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
-                              <div className="flex items-center gap-3"><Move size={14} /> Placement</div>
-                              <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{placement}</span>
-                            </button>
-                            <button onClick={toggleSize} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
-                              <div className="flex items-center gap-3"><Maximize size={14} /> Interface</div>
-                              <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{size}</span>
-                            </button>
-                            <button onClick={toggleLayout} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
-                              <div className="flex items-center gap-3"><Layers size={14} /> Layout</div>
-                              <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{layout}</span>
-                            </button>
-                            <button onClick={toggleMobileWidget} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-[color:var(--shell-accent)]/10 hover:text-[color:var(--shell-accent)] transition-all">
-                              <div className="flex items-center gap-3"><Smartphone size={14} /> Mobile Widget</div>
-                              <span className="text-[9px] text-[color:var(--shell-accent)] uppercase font-extrabold">{mobileWidgetEnabled ? "Enabled" : "Disabled"}</span>
-                            </button>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </div>
                   </div>
                 </div>

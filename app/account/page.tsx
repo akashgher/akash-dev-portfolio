@@ -7,11 +7,18 @@ export const metadata: Metadata = {
   description: "Manage your local notes, favorites, and saved content securely in your browser.",
 };
 
-export default function AccountPage() {
+import { getSiteConfig } from "@/lib/content";
+
+export default async function AccountPage() {
+  const config = await getSiteConfig();
   return (
-    <SiteShell theme="amethyst" mainClassName="pt-24 pb-20">
-      <div className="site-container px-6">
-        <AccountClient />
+    <SiteShell theme="amethyst" mainClassName="pt-0 pb-0" hideFooter={true}>
+      <div className="w-full">
+        <AccountClient footerData={{ 
+          siteName: config.siteName, 
+          footerText: config.footerText, 
+          footerLinks: config.footerLinks 
+        }} />
       </div>
     </SiteShell>
   );
