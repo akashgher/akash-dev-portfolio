@@ -1098,14 +1098,11 @@ ${rawNote}
             <div className={cn(
               "dashboard-tabs z-30 transition-all shrink-0 sticky top-0",
               layout === "saas" 
-                ? "py-0 sm:py-3 bg-transparent sm:bg-white/[0.02] sm:backdrop-blur-3xl border-b border-white/10 sm:border-white/5 px-0 sm:px-4 mx-0 sm:mx-4 lg:mx-10 xl:mx-12 mt-0 sm:mt-4 lg:mt-10 xl:mt-12 max-w-7xl lg:rounded-2xl lg:border" 
-                : "mb-6 sm:mb-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-2xl py-3 px-3 sm:py-4 sm:px-4"
+                ? "py-0 sm:py-2 bg-transparent sm:bg-white/[0.02] sm:backdrop-blur-3xl px-0 sm:px-2 mx-0 sm:mx-4 lg:mx-10 xl:mx-12 mt-0 sm:mt-4 lg:mt-10 xl:mt-12 w-full sm:w-fit self-start lg:rounded-2xl" 
+                : "mb-6 sm:mb-8 rounded-2xl bg-white/5 backdrop-blur-2xl py-2 px-2 sm:py-3 sm:px-3 w-full sm:w-fit self-start md:self-auto"
             )}>
               <div className={cn(
-                "dashboard-tabs-track flex items-stretch gap-0 sm:gap-1 md:gap-2 p-0 sm:p-1.5 transition-all relative overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-                layout === "saas"
-                  ? "w-full sm:bg-white/[0.02] sm:border sm:border-white/5 sm:rounded-xl md:rounded-2xl sm:shadow-2xl"
-                  : "w-full sm:w-fit mx-auto md:mx-0 rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 backdrop-blur-2xl"
+                "dashboard-tabs-track flex items-stretch gap-0 sm:gap-1 md:gap-2 p-0 sm:p-1 transition-all relative overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               )}>
                 {dashboardTabs.map((tab) => {
                   const IconComponent = tab.icon;
@@ -1121,7 +1118,7 @@ ${rawNote}
                             : "dashboard-m3-tab text-slate-400"
                           : activeTab === tab.id 
                             ? "bg-white text-black shadow-glow" 
-                            : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                            : "text-slate-400 hover:text-white hover:bg-white/[0.04] account-tab-inactive"
                       )}
                     >
                       {IconComponent && <IconComponent size={14} className={cn(
@@ -2160,7 +2157,7 @@ ${rawNote}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="dashboard-m3-sheet lg:hidden fixed inset-x-0 bottom-0 z-[140] rounded-t-[1.75rem] border-t border-white/10 bg-slate-900/98 backdrop-blur-2xl shadow-2xl max-h-[min(85dvh,32rem)] overflow-y-auto custom-scrollbar pb-[calc(1rem+env(safe-area-inset-bottom,0px))]"
+              className="account-settings-panel dashboard-m3-sheet lg:hidden fixed inset-x-0 bottom-0 z-[140] rounded-t-[1.75rem] border-t border-white/10 bg-slate-900/98 backdrop-blur-2xl shadow-2xl max-h-[min(85dvh,32rem)] overflow-y-auto custom-scrollbar pb-[calc(1rem+env(safe-area-inset-bottom,0px))]"
             >
               <div className="mx-auto mt-3 mb-2 h-1 w-10 rounded-full bg-white/20" aria-hidden />
               <div className="space-y-6 p-5 pt-2">
@@ -2229,7 +2226,7 @@ ${rawNote}
               animate={{ width: layout === "saas" ? "auto" : 320, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               className={cn(
-                "shrink-0 relative hidden lg:block overflow-y-auto custom-scrollbar",
+                "account-settings-panel shrink-0 relative hidden lg:block overflow-y-auto custom-scrollbar",
                 layout === "saas" 
                   ? "lg:w-[320px] xl:w-[360px] h-fit mt-12 mr-6 xl:mr-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-xl shadow-2xl" 
                   : "w-[320px] h-full fixed top-0 bottom-0 right-0 border-l border-white/10 bg-slate-900/95 backdrop-blur-2xl z-50 shadow-2xl"

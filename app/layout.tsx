@@ -68,6 +68,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang="en"
       suppressHydrationWarning
       className={`${inter.variable} ${outfit.variable}`}
+      data-mode={serverMode}
+      style={{ colorScheme: serverMode }}
     >
       <body className="antialiased font-sans">
         <ThemeInitScript />

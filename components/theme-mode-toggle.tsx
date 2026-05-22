@@ -17,8 +17,15 @@ export function ThemeModeToggle({
   initialMode: ThemeMode;
   className?: string;
 }) {
-  // Must match SSR (cookie via initialMode). Do not read localStorage during render.
-  const [mode, setMode] = useState<ThemeMode>(initialMode);
+  const [mode, setMode] = useState<ThemeMode>(() => {
+    if (typeof window !== "undefined") {
+      const domMode = document.documentElement.dataset.mode;
+      if (domMode === "light" || domMode === "dark") return domMode;
+      const stored = window.localStorage.getItem("sky-mode");
+      if (stored === "light" || stored === "dark") return stored as ThemeMode;
+    }
+    return initialMode;
+  });
   const [mounted, setMounted] = useState(false);
 
   // After hydration, align with localStorage or <html data-mode> from ThemeInitScript
@@ -62,29 +69,12 @@ export function ThemeModeToggle({
       suppressHydrationWarning
     >
       <span className="relative grid h-5 w-5 place-items-center overflow-visible" aria-hidden="true">
-        <motion.span
-          className="absolute inset-0 grid place-items-center"
-          animate={{
-            opacity: isDark ? 0 : 1,
-            scale: isDark ? 0.45 : 1,
-            rotate: isDark ? -90 : 0,
-          }}
-          transition={{ type: "spring", stiffness: 420, damping: 26 }}
-        >
+        <span className="theme-icon-sun absolute inset-0 grid place-items-center">
           <Sun size={20} strokeWidth={2.5} />
-        </motion.span>
-
-        <motion.span
-          className="absolute inset-0 grid place-items-center"
-          animate={{
-            opacity: isDark ? 1 : 0,
-            scale: isDark ? 1 : 0.45,
-            rotate: isDark ? 0 : 90,
-          }}
-          transition={{ type: "spring", stiffness: 420, damping: 26 }}
-        >
+        </span>
+        <span className="theme-icon-moon absolute inset-0 grid place-items-center">
           <Moon size={20} strokeWidth={2.5} />
-        </motion.span>
+        </span>
       </span>
     </MagneticIconButton>
   );

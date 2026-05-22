@@ -1495,7 +1495,8 @@ html[data-mode="light"] .site-search-empty {
 }
 
 .mode-light .site-settings-popover,
-html[data-mode="light"] .site-settings-popover {
+html[data-mode="light"] .site-settings-popover,
+html[data-mode="light"] .settings-theme-container {
   border-color: rgba(15, 23, 42, 0.12) !important;
   background: rgba(255, 255, 255, 0.95) !important;
   box-shadow: 0 30px 100px rgba(15, 23, 42, 0.16) !important;
@@ -1509,6 +1510,69 @@ html[data-mode="light"] .site-settings-header {
 .mode-light .site-settings-footer,
 html[data-mode="light"] .site-settings-footer {
   border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-mode="light"] .settings-theme-container [class*="bg-slate-950"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html[data-mode="light"] .site-settings-popover [class*="bg-white/"],
+html[data-mode="light"] .settings-theme-container [class*="bg-white/"] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-mode="light"] .site-settings-popover [class*="border-white/"],
+html[data-mode="light"] .settings-theme-container [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-mode="light"] .site-settings-popover .text-white,
+html[data-mode="light"] .settings-theme-container .text-white {
+  color: #0f172a !important;
+}
+
+html[data-mode="light"] .site-settings-popover .text-slate-300,
+html[data-mode="light"] .site-settings-popover .text-slate-400,
+html[data-mode="light"] .settings-theme-container .text-slate-300,
+html[data-mode="light"] .settings-theme-container .text-slate-400 {
+  color: #64748b !important;
+}
+
+html[data-mode="light"] .site-settings-popover .text-slate-500,
+html[data-mode="light"] .settings-theme-container .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Account Page - Notes Settings Sidebar */
+html[data-mode="light"] .account-settings-panel {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-mode="light"] .account-settings-panel [class*="bg-slate-900"] {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-mode="light"] .account-settings-panel [class*="bg-white/"] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-mode="light"] .account-settings-panel [class*="hover:bg-white/"]:hover {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-mode="light"] .account-settings-panel [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-mode="light"] .account-settings-panel .text-white {
+  color: #0f172a !important;
+}
+
+html[data-mode="light"] .account-settings-panel .text-slate-300,
+html[data-mode="light"] .account-settings-panel .text-slate-400,
+html[data-mode="light"] .account-settings-panel .text-slate-500 {
+  color: #475569 !important;
 }
 
 /* ── Gallery & Media Light Mode ─────────────────────────── */
@@ -2222,4 +2286,30 @@ html[data-mode="light"] .chat-widget-settings-menu {
 /* Pinned Navbar Display Settings */
 html[data-nav-pinned="false"] .site-header {
   position: relative !important;
+}
+
+/* Zero-Flash Theme Toggle Icons */
+.theme-icon-sun {
+  opacity: 0;
+  transform: scale(0.45) rotate(-90deg);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+html[data-mode="light"] .theme-icon-sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.theme-icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+html[data-mode="light"] .theme-icon-moon {
+  opacity: 0;
+  transform: scale(0.45) rotate(90deg);
+}
+
+/* Dashboard Tab Hover Highlight for Light Mode */
+html[data-mode="light"] .account-tab-inactive:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a !important;
 }

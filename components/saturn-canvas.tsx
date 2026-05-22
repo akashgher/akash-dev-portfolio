@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { suppressKnownThreeWarnings } from "@/lib/suppress-three-warnings";
@@ -105,24 +105,19 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
 }
 
 export default function SaturnCanvas() {
-  const [mounted, setMounted] = useState(false);
-  const [planetTexture, setPlanetTexture] = useState<THREE.CanvasTexture | null>(null);
-
   useEffect(() => {
-    setMounted(true);
     return suppressKnownThreeWarnings();
   }, []);
 
-  // Generate texture only on client mount
-  useEffect(() => {
-    if (!mounted) return;
-    if (typeof window === "undefined") return;
+  // Generate texture synchronously on client mount using useMemo
+  const planetTexture = useMemo(() => {
+    if (typeof window === "undefined") return null;
     
     const canvas = document.createElement("canvas");
     canvas.width = 512;
     canvas.height = 256;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) return null;
 
     // Saturn: Soft butterscotch gold with pale sand-tan atmospheric bands (Cassini)
     const grad = ctx.createLinearGradient(0, 0, 0, 256);
@@ -145,30 +140,21 @@ export default function SaturnCanvas() {
     const texture = new THREE.CanvasTexture(canvas);
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.ClampToEdgeWrapping;
-    setPlanetTexture(texture);
-  }, [mounted]);
-
-  if (!mounted) {
-    return <div style={{ width: "100%", height: "100%", background: "transparent" }} />;
-  }
+    return texture;
+  }, []);
 
   return (
     <div className="w-full h-full flex items-center justify-center pointer-events-none overflow-visible">
-      <div
-        className="transition-opacity duration-500 ease-in-out w-full h-full flex items-center justify-center pointer-events-none overflow-visible"
-        style={{ opacity: planetTexture ? 1 : 0 }}
+      <Canvas 
+        camera={{ position: [0, 0, 8.2], fov: 45 }}
+        gl={{ antialias: true, alpha: true }}
+        style={{ background: "transparent", width: "100%", height: "100%" }}
       >
-        <Canvas 
-          camera={{ position: [0, 0, 8.2], fov: 45 }}
-          gl={{ antialias: true, alpha: true }}
-          style={{ background: "transparent", width: "100%", height: "100%" }}
-        >
-          <ambientLight intensity={0.9} />
-          <directionalLight position={[3, 3, 3]} intensity={1.8} />
-          <pointLight position={[-3, -3, -2]} intensity={0.6} />
-          <Saturn3D planetTexture={planetTexture} />
-        </Canvas>
-      </div>
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[3, 3, 3]} intensity={1.8} />
+        <pointLight position={[-3, -3, -2]} intensity={0.6} />
+        <Saturn3D planetTexture={planetTexture} />
+      </Canvas>
     </div>
   );
 }

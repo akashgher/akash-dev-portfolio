@@ -206,7 +206,7 @@ export function NavbarControls({
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 35, scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                className="site-settings-popover fixed right-4 md:right-6 top-24 w-72 z-[100] flex flex-col rounded-[1.5rem] max-h-[calc(100vh-240px)] overflow-hidden"
+                className="site-settings-popover settings-theme-container fixed right-4 md:right-6 top-24 w-72 z-[100] flex flex-col rounded-[1.5rem] max-h-[calc(100vh-240px)] overflow-hidden"
               >
                 {/* Header */}
                 <div className="site-settings-header flex items-center justify-between border-b border-white/[0.07] px-5 py-4 shrink-0">
@@ -323,7 +323,7 @@ export function NavbarControls({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 10 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="relative mt-[60px] mb-auto w-full max-h-[calc(100dvh-5.5rem)] bg-slate-950/95 border border-white/10 rounded-[2.25rem] p-5 shadow-2xl backdrop-blur-2xl z-[10000] flex flex-col select-none overflow-hidden"
+                  className="settings-theme-container relative mt-[60px] mb-auto w-full max-h-[calc(100dvh-5.5rem)] bg-slate-950/95 border border-white/10 rounded-[2.25rem] p-5 shadow-2xl backdrop-blur-2xl z-[10000] flex flex-col select-none overflow-hidden"
                 >
                   {/* Header */}
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5 mb-4 shrink-0">

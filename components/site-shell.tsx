@@ -147,20 +147,24 @@ export async function SiteShell({
       ) : !hideFooter ? (
         <footer className={cn("relative mx-auto px-6 pb-20 pt-16 snap-start", maxWidthByConfig[config.containerWidth])}>
           <div className="gradient-line" />
-          <div className="flex flex-col justify-between gap-8 py-10 text-sm text-slate-300/80 md:flex-row md:items-center">
-            <div className="space-y-2">
-              <p className="font-bold text-white">{config.siteName}</p>
-              <p>{config.footerText}</p>
+          <div className="flex flex-col items-center md:items-stretch justify-between gap-8 py-10 text-sm text-slate-300/80 md:flex-row md:items-center">
+            <div className="space-y-1 md:space-y-2 text-center md:text-left">
+              <p className="font-bold text-white text-[10px] md:text-sm uppercase md:normal-case tracking-[0.2em] md:tracking-normal opacity-60 md:opacity-100">
+                {config.siteName}
+              </p>
+              <p className="text-[10px] md:text-sm opacity-40 md:opacity-100">
+                {config.footerText}
+              </p>
             </div>
-            <div className="flex flex-col gap-6 md:items-end">
-              <div className="flex flex-wrap gap-6 font-medium">
+            <div className="flex flex-col items-center md:items-end gap-6">
+              <div className="hidden md:flex flex-wrap gap-6 font-medium">
                 {config.footerLinks.map((link) => (
                   <Link key={link.label} href={link.href} className="hover:text-[color:var(--shell-accent)] transition-colors">
                     {link.label}
                   </Link>
                 ))}
               </div>
-              <p className="text-[10px] uppercase tracking-[0.2em] opacity-40">
+              <p className="text-[10px] uppercase tracking-[0.2em] opacity-40 text-center md:text-right">
                 © {new Date().getFullYear()} {config.siteName}. All rights reserved.
               </p>
             </div>
