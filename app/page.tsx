@@ -1,4 +1,4 @@
-import Link from "next/link"; 
+import Link from "next/link";
 
 import { ArrowRight, PenTool } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
@@ -57,7 +57,7 @@ export default async function HomePage() {
       </MotionSection>
 
       <MotionSection className="site-container px-6 overflow-hidden md:overflow-visible min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
-        <MotionDiv 
+        <MotionDiv
           variants={{
             hidden: { opacity: 0, x: -20 },
             visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: [0.32, 0.72, 0, 1] } }
@@ -76,7 +76,7 @@ export default async function HomePage() {
         </MotionDiv>
 
         {/* Mobile: Selected Works Stack */}
-        <DynamicStackedDeck 
+        <DynamicStackedDeck
           items={featuredCaseStudies}
           type="works"
           height="min(560px, 65vh)"
@@ -89,8 +89,8 @@ export default async function HomePage() {
           {featuredCaseStudies.map((casestudy, index) => {
             const isFeatured = index === 0;
             return (
-              <MotionDiv 
-                key={casestudy.slug} 
+              <MotionDiv
+                key={casestudy.slug}
                 className={isFeatured ? "lg:col-span-2" : ""}
                 whileHover={{ y: -8, scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
@@ -130,7 +130,7 @@ export default async function HomePage() {
           </MotionDiv>
 
           <div className="md:hidden mt-4">
-            <StackedDeck 
+            <StackedDeck
               items={services.slice(0, 4)}
               type="services"
               height="min(380px, 50vh)"
@@ -140,7 +140,7 @@ export default async function HomePage() {
 
           <div className="hidden md:grid gap-4 md:grid-cols-2">
             {services.slice(0, 4).map((service) => (
-              <MotionDiv 
+              <MotionDiv
                 key={service.slug}
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -157,7 +157,7 @@ export default async function HomePage() {
       </MotionSection>
 
       <MotionSection className="site-container px-6 min-h-[100dvh] flex flex-col justify-center py-12 md:min-h-0 md:snap-none md:py-20 scroll-mt-24">
-        <MotionDiv 
+        <MotionDiv
           variants={{
             hidden: { opacity: 0, x: 20 },
             visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: [0.32, 0.72, 0, 1] } }
@@ -174,7 +174,7 @@ export default async function HomePage() {
         </MotionDiv>
 
         {/* Mobile: Products Stack */}
-        <DynamicStackedDeck 
+        <DynamicStackedDeck
           items={featuredProducts}
           type="products"
           height="min(500px, 60vh)"
@@ -184,8 +184,8 @@ export default async function HomePage() {
 
         <div className="hidden mt-10 md:grid gap-5 md:grid-cols-3">
           {featuredProducts.map((product) => (
-            <MotionDiv 
-              key={product.slug} 
+            <MotionDiv
+              key={product.slug}
               whileHover={{ y: -8, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
             >
@@ -213,7 +213,7 @@ export default async function HomePage() {
         <div className="md:hidden">
           <Eyebrow className="text-laser">Field notes</Eyebrow>
           <h2 className="mt-4 mb-8 text-3xl font-black tracking-[-0.05em] text-white leading-tight">Technical Insights & Engineering Notes.</h2>
-          <DynamicStackedDeck 
+          <DynamicStackedDeck
             items={latestNotes}
             type="notes"
             height="min(480px, 55vh)"
@@ -221,7 +221,7 @@ export default async function HomePage() {
           />
         </div>
 
-        <MotionDiv 
+        <MotionDiv
           variants={{
             hidden: { opacity: 0, y: 30 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.32, 0.72, 0, 1] } }

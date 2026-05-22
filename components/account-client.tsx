@@ -17,10 +17,11 @@ import {
   X,
   Save,
   Check,
-  LogOut
+  LogOut,
+  Loader2
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { cn, money } from "@/lib/utils";
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -174,7 +175,7 @@ export function AccountClient() {
     cart: []
   });
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"overview" | "notes" | "todos">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "notes" | "todos" | "cart" | "saved-products" | "saved-articles">("overview");
   
   const { data: session } = useSession();
   const router = useRouter();
@@ -182,6 +183,12 @@ export function AccountClient() {
 
   // Selected note for immersive reading
   const [selectedNote, setSelectedNote] = useState<QuickNote | null>(null);
+
+  // Checkout states
+  const [checkoutEmail, setCheckoutEmail] = useState("demo-checkout@sky.local");
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
+  const [checkoutSuccessOrders, setCheckoutSuccessOrders] = useState<any[] | null>(null);
+  const [isCheckoutSuccessOpen, setIsCheckoutSuccessOpen] = useState(false);
 
   // Helper methods
   const getNoteTitle = (content: string) => {
@@ -274,6 +281,99 @@ export function AccountClient() {
       clearInterval(interval);
     };
   }, []);
+
+  useEffect(() => {
+    if (session?.user?.email) {
+      setCheckoutEmail(session.user.email);
+    } else if (localUser?.username && localUser.username !== "guest") {
+      setCheckoutEmail(localUser.username);
+    }
+  }, [session, localUser]);
+
+  const handleProceedToCheckout = async () => {
+    if (data.cart.length === 0) return;
+    setIsCheckoutLoading(true);
+    try {
+      const response = await fetch("/api/cart/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: data.cart,
+          email: checkoutEmail || "demo-checkout@sky.local",
+        }),
+      });
+
+      const resData = await response.json();
+      if (resData.success) {
+        // Clear all cart items in IndexedDB
+        for (const item of data.cart) {
+          await skyDB.removeFromCart(item.id);
+        }
+        setCheckoutSuccessOrders(resData.orders);
+        setIsCheckoutSuccessOpen(true);
+      } else {
+        alert(resData.error || "Checkout failed");
+      }
+    } catch (e) {
+      console.error("Failed to checkout cart items", e);
+      alert("An unexpected error occurred during checkout.");
+    } finally {
+      setIsCheckoutLoading(false);
+    }
+  };
+
+  const handleDirectBuyProduct = async (product: any) => {
+    setIsCheckoutLoading(true);
+    try {
+      const response = await fetch("/api/cart/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: [{
+            id: product.id,
+            title: product.title,
+            priceCents: product.priceCents,
+            currency: product.currency || "usd",
+            slug: product.slug,
+            image: product.image || ""
+          }],
+          email: checkoutEmail || "demo-checkout@sky.local",
+        }),
+      });
+
+      const resData = await response.json();
+      if (resData.success) {
+        // Also remove from cart if it was in the cart
+        await skyDB.removeFromCart(product.id);
+        setCheckoutSuccessOrders(resData.orders);
+        setIsCheckoutSuccessOpen(true);
+      } else {
+        alert(resData.error || "Checkout failed");
+      }
+    } catch (e) {
+      console.error("Direct buy failed:", e);
+      alert("An unexpected error occurred during direct checkout.");
+    } finally {
+      setIsCheckoutLoading(false);
+    }
+  };
+
+  const handleToggleCartItem = async (item: any) => {
+    const isAlreadyInCart = data.cart.some((cartItem: any) => cartItem.id === item.id || cartItem.slug === item.slug);
+    if (isAlreadyInCart) {
+      await skyDB.removeFromCart(item.id);
+    } else {
+      await skyDB.addToCart({
+        id: item.id,
+        title: item.title,
+        priceCents: item.priceCents,
+        currency: item.currency || "usd",
+        slug: item.slug,
+        image: item.image || "",
+        timestamp: Date.now()
+      });
+    }
+  };
 
   const handleLogout = async () => {
     if (session) {
@@ -777,21 +877,32 @@ ${rawNote}
       ) : (
           <>
             {/* Tabs */}
-            <div className="flex items-center gap-2 p-1 rounded-2xl bg-white/5 border border-white/10 w-fit mx-auto md:mx-0">
-              {["overview", "notes", "todos"].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab as any)}
-                  className={cn(
-                    "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
-                    activeTab === tab 
-                      ? "bg-white text-black shadow-glow" 
-                      : "text-slate-500 hover:text-white"
-                  )}
-                >
-                  {tab}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10 w-fit mx-auto md:mx-0">
+              {[
+                { id: "overview", label: "Overview" },
+                { id: "notes", label: `Notes (${data.notes.length})` },
+                { id: "todos", label: `Focus List (${data.todos.length})` },
+                { id: "cart", label: `Cart (${data.cart.length})`, icon: ShoppingCart },
+                { id: "saved-products", label: `Liked Products (${data.favorites.length})`, icon: Heart },
+                { id: "saved-articles", label: `Bookmarks (${data.savedPosts.length})`, icon: Bookmark },
+              ].map((tab) => {
+                const IconComponent = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as any)}
+                    className={cn(
+                      "flex items-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-300",
+                      activeTab === tab.id 
+                        ? "bg-white text-black shadow-glow" 
+                        : "text-slate-400 hover:text-white hover:bg-white/[0.02]"
+                    )}
+                  >
+                    {IconComponent && <IconComponent size={12} className={cn(tab.id === 'saved-products' && activeTab !== tab.id ? "text-rose-500" : tab.id === 'saved-articles' && activeTab !== tab.id ? "text-amber-500" : "")} />}
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <AnimatePresence mode="wait">
@@ -887,6 +998,31 @@ ${rawNote}
                     </div>
 
                   </div>
+
+                  {/* Stats */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-60 hover:opacity-100 transition-opacity pt-6">
+                     <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
+                       <div className="space-y-1">
+                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Marketplace</p>
+                         <h4 className="text-xl font-bold text-white">{data.cart.length} Items in Cart</h4>
+                       </div>
+                       <ShoppingCart size={24} className="text-[color:var(--shell-accent)]" />
+                     </div>
+                     <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
+                       <div className="space-y-1">
+                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Favorites</p>
+                         <h4 className="text-xl font-bold text-white">{data.favorites.length} Liked Items</h4>
+                       </div>
+                       <Heart size={24} className="text-rose-500" />
+                     </div>
+                     <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
+                       <div className="space-y-1">
+                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Reading List</p>
+                         <h4 className="text-xl font-bold text-white">{data.savedPosts.length} Saved Posts</h4>
+                       </div>
+                       <Bookmark size={24} className="text-amber-500" />
+                     </div>
+                  </div>
                 </motion.div>
               )}
 
@@ -941,32 +1077,451 @@ ${rawNote}
                    </button>
                 </motion.div>
               )}
-            </AnimatePresence>
 
-            {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-60 hover:opacity-100 transition-opacity pt-12">
-                 <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
-                   <div className="space-y-1">
-                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Marketplace</p>
-                     <h4 className="text-xl font-bold text-white">{data.cart.length} Items in Cart</h4>
-                   </div>
-                   <ShoppingCart size={24} className="text-[color:var(--shell-accent)]" />
-                 </div>
-                 <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
-                   <div className="space-y-1">
-                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Favorites</p>
-                     <h4 className="text-xl font-bold text-white">{data.favorites.length} Liked Items</h4>
-                   </div>
-                   <Heart size={24} className="text-rose-500" />
-                 </div>
-                 <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-between">
-                  <div className="space-y-1">
-                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Reading List</p>
-                     <h4 className="text-xl font-bold text-white">{data.savedPosts.length} Saved Posts</h4>
-                   </div>
-                   <Bookmark size={24} className="text-amber-500" />
+              {/* Todos Full View */}
+              {activeTab === "todos" && (
+                <motion.div
+                  key="todos"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="space-y-6"
+                >
+                  <div className="flex items-center justify-between px-2">
+                    <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                      <CheckCircle2 size={24} className="text-blue-400" /> Focus List & Tasks
+                    </h2>
+                    <button
+                      onClick={addNewTodo}
+                      className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[color:var(--shell-accent)] hover:text-white transition-all text-xs font-black uppercase tracking-widest shadow-soft"
+                    >
+                      + Add Task
+                    </button>
                   </div>
-             </div>
+
+                  <div className="space-y-3 p-8 rounded-[2.5rem] bg-white/5 border border-white/10 max-w-2xl">
+                    {data.todos.map((todo: ToDoItem) => (
+                      <div key={todo.id} className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/5 transition-colors group">
+                        <button onClick={() => handleToggleTodo(todo)} className={cn("shrink-0 transition-colors", todo.completed ? "text-emerald-500" : "text-slate-600 hover:text-slate-400")}>
+                          {todo.completed ? <CheckCircle2 size={22} /> : <Circle size={22} />}
+                        </button>
+                        {editingId === todo.id ? (
+                          <input
+                            type="text"
+                            value={editValue}
+                            onChange={(e) => setEditValue(e.target.value)}
+                            onBlur={() => saveEdit("todos", todo)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") saveEdit("todos", todo);
+                              if (e.key === "Escape") setEditingId(null);
+                            }}
+                            className="flex-1 bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[color:var(--shell-accent)]"
+                            autoFocus
+                          />
+                        ) : (
+                          <span 
+                            onClick={() => startEdit(todo.id, todo.text)}
+                            className={cn("flex-1 text-sm font-medium transition-all cursor-pointer hover:text-white", todo.completed ? "text-slate-600 line-through" : "text-slate-200")}
+                          >
+                            {todo.text}
+                          </span>
+                        )}
+                        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <button 
+                            onClick={() => startEdit(todo.id, todo.text)}
+                            className="p-1.5 rounded-lg bg-white/5 text-slate-500 hover:text-white hover:bg-white/10 transition-colors"
+                          >
+                            <Edit3 size={13} />
+                          </button>
+                          <button 
+                            onClick={() => handleDelete("todos", todo.id)}
+                            className="p-1.5 rounded-lg bg-white/5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                    {data.todos.length === 0 && (
+                      <div className="p-12 rounded-3xl border border-dashed border-white/10 text-center text-slate-500 italic text-sm">
+                        No tasks yet. Click "Add Task" to start focusing.
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Cart Tab */}
+              {activeTab === "cart" && (
+                <motion.div
+                  key="cart"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="space-y-8"
+                >
+                  <div className="flex items-center justify-between px-2">
+                    <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                      <ShoppingCart size={24} className="text-[color:var(--shell-accent)]" /> Your Shopping Cart
+                    </h2>
+                    <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">{data.cart.length} assets selected</span>
+                  </div>
+
+                  {data.cart.length === 0 ? (
+                    <div className="p-16 rounded-[2rem] border border-dashed border-white/10 text-center space-y-4 bg-white/[0.01]">
+                      <div className="mx-auto h-12 w-12 rounded-2xl bg-white/[0.03] border border-white/10 grid place-items-center text-slate-500">
+                        <ShoppingCart size={20} />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-slate-300 font-bold text-base">Your cart is empty</p>
+                        <p className="text-slate-500 text-xs max-w-sm mx-auto">Explore our creator assets store to discover game templates, modular UI kits, custom shaders, and interactive tools.</p>
+                      </div>
+                      <button
+                        onClick={() => router.push("/store")}
+                        className="mt-2 px-5 py-2.5 rounded-full bg-white text-black hover:bg-[color:var(--shell-accent)] hover:text-white transition-all text-xs font-black uppercase tracking-widest shadow-soft hover:shadow-glow"
+                      >
+                        Go to Store
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                      {/* Cart Items List */}
+                      <div className="lg:col-span-2 space-y-4">
+                        {data.cart.map((item: any) => (
+                          <div
+                            key={item.id}
+                            className="flex items-center gap-5 p-5 rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all group relative overflow-hidden"
+                          >
+                            {/* Product Image */}
+                            <div className="h-16 w-16 shrink-0 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden relative">
+                              {item.image ? (
+                                <img src={item.image} alt={item.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform" />
+                              ) : (
+                                <div className="h-full w-full grid place-items-center text-slate-500"><ShoppingCart size={20} /></div>
+                              )}
+                            </div>
+
+                            {/* Title & Slug */}
+                            <div className="flex-1 min-w-0 space-y-1">
+                              <h4
+                                onClick={() => router.push(`/store/product/${item.slug}`)}
+                                className="font-black text-white hover:text-[color:var(--shell-accent)] transition-colors cursor-pointer truncate text-sm md:text-base leading-none"
+                              >
+                                {item.title}
+                              </h4>
+                              <p className="text-slate-500 text-[10px] uppercase font-bold tracking-widest">Slug: {item.slug}</p>
+                            </div>
+
+                            {/* Price & Remove */}
+                            <div className="flex items-center gap-6 shrink-0">
+                              <span className="font-mono font-bold text-white text-sm md:text-base">
+                                {money(item.priceCents, item.currency)}
+                              </span>
+                              <button
+                                onClick={async () => {
+                                  await skyDB.removeFromCart(item.id);
+                                }}
+                                className="p-2.5 rounded-xl bg-white/5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                                title="Remove from Cart"
+                              >
+                                <Trash2 size={16} />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Order Summary Sidebar */}
+                      <div className="space-y-4">
+                        <div className="p-6 rounded-[2rem] bg-white/5 border border-white/10 space-y-6">
+                          <h3 className="text-sm font-black uppercase tracking-widest text-slate-400">Order Summary</h3>
+
+                          <div className="space-y-3.5 border-b border-white/5 pb-4">
+                            <div className="flex justify-between items-center text-xs font-medium text-slate-400">
+                              <span>Items Total ({data.cart.length})</span>
+                              <span className="font-mono text-white">{money(data.cart.reduce((acc: number, item: any) => acc + item.priceCents, 0))}</span>
+                            </div>
+                            <div className="flex justify-between items-center text-xs font-medium text-slate-400">
+                              <span>Estimated Taxes & Fees</span>
+                              <span className="font-mono text-white">{money(0)}</span>
+                            </div>
+                          </div>
+
+                          {/* Total */}
+                          <div className="flex justify-between items-center text-sm font-black text-white">
+                            <span>Total Price</span>
+                            <span className="font-mono text-lg text-[color:var(--shell-accent)]">
+                              {money(data.cart.reduce((acc: number, item: any) => acc + item.priceCents, 0))}
+                            </span>
+                          </div>
+
+                          {/* Email input for receipt */}
+                          <div className="space-y-2 pt-2">
+                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block">
+                              Billing / Receipt Email
+                            </label>
+                            <input
+                              type="email"
+                              value={checkoutEmail}
+                              onChange={(e) => setCheckoutEmail(e.target.value)}
+                              placeholder="you@example.com"
+                              className="w-full bg-black/40 border border-white/10 focus:border-[color:var(--shell-accent)] rounded-2xl px-4 py-3 text-xs text-white focus:outline-none placeholder-slate-500 transition-colors font-semibold"
+                            />
+                          </div>
+
+                          {/* Checkout Button */}
+                          <button
+                            onClick={handleProceedToCheckout}
+                            disabled={isCheckoutLoading}
+                            className="w-full py-4 rounded-2xl bg-[color:var(--shell-accent)] text-white hover:bg-[color:var(--shell-accent)]/80 text-xs font-black uppercase tracking-widest transition-all duration-300 shadow-glow flex items-center justify-center gap-2 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50"
+                          >
+                            {isCheckoutLoading ? (
+                              <>
+                                <Loader2 size={16} className="animate-spin" />
+                                <span>Processing...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Check size={16} />
+                                <span>Proceed to Checkout</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
+              {/* Saved Products Tab */}
+              {activeTab === "saved-products" && (
+                <motion.div
+                  key="saved-products"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="space-y-8"
+                >
+                  <div className="flex items-center justify-between px-2">
+                    <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                      <Heart size={24} className="text-rose-500" /> Liked Products
+                    </h2>
+                    <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">{data.favorites.length} products saved</span>
+                  </div>
+
+                  {data.favorites.length === 0 ? (
+                    <div className="p-16 rounded-[2rem] border border-dashed border-white/10 text-center space-y-4 bg-white/[0.01]">
+                      <div className="mx-auto h-12 w-12 rounded-2xl bg-white/[0.03] border border-white/10 grid place-items-center text-slate-500">
+                        <Heart size={20} />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-slate-300 font-bold text-base">No saved products yet</p>
+                        <p className="text-slate-500 text-xs max-w-sm mx-auto">Click the heart icon on any asset in the store to save it to your wishlist here.</p>
+                      </div>
+                      <button
+                        onClick={() => router.push("/store")}
+                        className="mt-2 px-5 py-2.5 rounded-full bg-white text-black hover:bg-rose-500 hover:text-white transition-all text-xs font-black uppercase tracking-widest shadow-soft"
+                      >
+                        Browse Assets
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {data.favorites.map((item: any) => (
+                        <div
+                          key={item.id}
+                          className="group rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all overflow-hidden flex flex-col justify-between"
+                        >
+                          {item.image ? (
+                            <div
+                              style={{ backgroundImage: `url(${item.image})`, backgroundSize: "cover", backgroundPosition: "center" }}
+                              className="h-40 w-full border-b border-white/5 group-hover:scale-102 transition-transform duration-500"
+                            />
+                          ) : (
+                            <div className="h-40 w-full bg-slate-800 grid place-items-center text-slate-600 border-b border-white/5">
+                              <Heart size={32} />
+                            </div>
+                          )}
+
+                          <div className="p-6 space-y-4 flex flex-col flex-1 justify-between">
+                            {(() => {
+                              const isAlreadyInCart = data.cart.some((cartItem: any) => cartItem.id === item.id || cartItem.slug === item.slug);
+                              return (
+                                <>
+                                  <div className="space-y-2">
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-[10px] font-black uppercase tracking-widest text-rose-400">Store Asset</span>
+                                      <span className="font-mono text-sm font-bold text-white">
+                                        {money(item.priceCents, item.currency)}
+                                      </span>
+                                    </div>
+                                    <h4
+                                      onClick={() => router.push(`/store/product/${item.slug}`)}
+                                      className="text-base font-black text-white hover:text-[color:var(--shell-accent)] cursor-pointer transition-colors leading-tight"
+                                    >
+                                      {item.title}
+                                    </h4>
+                                    <p className="text-slate-500 text-[10px] uppercase font-bold tracking-widest">Slug: {item.slug}</p>
+                                  </div>
+
+                                  {/* Direct purchase & Cart controls */}
+                                  <div className="flex items-center gap-2 pt-1.5">
+                                    <button
+                                      onClick={() => handleDirectBuyProduct(item)}
+                                      className="flex-1 py-2.5 rounded-2xl bg-[color:var(--shell-accent)] text-white hover:bg-[color:var(--shell-accent)]/80 text-[10px] font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-[0.98] shadow-soft flex items-center justify-center gap-1.5"
+                                    >
+                                      <Check size={11} />
+                                      <span>Buy Now</span>
+                                    </button>
+                                    <button
+                                      onClick={() => handleToggleCartItem(item)}
+                                      className={cn(
+                                        "p-2.5 rounded-2xl border transition-all hover:scale-105 active:scale-95",
+                                        isAlreadyInCart
+                                          ? "border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)] text-[color:var(--shell-accent)] shadow-glow"
+                                          : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-[#ffcf70]/40 hover:bg-[#ffcf70]/10 hover:text-[#ffcf70]"
+                                      )}
+                                      title={isAlreadyInCart ? "Remove from Cart" : "Add to Cart"}
+                                    >
+                                      {isAlreadyInCart ? <Check size={14} /> : <ShoppingCart size={14} />}
+                                    </button>
+                                  </div>
+                                </>
+                              );
+                            })()}
+
+                            <div className="flex items-center justify-between border-t border-white/5 pt-4">
+                              <button
+                                onClick={() => router.push(`/store/product/${item.slug}`)}
+                                className="px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all text-[10px] font-black uppercase tracking-widest"
+                              >
+                                View Details
+                              </button>
+                              <button
+                                onClick={async () => {
+                                  await skyDB.deleteFavorite(item.id);
+                                }}
+                                className="p-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white transition-all"
+                                title="Remove from favorites"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
+              {/* Saved Articles Tab */}
+              {activeTab === "saved-articles" && (
+                <motion.div
+                  key="saved-articles"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="space-y-8"
+                >
+                  <div className="flex items-center justify-between px-2">
+                    <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                      <Bookmark size={24} className="text-amber-500" /> Bookmarks & Reading List
+                    </h2>
+                    <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">{data.savedPosts.length} articles bookmarked</span>
+                  </div>
+
+                  {data.savedPosts.length === 0 ? (
+                    <div className="p-16 rounded-[2rem] border border-dashed border-white/10 text-center space-y-4 bg-white/[0.01]">
+                      <div className="mx-auto h-12 w-12 rounded-2xl bg-white/[0.03] border border-white/10 grid place-items-center text-slate-500">
+                        <Bookmark size={20} />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-slate-300 font-bold text-base">Your reading list is empty</p>
+                        <p className="text-slate-500 text-xs max-w-sm mx-auto">Save interesting blogs, essays, and creative case studies to read later.</p>
+                      </div>
+                      <button
+                        onClick={() => router.push("/blogs")}
+                        className="mt-2 px-5 py-2.5 rounded-full bg-white text-black hover:bg-amber-500 hover:text-white transition-all text-xs font-black uppercase tracking-widest shadow-soft"
+                      >
+                        Explore Blogs
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {data.savedPosts.map((item: any) => {
+                        const typeLabel =
+                          item.type === "blogs"
+                            ? "Blog Post"
+                            : item.type === "writings"
+                            ? "Essay / Writing"
+                            : item.type === "casestudies"
+                            ? "Case Study"
+                            : "Article";
+
+                        const typeColor =
+                          item.type === "blogs"
+                            ? "text-emerald-400 border-emerald-500/20 bg-emerald-500/5"
+                            : item.type === "writings"
+                            ? "text-[#ffd08a] border-[#ffd08a]/20 bg-[#ffd08a]/5"
+                            : "text-[color:var(--shell-accent)] border-[color:var(--shell-accent-soft)] bg-[color:var(--shell-accent-bg)]";
+
+                        return (
+                          <div
+                            key={item.id}
+                            className="group rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all p-6 flex flex-col justify-between gap-6"
+                          >
+                            <div className="space-y-3.5">
+                              <div className="flex items-center justify-between">
+                                <span className={cn("px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider border", typeColor)}>
+                                  {typeLabel}
+                                </span>
+                                <span className="text-[10px] text-slate-500 font-semibold">
+                                  {item.timestamp ? new Date(item.timestamp).toLocaleDateString() : ""}
+                                </span>
+                              </div>
+
+                              <div className="space-y-1.5">
+                                <h4
+                                  onClick={() => router.push(`/${item.type}/${item.slug}`)}
+                                  className="text-lg font-black text-white hover:text-[color:var(--shell-accent)] cursor-pointer transition-colors leading-snug"
+                                >
+                                  {item.title}
+                                </h4>
+                                {item.summary && (
+                                  <p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">
+                                    {item.summary}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between border-t border-white/5 pt-4">
+                              <button
+                                onClick={() => router.push(`/${item.type}/${item.slug}`)}
+                                className="px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all text-[10px] font-black uppercase tracking-widest"
+                              >
+                                Read Article
+                              </button>
+                              <button
+                                onClick={async () => {
+                                  await skyDB.deleteSavedPost(item.slug);
+                                }}
+                                className="p-2 rounded-xl bg-amber-500/10 text-amber-400 hover:bg-amber-500 hover:text-white transition-all"
+                                title="Remove from Reading List"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </>
         )}
       </AnimatePresence>
@@ -1132,6 +1687,85 @@ ${rawNote}
                   className="px-5 py-2.5 rounded-xl bg-[color:var(--shell-accent)] text-white hover:bg-[color:var(--shell-accent)]/80 text-xs font-bold uppercase tracking-widest transition-colors shadow-glow"
                 >
                   Add Task
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Checkout Success Modal */}
+      <AnimatePresence>
+        {isCheckoutSuccessOpen && checkoutSuccessOrders && (
+          <div className="fixed inset-0 z-[150] grid place-items-center p-6">
+            {/* Backdrop */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsCheckoutSuccessOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+            />
+            {/* Content */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-slate-900/90 shadow-2xl backdrop-blur-2xl flex flex-col max-h-[90vh]"
+            >
+              {/* Dynamic Grid Background Overlay */}
+              <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:1.25rem_1.25rem]" />
+
+              <div className="p-8 space-y-6 overflow-y-auto custom-scrollbar flex-1 relative z-10 text-center">
+                {/* Success Icon */}
+                <div className="mx-auto h-16 w-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 grid place-items-center text-emerald-400 mb-4 animate-pulse">
+                  <CheckCircle2 size={32} />
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-2xl font-black text-white tracking-tight">Order Placed Successfully!</h3>
+                  <p className="text-slate-400 text-xs max-w-sm mx-auto">
+                    Your demo payment was processed, and developer license keys have been generated.
+                  </p>
+                </div>
+
+                {/* Email Confirmation */}
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                  <span>Receipt Sent to:</span>
+                  <span className="text-[color:var(--shell-accent)] font-semibold">{checkoutEmail}</span>
+                </div>
+
+                {/* Orders list */}
+                <div className="space-y-3 text-left pt-2">
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Order Items ({checkoutSuccessOrders.length})</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                    {checkoutSuccessOrders.map((order: any) => (
+                      <div key={order.id} className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
+                        <div className="flex justify-between items-start gap-4">
+                          <span className="text-xs font-black text-white">{order.productTitle}</span>
+                          <span className="font-mono text-xs font-bold text-emerald-400">{money(order.totalCents, order.currency)}</span>
+                        </div>
+                        <div className="flex justify-between items-center text-[9px] text-slate-500 font-semibold">
+                          <span>ID: {order.id}</span>
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[8px] uppercase tracking-wider font-bold">Demo License Active</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer text */}
+                <p className="text-[10px] text-slate-500 italic leading-relaxed pt-2">
+                  💡 This is a local demo workspace. These order entries have been written to orders.json.
+                </p>
+              </div>
+
+              <div className="p-6 border-t border-white/5 bg-slate-900/40 flex justify-end">
+                <button 
+                  onClick={() => setIsCheckoutSuccessOpen(false)}
+                  className="px-6 py-3 rounded-xl bg-white text-black hover:bg-[color:var(--shell-accent)] hover:text-white text-xs font-bold uppercase tracking-widest transition-all shadow-glow hover:scale-105 active:scale-95"
+                >
+                  Done
                 </button>
               </div>
             </motion.div>

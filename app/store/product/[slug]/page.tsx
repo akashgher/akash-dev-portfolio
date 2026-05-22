@@ -7,6 +7,7 @@ import { Badge, Card, Eyebrow } from "@/components/ui";
 import { getAllProducts, getProductBySlug } from "@/lib/content";
 import { money } from "@/lib/utils";
 import { RecommendedProducts } from "@/components/recommended-products";
+import { ProductInteractiveActions } from "@/components/product-interactive-actions";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -67,12 +68,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Starting at</p>
                 <p className="mt-2 text-4xl font-black text-orbit">{money(product.priceCents, product.currency)}</p>
               </div>
-              <form action="/api/stripe/checkout" method="post">
-                <input type="hidden" name="productSlug" value={product.slug} />
-                <button className="inline-flex items-center gap-2 rounded-full bg-orbit px-6 py-3 text-sm font-black text-[#25110d] transition hover:-translate-y-0.5 hover:bg-white">
-                  Buy now <Download size={16} />
-                </button>
-              </form>
+              <div className="flex flex-wrap items-center gap-3">
+                <ProductInteractiveActions product={product} />
+                <form action="/api/stripe/checkout" method="post">
+                  <input type="hidden" name="productSlug" value={product.slug} />
+                  <button className="inline-flex items-center gap-2 rounded-full bg-orbit px-6 py-3 text-sm font-black text-[#25110d] transition hover:-translate-y-0.5 hover:bg-white">
+                    Buy now <Download size={16} />
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
 

@@ -89,7 +89,12 @@ export default async function WritingPage({ params }: { params: Promise<{ slug: 
               </Link>
             ))}
           </div>
-          <ArticleActions title={post.frontmatter.title} />
+          <ArticleActions 
+            title={post.frontmatter.title} 
+            slug={slug}
+            type="writings"
+            summary={post.frontmatter.summary || post.frontmatter.excerpt}
+          />
         </div>
 
         <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} tone="paper" label="Essay visual" className="mt-12 min-h-80 rounded-[2rem] border border-white/10 shadow-glow" />

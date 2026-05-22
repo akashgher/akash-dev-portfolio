@@ -91,7 +91,12 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
               </Link>
             ))}
           </div>
-          <ArticleActions title={post.frontmatter.title} />
+          <ArticleActions 
+            title={post.frontmatter.title} 
+            slug={slug}
+            type="blogs"
+            summary={post.frontmatter.summary || post.frontmatter.excerpt}
+          />
         </div>
 
         <div className="mt-12">

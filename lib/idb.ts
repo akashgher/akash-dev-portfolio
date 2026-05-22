@@ -204,6 +204,11 @@ export class SkyDB {
     return this.performTransaction("favorites", "readwrite", (store) => store.put(fav));
   }
 
+  async deleteFavorite(id: string): Promise<void> {
+    await this.init();
+    return this.performTransaction("favorites", "readwrite", (store) => store.delete(id));
+  }
+
   async getAllFavorites(): Promise<any[]> {
     await this.init();
     return this.performTransaction("favorites", "readonly", (store) => store.getAll()) as Promise<any[]>;
@@ -220,10 +225,20 @@ export class SkyDB {
     return this.performTransaction("saved_posts", "readonly", (store) => store.getAll()) as Promise<any[]>;
   }
 
+  async deleteSavedPost(id: string): Promise<void> {
+    await this.init();
+    return this.performTransaction("saved_posts", "readwrite", (store) => store.delete(id));
+  }
+
   // --- Cart ---
   async addToCart(item: any): Promise<void> {
     await this.init();
     return this.performTransaction("cart", "readwrite", (store) => store.put(item));
+  }
+
+  async removeFromCart(id: string): Promise<void> {
+    await this.init();
+    return this.performTransaction("cart", "readwrite", (store) => store.delete(id));
   }
 
   async getCart(): Promise<any[]> {

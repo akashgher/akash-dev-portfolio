@@ -93,7 +93,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   </Link>
                 ))}
               </div>
-              <ArticleActions title={project.frontmatter.title} />
+              <ArticleActions 
+                title={project.frontmatter.title} 
+                slug={slug}
+                type="casestudies"
+                summary={project.frontmatter.summary || project.frontmatter.impact}
+              />
             </div>
 
             <p className="mt-8 max-w-3xl text-pretty text-xl leading-9 text-slate-200/80">{project.frontmatter.summary}</p>

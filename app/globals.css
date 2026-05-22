@@ -2201,4 +2201,9 @@ html[data-mode="light"] .chat-widget-settings-menu {
     mix-blend-mode: normal !important;
     opacity: 1 !important;
   }
+}
+
+/* Pinned Navbar Display Settings */
+html[data-nav-pinned="false"] .site-header {
+  position: relative !important;
 }

@@ -10,6 +10,15 @@ const TechOrbit = dynamic(() => import("@/components/tech-orbit").then((mod) => 
   loading: () => <div className="h-[740px] w-full rounded-[2.5rem] bg-[#161122]/40 animate-pulse" />,
 });
 
+const CareerTimeline = dynamic(
+  () => import("@/components/CareerTimeline").then((mod) => mod.CareerTimeline),
+  {
+    loading: () => (
+      <div className="mx-auto h-[480px] w-full max-w-2xl animate-pulse rounded-[1.75rem] bg-[#161122]/40" />
+    ),
+  },
+);
+
 export default async function AboutPage() {
   const config = await getSiteConfig();
   const { about } = config;
@@ -46,6 +55,11 @@ export default async function AboutPage() {
             </Card>
           ))}
         </div>
+      </section>
+
+      {/* ── Career Journey / Timeline ─────────────────── */}
+      <section id="timeline" className="site-container px-6 py-20 md:py-32">
+        <CareerTimeline />
       </section>
 
       <section className="site-container px-6 py-20 md:py-32">
