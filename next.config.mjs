@@ -5,6 +5,7 @@ const nextConfig = {
   },
   allowedDevOrigins: ['192.168.1.4'],
   transpilePackages: ["lucide-react"],
+  devIndicators: false,
   // Trigger restart to resolve compilation hang
 };
 

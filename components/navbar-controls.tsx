@@ -77,6 +77,7 @@ export function NavbarControls({
   const [categoryBarEnabled, setCategoryBarEnabled] = useState(true);
   const [topicBarTopMount, setTopicBarTopMount] = useState(true);
   const [mobileWidgetEnabled, setMobileWidgetEnabled] = useState(true);
+  const [autoFullscreen, setAutoFullscreen] = useState(true);
 
   const { data: session } = useSession();
   const [accountHref, setAccountHref] = useState("/login");
@@ -137,7 +138,36 @@ export function NavbarControls({
     const isMobileWidget = storedMobile === null ? true : storedMobile !== "disabled";
     setMobileWidgetEnabled(isMobileWidget);
     document.documentElement.dataset.mobileWidget = isMobileWidget ? "enabled" : "disabled";
+
+    const storedFS = window.localStorage.getItem("sky-auto-fullscreen");
+    const isFS = storedFS === null ? true : storedFS === "true";
+    setAutoFullscreen(isFS);
   }, []);
+
+  // Listen for the first touch or click interaction to auto-open fullscreen in mobile portrait mode
+  useEffect(() => {
+    if (!autoFullscreen) return;
+
+    const handleFirstInteraction = () => {
+      const isMobilePortrait = window.innerWidth < 768 && window.matchMedia("(orientation: portrait)").matches;
+      if (isMobilePortrait && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch((err) => {
+          console.warn("Auto-fullscreen request failed:", err);
+        });
+      }
+      cleanup();
+    };
+
+    const cleanup = () => {
+      document.removeEventListener("touchstart", handleFirstInteraction);
+      document.removeEventListener("click", handleFirstInteraction);
+    };
+
+    document.addEventListener("touchstart", handleFirstInteraction);
+    document.addEventListener("click", handleFirstInteraction);
+
+    return cleanup;
+  }, [autoFullscreen]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -167,11 +197,13 @@ export function NavbarControls({
     setTocEnabled(true);
     setTopicBarTopMount(true);
     setMobileWidgetEnabled(true);
+    setAutoFullscreen(true);
     window.localStorage.setItem("sky-navbar-pinned", "true");
     window.localStorage.setItem("sky-full-width", "false");
     window.localStorage.setItem("sky-toc-enabled", "true");
     window.localStorage.setItem("sky-topic-bar-top-mount", "true");
     window.localStorage.setItem("sky_mobile_widget", "enabled");
+    window.localStorage.setItem("sky-auto-fullscreen", "true");
     document.documentElement.dataset.navPinned = "true";
     document.documentElement.dataset.fullWidth = "false";
     document.documentElement.dataset.tocEnabled = "true";
@@ -256,6 +288,27 @@ export function NavbarControls({
                     enabled={fullWidth}
                     onToggle={() => toggle("sky-full-width", fullWidth, setFullWidth, "fullWidth")}
                     icon={fullWidth ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                  />
+                  <ToggleRow
+                    label="Auto Fullscreen"
+                    description="Auto-enter fullscreen in mobile portrait"
+                    enabled={autoFullscreen}
+                    onToggle={() => {
+                      const next = !autoFullscreen;
+                      setAutoFullscreen(next);
+                      window.localStorage.setItem("sky-auto-fullscreen", String(next));
+                      if (next) {
+                        const isMobilePortrait = window.innerWidth < 768 && window.matchMedia("(orientation: portrait)").matches;
+                        if (isMobilePortrait && !document.fullscreenElement) {
+                          document.documentElement.requestFullscreen().catch(() => {});
+                        }
+                      } else {
+                        if (document.fullscreenElement) {
+                          document.exitFullscreen().catch(() => {});
+                        }
+                      }
+                    }}
+                    icon={autoFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
                   />
 
                   {/* ── Reading ── */}
@@ -353,6 +406,34 @@ export function NavbarControls({
                           enabled={pinned}
                           onToggle={() => toggle("sky-navbar-pinned", pinned, setPinned, "navPinned")}
                           icon={<Pin size={14} />}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Layout Category */}
+                    <div>
+                      <SectionLabel>Layout</SectionLabel>
+                      <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-1 mt-1.5">
+                        <ToggleRow
+                          label="Auto Fullscreen"
+                          description="Auto-enter fullscreen in mobile portrait"
+                          enabled={autoFullscreen}
+                          onToggle={() => {
+                            const next = !autoFullscreen;
+                            setAutoFullscreen(next);
+                            window.localStorage.setItem("sky-auto-fullscreen", String(next));
+                            if (next) {
+                              const isMobilePortrait = window.innerWidth < 768 && window.matchMedia("(orientation: portrait)").matches;
+                              if (isMobilePortrait && !document.fullscreenElement) {
+                                document.documentElement.requestFullscreen().catch(() => {});
+                              }
+                            } else {
+                              if (document.fullscreenElement) {
+                                document.exitFullscreen().catch(() => {});
+                              }
+                            }
+                          }}
+                          icon={autoFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
                         />
                       </div>
                     </div>

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LucideIcon } from "@/components/media";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { techDetails, techIcons, techOverrides } from "@/lib/tech-data";
 
@@ -26,6 +27,10 @@ export function TechOrbit({ stack }: TechOrbitProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [windowWidth, setWindowWidth] = useState(typeof window !== "undefined" ? window.innerWidth : 1200);
 
+  // Mobile layout state
+  const [selectedCategory, setSelectedCategory] = useState("Web Development");
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+
   React.useEffect(() => {
     setIsMounted(true);
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -36,8 +41,27 @@ export function TechOrbit({ stack }: TechOrbitProps) {
   const isMobile = windowWidth < 768;
   const scale = isMobile ? 0.45 : 1;
 
+  const categories = useMemo(() => [
+    { name: "Game Development", label: "Game Dev", color: "#ff6b7a" },
+    { name: "Web Development", label: "Web Dev", color: "#35d7ff" },
+    { name: "Cross-Platform", label: "Cross-Platform", color: "#f18fff" },
+    { name: "Design & Tools", label: "Design", color: "#ffbe3d" }
+  ], []);
+
+  const activeTechs = useMemo(() => {
+    const entry = stack.find(([label]) => label === selectedCategory);
+    if (!entry) return [];
+    return entry[1].split(",").map((s) => s.trim());
+  }, [stack, selectedCategory]);
+
+  React.useEffect(() => {
+    if (activeTechs.length > 0) {
+      setSelectedTech(activeTechs[0]);
+    }
+  }, [activeTechs]);
+
   const items = useMemo(() => {
-    const categories: Record<string, { color: string; radius: number; speed: number }> = {
+    const categoriesMap: Record<string, { color: string; radius: number; speed: number }> = {
       "Game Development": { color: "#ff6b7a", radius: 100 * scale, speed: 0.25 },
       "Web Development": { color: "#35d7ff", radius: 180 * scale, speed: 0.18 },
       "Cross-Platform": { color: "#f18fff", radius: 260 * scale, speed: 0.12 },
@@ -47,7 +71,7 @@ export function TechOrbit({ stack }: TechOrbitProps) {
     const techItems: TechItem[] = [];
 
     stack.forEach(([label, text]) => {
-      const cat = categories[label] || { color: "#fff", radius: 100, speed: 0.1 };
+      const cat = categoriesMap[label] || { color: "#fff", radius: 100, speed: 0.1 };
       const names = text.split(",").map((s) => s.trim());
 
       names.forEach((name, i) => {
@@ -63,10 +87,138 @@ export function TechOrbit({ stack }: TechOrbitProps) {
     });
 
     return techItems;
-  }, [stack]);
+  }, [stack, scale]);
 
   if (!isMounted) {
     return <div className="h-[500px] md:h-[740px] w-full rounded-[2.5rem] bg-[#161122]/40" />;
+  }
+
+  // Optimized Touch-Friendly Mobile Portrait View
+  if (isMobile) {
+    const currentCategoryInfo = categories.find(c => c.name === selectedCategory) || categories[0];
+    const techSlug = selectedTech ? selectedTech.toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+
+    return (
+      <div className="relative flex flex-col w-full overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#161122]/40 shadow-2xl backdrop-blur-xl p-6 min-h-[580px]">
+        {/* Mobile Header */}
+        <div className="flex items-center justify-between mb-5 flex-shrink-0">
+          <div>
+            <h3 className="text-xl font-black tracking-tight text-white">Technical Ecosystem</h3>
+            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">Interactive Core Stack</p>
+          </div>
+          <div className="flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-electric animate-pulse" />
+            <span className="text-[9px] font-bold text-slate-300 uppercase tracking-widest">{items.length} Techs</span>
+          </div>
+        </div>
+
+        {/* Category Scroll Tabs */}
+        <div className="flex gap-2 overflow-x-auto pb-3 mask-fade-edges scrollbar-none snap-x snap-mandatory flex-shrink-0">
+          {categories.map((cat) => {
+            const isActive = selectedCategory === cat.name;
+            return (
+              <button
+                key={cat.name}
+                onClick={() => setSelectedCategory(cat.name)}
+                className={cn(
+                  "snap-start flex-shrink-0 flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-all duration-300 active:scale-95",
+                  isActive 
+                    ? "bg-white/10 border-white/20 text-white shadow-glow"
+                    : "bg-white/5 border-white/5 text-slate-400 hover:text-slate-200"
+                )}
+                style={isActive ? { borderColor: `${cat.color}35`, boxShadow: `0 0 12px ${cat.color}15` } : {}}
+              >
+                <span className="h-2 w-2 rounded-full animate-pulse" style={{ backgroundColor: cat.color }} />
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Tech Grid */}
+        <div className="grid grid-cols-3 gap-2.5 my-4 overflow-y-auto max-h-[220px] pr-1 scrollbar-none flex-grow">
+          {activeTechs.map((tech) => {
+            const isCurrent = selectedTech === tech;
+            const techColor = currentCategoryInfo.color;
+            return (
+              <button
+                key={tech}
+                onClick={() => setSelectedTech(tech)}
+                className={cn(
+                  "relative flex flex-col items-center justify-center rounded-2xl border bg-black/35 p-3.5 text-center transition-all duration-300 active:scale-90",
+                  isCurrent
+                    ? "border-white/30 bg-white/10"
+                    : "border-white/5 hover:border-white/15"
+                )}
+                style={isCurrent ? { borderColor: `${techColor}60`, boxShadow: `0 0 10px ${techColor}25` } : {}}
+              >
+                <div className="mb-2 transition-transform duration-300 hover:scale-110">
+                  <TechIcon name={tech} className="h-6 w-6 text-slate-300" />
+                </div>
+                <span className="text-[10px] font-black tracking-tight text-white truncate w-full">{tech}</span>
+                
+                {/* Active Indicator Bar */}
+                {isCurrent && (
+                  <motion.div 
+                    layoutId="activeIndicator"
+                    className="absolute bottom-1 h-0.5 w-6 rounded-full" 
+                    style={{ backgroundColor: techColor }} 
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom Details Card */}
+        <div className="mt-auto flex-shrink-0">
+          <AnimatePresence mode="wait">
+            {selectedTech && (
+              <motion.div
+                key={selectedTech}
+                initial={{ opacity: 0, y: 15, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -15, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="relative rounded-2xl border border-white/10 bg-black/40 p-4 shadow-xl backdrop-blur-md overflow-hidden"
+              >
+                {/* Subtle Decorative Glow Background */}
+                <div 
+                  className="absolute -right-10 -bottom-10 h-24 w-24 rounded-full blur-2xl opacity-20 pointer-events-none"
+                  style={{ backgroundColor: currentCategoryInfo.color }}
+                />
+
+                <div className="flex items-center gap-3 border-b border-white/10 pb-2.5 mb-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 border border-white/10">
+                    <TechIcon name={selectedTech} className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-black uppercase tracking-wider text-white">{selectedTech}</span>
+                    <p className="text-[8px] font-bold uppercase tracking-widest" style={{ color: currentCategoryInfo.color }}>
+                      {selectedCategory}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-[11px] leading-relaxed text-slate-300 min-h-[44px]">
+                  {techDetails[selectedTech] || "Expert proficiency in this technology and its modern development ecosystem."}
+                </p>
+
+                <div className="mt-3 flex items-center justify-between pt-2 border-t border-white/5">
+                  <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">Skill Level: Advanced</span>
+                  <Link 
+                    href={`/tags/${techSlug}`} 
+                    className="inline-flex items-center gap-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 text-[9px] font-black text-white uppercase tracking-wider transition active:scale-95"
+                  >
+                    View Projects <ArrowRight size={10} />
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    );
   }
 
   return (

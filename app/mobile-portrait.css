@@ -126,21 +126,63 @@
     height: auto;
     min-height: 4.2rem;
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--shell-header);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .mobile-bottom-nav.has-curve {
+    background: var(--shell-bg);
     backdrop-filter: blur(32px) saturate(180%);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 1.5rem 1.5rem 0 0;
     box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.6);
     overflow: hidden; /* Restrain rounded corner clipping */
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
-  html[data-mode="light"] .mobile-bottom-nav {
-    background: rgba(255, 255, 255, 0.98) !important;
+  html[data-mode="light"] .mobile-bottom-nav.has-curve {
+    background: var(--shell-bg) !important;
     border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
     box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.08) !important;
     backdrop-filter: blur(32px) saturate(180%) !important;
     border-radius: 1.5rem 1.5rem 0 0 !important;
+  }
+
+  /* Extended state: solid background, flat top, no curve/shadow/border with animatable defaults */
+  .mobile-bottom-nav.is-extended {
+    background: var(--shell-bg);
+    backdrop-filter: blur(32px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0);
+    border-radius: 0 0 0 0;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+
+  html[data-mode="light"] .mobile-bottom-nav.is-extended {
+    background: var(--shell-bg) !important;
+    backdrop-filter: blur(32px) saturate(180%) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0) !important;
+    border-radius: 0 0 0 0 !important;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0) !important;
+  }
+
+  /* Syncing curved outline and backgrounds during dragging close */
+  .mobile-bottom-nav-drawer {
+    background: var(--shell-bg);
+    backdrop-filter: blur(32px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  html[data-mode="light"] .mobile-bottom-nav-drawer {
+    background: var(--shell-bg) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: blur(32px) saturate(180%) !important;
+    border-radius: 1.5rem 1.5rem 0 0 !important;
+  }
+
+  html[data-mode="light"] .mobile-bottom-nav-inner-grid.solid-bg {
+    background: var(--shell-bg) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
   }
 
   html[data-mode="light"] .mobile-nav-item {
@@ -803,6 +845,15 @@
   .project-card .mix-blend-luminosity {
     mix-blend-mode: normal !important;
     opacity: 1 !important;
+  }
+
+  /* Utility to hide scrollbars on mobile */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none !important;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
   }
 }
 

@@ -77,6 +77,7 @@ const itemVariants = {
 export function MobileBottomNav() {
   const pathname = usePathname();
   const [showMore, setShowMore] = useState(false);
+  const [isDraggedDown, setIsDraggedDown] = useState(false);
 
   useEffect(() => {
     if (typeof document !== "undefined") {
@@ -112,45 +113,63 @@ export function MobileBottomNav() {
     );
   };
 
+  const hasCurve = !(showMore && !isDraggedDown);
+
   return (
     <motion.nav 
-      layout
-      className="mobile-bottom-nav"
-      transition={{
-        type: "spring",
-        stiffness: 380,
-        damping: 32,
-        mass: 0.9
-      }}
+      className={cn(
+        "mobile-bottom-nav",
+        showMore && "!overflow-visible",
+        hasCurve ? "has-curve" : "is-extended"
+      )}
     >
       <motion.div
         initial={false}
         animate={showMore ? "visible" : "hidden"}
         variants={{
           hidden: { 
-            height: 0, 
+            y: 220, // Slide completely off-screen below navbar
             opacity: 0,
             transition: {
               type: "spring",
-              stiffness: 400,
-              damping: 35,
-              when: "afterChildren"
+              stiffness: 450,
+              damping: 38
             }
           },
           visible: { 
-            height: "auto", 
+            y: 0,
             opacity: 1,
             transition: {
               type: "spring",
               stiffness: 380,
               damping: 32,
-              mass: 0.9,
+              mass: 0.8,
               staggerChildren: 0.04,
               delayChildren: 0.02
             }
           }
         }}
-        className="w-full overflow-hidden"
+        drag="y"
+        dragConstraints={{ top: 0, bottom: 220 }}
+        dragElastic={{ top: 0, bottom: 0.4 }}
+        dragSnapToOrigin={true}
+        onDrag={(event, info) => {
+          if (info.offset.y > 5) {
+            setIsDraggedDown(true);
+          } else {
+            setIsDraggedDown(false);
+          }
+        }}
+        onDragEnd={(event, info) => {
+          setIsDraggedDown(false);
+          if (info.offset.y > 60 || info.velocity.y > 150) {
+            setShowMore(false);
+          }
+        }}
+        className={cn(
+          "absolute bottom-0 left-0 right-0 w-full overflow-hidden touch-none z-[10] mobile-bottom-nav-drawer",
+          !showMore && "pointer-events-none"
+        )}
       >
         {/* Sleek iOS-Style Center Handle */}
         <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-white/20" />
@@ -200,9 +219,12 @@ export function MobileBottomNav() {
             <div className="h-[3px] w-8 rounded-full bg-[color:var(--shell-accent)] shadow-glow animate-pulse" style={{ animationDuration: "3s" }} />
           </div>
         </div>
+
+        {/* Extra spacing at the bottom of the drawer to cover the tab bar area */}
+        <div style={{ height: "calc(4.2rem + env(safe-area-inset-bottom))" }} />
       </motion.div>
 
-      <div className="mobile-bottom-nav-inner-grid">
+      <div className="mobile-bottom-nav-inner-grid relative z-[20] bg-transparent">
         {mainTabs.map(renderTab)}
         
         {/* Central Work Button */}

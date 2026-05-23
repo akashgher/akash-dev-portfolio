@@ -359,6 +359,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(255, 190, 61, 0.28);
   --shell-accent-bg: rgba(255, 190, 61, 0.14);
   --shell-accent-contrast: #25110d;
+  --shell-bg: #140f1d;
 }
 
 .theme-fiesta {
@@ -384,6 +385,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(127, 212, 255, 0.28);
   --shell-accent-bg: rgba(127, 212, 255, 0.10);
   --shell-accent-contrast: #07111a;
+  --shell-bg: #050813;
   background:
     radial-gradient(circle at 18% 12%, rgba(127, 212, 255, 0.16), transparent 24rem),
     radial-gradient(circle at 82% 16%, rgba(146, 108, 255, 0.20), transparent 30rem),
@@ -414,6 +416,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(121, 214, 161, 0.28);
   --shell-accent-bg: rgba(121, 214, 161, 0.10);
   --shell-accent-contrast: #082018;
+  --shell-bg: #08141a;
   background:
     radial-gradient(circle at 15% 10%, rgba(121, 214, 161, 0.18), transparent 26rem),
     radial-gradient(circle at 86% 12%, rgba(83, 180, 228, 0.16), transparent 28rem),
@@ -436,6 +439,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(241, 143, 255, 0.28);
   --shell-accent-bg: rgba(241, 143, 255, 0.10);
   --shell-accent-contrast: #241028;
+  --shell-bg: #0a0e17;
   background:
     radial-gradient(circle at 12% 12%, rgba(119, 228, 196, 0.14), transparent 22rem),
     radial-gradient(circle at 84% 10%, rgba(241, 143, 255, 0.16), transparent 26rem),
@@ -449,6 +453,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(148, 163, 184, 0.20);
   --shell-accent-bg: rgba(148, 163, 184, 0.08);
   --shell-accent-contrast: #ffffff;
+  --shell-bg: #0a0b12;
   background:
     radial-gradient(circle at 12% 12%, rgba(255, 255, 255, 0.03), transparent 25rem),
     radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.02), transparent 28rem),
@@ -482,6 +487,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(59, 244, 251, 0.28);
   --shell-accent-bg: rgba(59, 244, 251, 0.12);
   --shell-accent-contrast: #04181a;
+  --shell-bg: #07090d;
   background:
     radial-gradient(circle at 12% 12%, rgba(59, 244, 251, 0.18), transparent 22rem),
     radial-gradient(circle at 82% 12%, rgba(182, 106, 255, 0.17), transparent 25rem),
@@ -516,6 +522,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(255, 154, 90, 0.28);
   --shell-accent-bg: rgba(255, 154, 90, 0.10);
   --shell-accent-contrast: #2b120b;
+  --shell-bg: #130b11;
   background:
     radial-gradient(circle at 12% 10%, rgba(255, 154, 90, 0.18), transparent 22rem),
     radial-gradient(circle at 86% 12%, rgba(255, 107, 122, 0.16), transparent 25rem),
@@ -529,6 +536,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(255, 207, 112, 0.28);
   --shell-accent-bg: rgba(255, 207, 112, 0.10);
   --shell-accent-contrast: #2b1907;
+  --shell-bg: #130c07;
   background:
     radial-gradient(circle at 15% 12%, rgba(255, 207, 112, 0.16), transparent 22rem),
     radial-gradient(circle at 88% 14%, rgba(255, 140, 92, 0.14), transparent 24rem),
@@ -542,6 +550,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(255, 208, 138, 0.28);
   --shell-accent-bg: rgba(255, 208, 138, 0.10);
   --shell-accent-contrast: #2c1906;
+  --shell-bg: #110d0a;
   background:
     radial-gradient(circle at 18% 14%, rgba(255, 208, 138, 0.13), transparent 22rem),
     radial-gradient(circle at 84% 16%, rgba(255, 244, 211, 0.10), transparent 26rem),
@@ -554,6 +563,7 @@ html[data-full-width="true"] .site-nav {
   --shell-accent-soft: rgba(232, 121, 249, 0.28);
   --shell-accent-bg: rgba(232, 121, 249, 0.10);
   --shell-accent-contrast: #ffffff;
+  --shell-bg: #080310;
   background:
     radial-gradient(circle at 12% 12%, rgba(232, 121, 249, 0.16), transparent 22rem),
     radial-gradient(circle at 84% 10%, rgba(139, 92, 246, 0.20), transparent 26rem),
@@ -568,6 +578,7 @@ html[data-mode="light"] .theme-amethyst {
   --shell-accent-soft: rgba(192, 132, 252, 0.28);
   --shell-accent-bg: rgba(192, 132, 252, 0.10);
   --shell-accent-contrast: #1e1b4b;
+  --shell-bg: #faf5ff;
   background:
     radial-gradient(circle at 12% 12%, rgba(232, 121, 249, 0.14), transparent 22rem),
     radial-gradient(circle at 84% 10%, rgba(139, 92, 246, 0.12), transparent 26rem),
@@ -631,6 +642,7 @@ html[data-mode="light"] .site-bg {
   --foreground: #111827;
   --muted: #475569;
   --shell-header: rgba(255, 255, 255, 0.72);
+  --shell-bg: #fff7ed;
   background:
     radial-gradient(circle at 12% 10%, rgba(255, 190, 61, 0.26), transparent 24rem),
     radial-gradient(circle at 88% 8%, rgba(53, 215, 255, 0.18), transparent 26rem),

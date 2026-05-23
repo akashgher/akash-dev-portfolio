@@ -23,6 +23,7 @@ export function SiteSearch() {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [activeType, setActiveType] = useState<keyof typeof typeMeta | "all">("all");
+  const [placeholder, setPlaceholder] = useState("Search posts, projects, assets...");
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -34,6 +35,78 @@ export function SiteSearch() {
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  // Modern typewriter placeholder animation for mobile users
+  useEffect(() => {
+    if (!isMobile) {
+      setPlaceholder(loading ? "Loading index..." : "Search posts, projects, assets...");
+      return;
+    }
+    if (loading) {
+      setPlaceholder("Loading index...");
+      return;
+    }
+
+    const words = ["posts", "projects", "articles", "assets", "products"];
+    const basePrefix = "Search ";
+    const baseSuffix = "...";
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let loopCount = 0;
+    let timer: NodeJS.Timeout;
+
+    const tick = () => {
+      const currentWord = words[wordIndex];
+      
+      if (!isDeleting) {
+        // Typing phase
+        const typedPart = currentWord.slice(0, charIndex + 1);
+        setPlaceholder(`${basePrefix}${typedPart}${baseSuffix}`);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+          // Pause when word is fully typed
+          timer = setTimeout(() => {
+            isDeleting = true;
+            tick();
+          }, 1500);
+          return;
+        }
+      } else {
+        // Deleting phase
+        const typedPart = currentWord.slice(0, charIndex - 1);
+        setPlaceholder(`${basePrefix}${typedPart || " "}${baseSuffix}`); // Safe spacer to prevent shifts
+        charIndex--;
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          wordIndex++;
+
+          if (wordIndex === words.length) {
+            wordIndex = 0;
+            loopCount++;
+            if (loopCount >= 2) {
+              // Settle on the full static placeholder after 2 full loops
+              setPlaceholder("Search posts, projects, assets...");
+              return;
+            }
+          }
+          // Pause briefly before typing the next word
+          timer = setTimeout(tick, 300);
+          return;
+        }
+      }
+
+      // 85ms typing speed, 40ms deleting speed
+      const nextSpeed = isDeleting ? 40 : 85;
+      timer = setTimeout(tick, nextSpeed);
+    };
+
+    tick();
+
+    return () => clearTimeout(timer);
+  }, [isMobile, loading]);
 
   const fetchItems = async () => {
     if (items.length > 0 || loading) return;
@@ -92,7 +165,7 @@ export function SiteSearch() {
           onFocus={handleFocus}
           onChange={(event) => setQuery(event.target.value)}
           onBlur={() => window.setTimeout(() => setFocused(false), 180)}
-          placeholder={loading ? "Loading index..." : "Search posts, projects, assets..."}
+          placeholder={placeholder}
           aria-label="Search posts, projects, and game assets"
         />
         {query ? (
