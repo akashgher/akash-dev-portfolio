@@ -47,7 +47,7 @@ export default async function AdminPage() {
         </Card>
         <Card>
           <h2 className="text-xl font-black text-white">Production note</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-400">Serverless hosts usually do not persist disk writes. Keep file writes for local development, then use Git, email forms, Stripe records, or a hosted file CMS when deploying.</p>
+          <p className="mt-3 text-sm leading-6 text-slate-400">Manage your portfolio content, monitor incoming leads, and oversee site configurations from your central dashboard.</p>
         </Card>
       </div>
     </div>

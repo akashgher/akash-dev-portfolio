@@ -1,10 +1,12 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Badge, Card, Eyebrow, Input, Textarea } from "@/components/ui";
 import { getServices, getTestimonials, getSiteConfig } from "@/lib/content";
 import { LucideIcon } from "@/components/media";
 
-export default async function StudioPage() {
+export default async function StudioPage(props: { searchParams: Promise<{ sent?: string }> }) {
+  const searchParams = await props.searchParams;
+  const isSent = searchParams?.sent === '1';
   const [services, testimonials, siteConfig] = await Promise.all([
     getServices(), 
     getTestimonials(),
@@ -37,20 +39,30 @@ export default async function StudioPage() {
         <Card className="p-0">
           <div className="border-b border-white/10 p-6">
             <h2 className="text-2xl font-black text-white">Start a project</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-200/80">Submissions are saved to <code>content/data/leads.json</code> for local development. Swap the route for Resend, Formspree, Airtable, or Supabase later.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-200/80">Looking to bring your next big idea to life? Fill out the details below, and let's discuss how we can build a high-performance web experience tailored to your needs.</p>
           </div>
-          <form action="/api/leads" method="post" className="grid gap-4 p-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input name="name" required placeholder="Your name" />
-              <Input name="email" required type="email" placeholder="Email" />
-              <Input name="company" placeholder="Company" />
-              <Input name="budget" placeholder="Budget range" />
+          {isSent ? (
+            <div className="flex flex-col items-center justify-center p-12 text-center">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[color:var(--shell-accent-soft)] text-[color:var(--shell-accent)]">
+                <CheckCircle size={32} />
+              </div>
+              <h3 className="text-2xl font-black text-white">Inquiry Sent Successfully!</h3>
+              <p className="mt-2 text-slate-400">Thanks for reaching out. We will get back to you shortly.</p>
             </div>
-            <Textarea name="message" required placeholder="Tell us about the game, campaign, or product experience you want to build" className="min-h-36" />
-            <button className="inline-flex w-fit items-center gap-2 rounded-full bg-orbit px-6 py-3 text-sm font-black text-[#25110d] transition hover:-translate-y-0.5 hover:bg-white">
-              Submit inquiry <ArrowRight size={16} />
-            </button>
-          </form>
+          ) : (
+            <form action="/api/leads" method="post" className="grid gap-4 p-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input name="name" required placeholder="Your name" />
+                <Input name="email" required type="email" placeholder="Email" />
+                <Input name="company" placeholder="Company" />
+                <Input name="budget" placeholder="Budget range" />
+              </div>
+              <Textarea name="message" required placeholder="Tell us about the game, campaign, or product experience you want to build" className="min-h-36" />
+              <button className="inline-flex w-fit items-center gap-2 rounded-full bg-[color:var(--shell-accent)] px-6 py-3 text-sm font-black text-[color:var(--shell-accent-contrast)] transition hover:-translate-y-0.5 shadow-lg shadow-[color:var(--shell-accent-soft)]">
+                Submit inquiry <ArrowRight size={16} />
+              </button>
+            </form>
+          )}
         </Card>
       </section>
 

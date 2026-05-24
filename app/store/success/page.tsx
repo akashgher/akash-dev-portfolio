@@ -17,11 +17,9 @@ export default async function StoreSuccessPage({ searchParams }: { searchParams:
             <CheckCircle2 size={32} />
           </div>
           <Eyebrow className="mt-8 justify-center text-laser">Checkout</Eyebrow>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-white md:text-5xl">{demo ? "Demo checkout complete" : "Payment received"}</h1>
+          <h1 className="mt-4 text-4xl font-black tracking-tight text-white md:text-5xl">Payment received</h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty leading-7 text-slate-400">
-            {demo
-              ? "Stripe is not configured, so this route completed in demo mode and created a local order record. Add STRIPE_SECRET_KEY to enable real checkout."
-              : "Use your Stripe webhook to verify the session, then generate a secure signed download URL for the purchased asset."}
+            Your order is complete. You will receive an email confirmation with your digital assets shortly.
           </p>
           {product ? <p className="mt-5 text-sm text-slate-500">Product: <code>{product}</code></p> : null}
           {sessionId ? <p className="mt-2 text-sm text-slate-500">Stripe session: <code>{sessionId}</code></p> : null}

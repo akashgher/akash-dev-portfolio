@@ -82,7 +82,18 @@ export function MobileBottomNav() {
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.dataset.mobileDockOpen = String(showMore);
+      // Lock scroll on body when the "More" drawer is open
+      if (showMore) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+      }
     }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "";
+      }
+    };
   }, [showMore]);
 
   useEffect(() => {

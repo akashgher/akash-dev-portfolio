@@ -75,7 +75,7 @@ export default async function LabsPage() {
               Mind-bending space experiments, gravity toys, and cosmos-first sci-fi interaction systems.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200/80">
-              The Labs route now behaves like an observatory deck for advanced creative coding ideas. It mixes relativity-flavored content, physics terminology, responsive interaction design, and polished gallery systems for future HTML5, PixiJS, shader, or WebGL experiments.
+              An observatory deck for advanced creative coding ideas. It mixes physics terminology, responsive interaction design, and polished gallery systems for web experiments.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
               {terminology.slice(0, 6).map((term) => (
@@ -125,7 +125,7 @@ export default async function LabsPage() {
               Black-hole console with orbital probes and lensing modes.
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-7 text-slate-200/80">
-              This module is intentionally more advanced and interactive: move your cursor over the field, switch simulation modes, and use the console as a prototype reference for future gameplay or immersive portfolio sections.
+              Move your cursor over the field, switch simulation modes, and explore the interactive physics sandbox.
             </p>
           </div>
         </div>
@@ -241,7 +241,7 @@ export default async function LabsPage() {
         <Card className="p-8 md:p-10">
           <Eyebrow className="text-[#ffcf70]">Lexicon cloud</Eyebrow>
           <h2 className="mt-4 max-w-3xl text-4xl font-black tracking-[-0.05em] text-white md:text-5xl">
-            Vocabulary from the physics deck, ready for content art direction.
+            Terminology and concepts from the physics deck.
           </h2>
           <div className="mt-8 flex flex-wrap gap-3">
             {terminology.map((term, index) => (

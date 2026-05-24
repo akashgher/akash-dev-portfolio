@@ -103,7 +103,7 @@ export default async function SiteAdministrationPage() {
         <p className="text-xs font-bold uppercase tracking-[0.32em] text-electric">Site administration</p>
         <h1 className="mt-4 text-4xl font-black tracking-tight text-white">Customize layout, route themes, and light/dark mode.</h1>
         <p className="mt-3 max-w-3xl leading-7 text-slate-400">
-          Settings are stored in <code>content/site-config.json</code>. This keeps the portfolio database-free while still giving you a central control panel for brand copy, navigation style, theme presets, card style, and appearance.
+          Configure your global site preferences, brand identity, navigation layout, and theme appearances.
         </p>
       </div>
 

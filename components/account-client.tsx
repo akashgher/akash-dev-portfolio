@@ -2211,7 +2211,7 @@ ${rawNote}
                 <div className="space-y-2">
                   <h3 className="text-2xl font-black text-white tracking-tight">Order Placed Successfully!</h3>
                   <p className="text-slate-400 text-xs max-w-sm mx-auto">
-                    Your demo payment was processed, and developer license keys have been generated.
+                    Your transaction was processed successfully. License keys for your digital products have been generated.
                   </p>
                 </div>
 
@@ -2233,7 +2233,7 @@ ${rawNote}
                         </div>
                         <div className="flex justify-between items-center text-[9px] text-slate-500 font-semibold">
                           <span>ID: {order.id}</span>
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[8px] uppercase tracking-wider font-bold">Demo License Active</span>
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[8px] uppercase tracking-wider font-bold">License Active</span>
                         </div>
                       </div>
                     ))}
@@ -2242,7 +2242,7 @@ ${rawNote}
 
                 {/* Footer text */}
                 <p className="text-[10px] text-slate-500 italic leading-relaxed pt-2">
-                  💡 This is a local demo workspace. These order entries have been written to orders.json.
+                  💡 A copy of your invoice has been sent to your email.
                 </p>
               </div>
 

@@ -214,10 +214,18 @@ export function ChatWidget() {
       delete root.dataset.chatMenuOpen;
     }
     
+    // Lock body scroll on mobile when chat is open
+    if (isOpen && window.innerWidth < 768) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    
     return () => {
       root.dataset.chatSidebarOpen = "false";
       delete root.dataset.chatPlacement;
       delete root.dataset.chatMenuOpen;
+      document.body.style.overflow = "";
     };
   }, [isOpen, layout, placement, isMenuOpen]);
 

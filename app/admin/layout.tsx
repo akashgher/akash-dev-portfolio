@@ -29,7 +29,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <span className="grid h-10 w-10 place-items-center rounded-2xl border border-electric/30 bg-electric/10 text-sm font-black text-electric">SK</span>
           <span>
             <span className="block text-lg font-black text-white">SKY Admin</span>
-            <span className="block text-xs text-slate-500">MDX + JSON control center</span>
+            <span className="block text-xs text-slate-500">Portfolio Control Center</span>
           </span>
         </Link>
 
@@ -50,7 +50,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         </Link>
 
         <div className="absolute bottom-6 left-6 right-6 rounded-3xl border border-white/10 bg-white/[0.035] p-4 text-xs leading-5 text-slate-500">
-          Content is stored in local files. Best for development and Git-based publishing.
+          Admin Control Panel. Oversee and manage your digital workspace.
         </div>
       </aside>
 
@@ -67,7 +67,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               </Link>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.32em] text-electric">Admin dashboard</p>
-                <h2 className="mt-1 text-xl font-black text-white">File-based content manager</h2>
+                <h2 className="mt-1 text-xl font-black text-white">Platform Management</h2>
               </div>
             </div>
             <form

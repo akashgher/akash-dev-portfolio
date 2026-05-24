@@ -16,7 +16,7 @@ export default async function BlogsIndexPage() {
         <div className="max-w-4xl mb-12">
           <Eyebrow className="text-[color:var(--shell-accent)]">Field Notes</Eyebrow>
           <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">Field notes in a calmer palette inspired by engineering and design.</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-100/80">This route uses its own configurable theme. It is designed to feel more reflective and editorial than the home page.</p>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-100/80">Thoughts, updates, and deep dives into engineering, design, and building products.</p>
         </div>
 
         <ArticleListClient

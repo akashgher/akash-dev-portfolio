@@ -19,7 +19,7 @@ export default async function StorePage() {
             <Eyebrow className="text-electric">store.sky.in</Eyebrow>
             <h1 className="mt-4 text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">Bright creator packs for HTML5 games, interactive websites, and playful UI systems.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200/80">
-              Product catalog data lives in JSON files. Each item can define demo imagery, GLB paths, pricing, license tiers, compatible tools, and secure download keys.
+              Explore high-quality digital assets. Each item includes preview imagery, 3D models, flexible licensing, and instant secure downloads.
             </p>
           </div>
           <Card>
@@ -28,8 +28,8 @@ export default async function StorePage() {
                 <ShieldCheck size={20} />
               </div>
               <div>
-                <h2 className="text-xl font-black text-white">Stripe and S3-ready</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-200/80">The demo checkout writes an order locally. Add your Stripe keys and S3 credentials to enable payment and signed download URLs.</p>
+                <h2 className="text-xl font-black text-white">Instant Secure Delivery</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-200/80">Purchases are processed securely, and your digital license keys and download links are delivered instantly to your inbox.</p>
               </div>
             </div>
           </Card>

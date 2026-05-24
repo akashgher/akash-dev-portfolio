@@ -862,3 +862,72 @@
     display: none !important;
   }
 }
+
+/* Auto Adjusting Card Layout for 720p and Small Screen Heights */
+@media (max-height: 768px) {
+  /* Project Cards scale down */
+  .project-card .aspect-\[16\/10\] {
+    aspect-ratio: 16 / 9 !important;
+  }
+  
+  .project-card .p-6 {
+    padding: 1.25rem !important;
+  }
+
+  .project-card h2 {
+    font-size: 1.15rem !important;
+  }
+
+  .project-card .mt-6 {
+    margin-top: 1rem !important;
+  }
+  
+  .project-card .mt-4 {
+    margin-top: 0.5rem !important;
+  }
+
+  /* Login Card Adjustments */
+  .login-page-card {
+    padding: 1.5rem !important;
+    border-radius: 1.5rem !important;
+  }
+  
+  .login-page-card .login-m3-input {
+    min-height: 2.5rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  
+  .login-page-card .login-m3-btn-primary {
+    min-height: 2.75rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  
+  /* Hero Cards */
+  .hero-card-container {
+    min-height: max(400px, 75vh) !important;
+  }
+  
+  /* Tech Orbit */
+  .min-h-\[580px\] {
+    min-height: max(450px, 80vh) !important;
+  }
+  
+  /* Swipe Cards (Stacked Deck & Cascading Works) */
+  .h-\[540px\] {
+    height: max(400px, 75vh) !important;
+  }
+  
+  /* Chatbot UI Adjustments */
+  .chat-widget-window {
+    height: 70vh !important;
+    max-height: 500px !important;
+  }
+  
+  @media (min-width: 768px) {
+    .chat-widget-window {
+      width: 360px !important;
+    }
+  }
+}

@@ -81,7 +81,17 @@ export function AdminMobileBottomNav() {
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.dataset.mobileDockOpen = String(showMore);
+      if (showMore) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+      }
     }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "";
+      }
+    };
   }, [showMore]);
 
   useEffect(() => {

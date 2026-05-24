@@ -12,7 +12,7 @@ export default async function WritingsIndexPage() {
       <section className="site-container px-6 py-20 md:py-24">
         <Eyebrow className="text-[color:var(--shell-accent)]">Writings</Eyebrow>
         <h1 className="mt-4 max-w-4xl text-balance text-5xl font-black tracking-[-0.06em] text-white md:text-7xl">Short essays on feel, craft, atmosphere, and visual systems.</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-100/80">A quieter route theme for reflective notes and creative direction ideas.</p>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-100/80">Reflections, creative direction notes, and deep dives into the craft of building.</p>
 
         <ArticleListClient 
           posts={writings} 

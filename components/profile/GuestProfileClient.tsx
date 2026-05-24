@@ -160,7 +160,7 @@ export function GuestProfileClient() {
         <div className="rounded-xl border border-white/10 bg-black/20 p-4 flex items-start gap-3">
           <HardDrive size={18} className="text-slate-500 mt-0.5 shrink-0" />
           <p className="text-xs text-slate-500 leading-relaxed">
-            All data is stored in your browser&apos;s IndexedDB via SkyDB. To enable cloud sync, profiles, and bookmarks, configure Supabase in your environment variables.
+            Your preferences and reading history are saved locally for a fast, seamless experience.
           </p>
         </div>
 

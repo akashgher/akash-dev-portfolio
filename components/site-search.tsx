@@ -156,6 +156,18 @@ export function SiteSearch() {
 
   const open = isMobile ? query.trim().length > 0 : (focused || query.length > 0);
 
+  // Lock body scroll on mobile when search panel is open
+  useEffect(() => {
+    if (open && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open, isMobile]);
+
   return (
     <div className="site-search">
       <div className="site-search-field">

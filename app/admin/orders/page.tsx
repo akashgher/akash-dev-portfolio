@@ -8,7 +8,7 @@ export default async function OrdersAdmin() {
     <div>
       <h1 className="text-3xl font-black">Orders</h1>
       <p className="mt-2 text-zinc-400">
-        Demo checkout records are stored in <code>content/data/orders.json</code>. For production, Stripe should remain your source of truth.
+        Track recent transactions, digital product sales, and client invoices directly from the secure billing system.
       </p>
       <div className="mt-6 space-y-3">
         {orders.map((order) => (

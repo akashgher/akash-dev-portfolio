@@ -184,6 +184,18 @@ export function NavbarControls({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [menuOpen]);
 
+  // Lock body scroll on mobile when settings panel is open
+  useEffect(() => {
+    if (menuOpen && window.innerWidth < 768) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   function toggle(key: string, current: boolean, setter: (v: boolean) => void, dataAttr: string) {
     const next = !current;
     setter(next);
