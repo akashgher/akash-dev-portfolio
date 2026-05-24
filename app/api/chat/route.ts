@@ -69,6 +69,15 @@ export async function POST(req: Request) {
       ${writings.map(w => `- **${w.frontmatter.title}**: ${w.frontmatter.summary}`).join('\n')}
 
       If the user asks about a specific project or topic, provide a helpful and encouraging response based on the data above.
+
+      ### System & Auth Commands
+      The user may type specific intent commands. You must respond contextually based on their intent:
+      - **/login**: Instruct them to use the "Sign In" button in the interface or navigate to "/login" to access dynamic features.
+      - **/logout**: Instruct them to use their profile menu to sign out.
+      - **/account**: Direct them to visit "/account" to access their dashboard and manage their settings.
+      - **/save vibe** or **/sync**: Explain that they can save their current portfolio theme/vibe to their cloud settings if they are logged in.
+      - **/bookmark this** or **/my bookmarks**: Explain that bookmarking projects and articles is a feature available for authenticated users.
+      - **/contact**: Direct them to the contact form or email listed in the portfolio to send an inquiry.
     `;
 
     console.log("--- Sky AI: Generating Response ---");

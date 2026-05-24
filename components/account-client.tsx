@@ -31,6 +31,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn, money } from "@/lib/utils";
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import { pullFromCloud, pushToCloud } from "@/lib/sync";
+import { ProfileForm } from "@/components/profile/ProfileForm";
+import { GuestProfileClient } from "@/components/profile/GuestProfileClient";
 
 const CURATED_COVERS = [
   { id: "purple", name: "Purple Abstract", url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" },
@@ -175,7 +179,9 @@ function parseMarkdownWithIds(text: string): string {
   return html;
 }
 
-export function AccountClient({ footerData }: { 
+export function AccountClient({ user, profile, footerData }: { 
+  user?: any;
+  profile?: any;
   footerData?: { 
     siteName: string; 
     footerText: string; 
@@ -187,10 +193,11 @@ export function AccountClient({ footerData }: {
     todos: [],
     favorites: [],
     savedPosts: [],
-    cart: []
+    cart: [],
+    settings: {}
   });
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"overview" | "notes" | "todos" | "cart" | "saved-products" | "saved-articles">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "notes" | "todos" | "cart" | "saved-products" | "saved-articles" | "settings">("overview");
 
   // Notes UI State
   const [isNotesSidebarOpen, setIsNotesSidebarOpen] = useState(false);
@@ -209,6 +216,25 @@ export function AccountClient({ footerData }: {
     const next = layoutStyle === "saas" ? "classic" : "saas";
     setLayoutStyle(next);
     localStorage.setItem("sky_dashboard_layout", next);
+  };
+
+  const [isSyncEnabled, setIsSyncEnabled] = useState(() => {
+    if (typeof window !== "undefined") {
+      const savedPref = localStorage.getItem("sky_cloud_sync_enabled");
+      if (savedPref !== null) return savedPref === "true";
+    }
+    return true;
+  });
+
+  const handleToggleSync = () => {
+    const nextState = !isSyncEnabled;
+    setIsSyncEnabled(nextState);
+    localStorage.setItem("sky_cloud_sync_enabled", nextState.toString());
+    
+    if (nextState && user?.id) {
+      const supabase = createClient();
+      pullFromCloud(supabase, user.id);
+    }
   };
 
   // Selected note for immersive reading
@@ -286,6 +312,7 @@ export function AccountClient({ footerData }: {
     { id: "cart" as const, label: `Cart (${data.cart.length})`, shortLabel: "Cart", icon: ShoppingCart },
     { id: "saved-products" as const, label: `Liked Products (${data.favorites.length})`, shortLabel: "Liked", icon: Heart },
     { id: "saved-articles" as const, label: `Bookmarks (${data.savedPosts.length})`, shortLabel: "Saved", icon: Bookmark },
+    { id: "settings" as const, label: "Settings", shortLabel: "Settings", icon: SlidersHorizontal },
   ], [data.notes.length, data.todos.length, data.cart.length, data.favorites.length, data.savedPosts.length]);
 
   // Edit States
@@ -309,15 +336,16 @@ export function AccountClient({ footerData }: {
     if (typeof window !== "undefined") (window as any)._sky_loading_db = true;
 
     try {
-      const [notes, todos, favorites, savedPosts, cart] = await Promise.all([
+      const [notes, todos, favorites, savedPosts, cart, settings] = await Promise.all([
         skyDB.getAllNotes(),
         skyDB.getAllTodos(),
         skyDB.getAllFavorites(),
         skyDB.getAllSavedPosts(),
-        skyDB.getCart()
+        skyDB.getCart(),
+        skyDB.getAllSettings()
       ]);
       
-      setData({ notes, todos, favorites, savedPosts, cart });
+      setData({ notes, todos, favorites, savedPosts, cart, settings });
     } catch (e) {
       console.error("AccountPage: Failed to load local data", e);
     } finally {
@@ -354,8 +382,25 @@ export function AccountClient({ footerData }: {
     onPortraitChange();
     portraitMq.addEventListener("change", onPortraitChange);
 
+    if (user?.id && isSyncEnabled) {
+      const supabase = createClient();
+      pullFromCloud(supabase, user.id);
+    }
+
     const handleDBUpdate = (e: Event) => {
       loadLocalData();
+
+      const customEvent = e as CustomEvent;
+      // We read from localStorage inside the event handler to ensure we have the latest state
+      const currentSyncEnabled = localStorage.getItem("sky_cloud_sync_enabled") !== "false";
+      
+      if (user?.id && customEvent.detail && currentSyncEnabled) {
+        const { store, action, payload } = customEvent.detail;
+        if (action && payload && !(window as any)._sky_is_syncing_from_cloud) {
+          const supabase = createClient();
+          pushToCloud(supabase, user.id, store, action, payload);
+        }
+      }
     };
 
     window.addEventListener("sky-db-update", handleDBUpdate);
@@ -476,7 +521,13 @@ export function AccountClient({ footerData }: {
   };
 
   const handleLogout = async () => {
-    if (session) {
+    if (user) {
+      const { createClient } = await import('@/lib/supabase/client');
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      router.push("/login");
+      router.refresh();
+    } else if (session) {
       await signOut({ callbackUrl: "/login" });
     } else {
       localStorage.removeItem("sky_local_user");
@@ -486,6 +537,8 @@ export function AccountClient({ footerData }: {
   };
 
   const getDisplayName = () => {
+    if (profile?.full_name) return profile.full_name;
+    if (user?.email) return user.email.split('@')[0];
     if (session?.user?.name) return session.user.name;
     if (localUser?.name) return localUser.name;
     return "Guest";
@@ -574,6 +627,8 @@ export function AccountClient({ footerData }: {
   const layout = isMobilePortrait ? "saas" : layoutStyle;
 
   const renderProfileCard = () => {
+    const userAvatar = profile?.avatar_url || data.settings?.['guest-avatar'] || null;
+
     if (isMobilePortrait) {
       const statusLabel = session
         ? "Cloud"
@@ -589,13 +644,26 @@ export function AccountClient({ footerData }: {
       return (
         <header className="dashboard-m3-app-bar">
           <div className="dashboard-m3-app-bar-main">
-            <div className="dashboard-m3-avatar" aria-hidden>
-              <User className="h-7 w-7 text-slate-300" strokeWidth={1.75} />
+            <div className="dashboard-m3-avatar overflow-hidden" aria-hidden>
+              {userAvatar ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={userAvatar} alt="Avatar" className="h-full w-full object-cover" />
+              ) : (
+                <User className="h-7 w-7 text-slate-300" strokeWidth={1.75} />
+              )}
             </div>
             <div className="dashboard-m3-headline min-w-0 flex-1">
               <p className="dashboard-m3-overline">My workspace</p>
               <h1 className="dashboard-m3-title truncate">{getDisplayName()}</h1>
             </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("settings")}
+              className="dashboard-m3-icon-btn"
+              aria-label="Settings"
+            >
+              <SlidersHorizontal size={20} />
+            </button>
             <button
               type="button"
               onClick={handleLogout}
@@ -631,7 +699,12 @@ export function AccountClient({ footerData }: {
           "rounded-full bg-slate-800 grid place-items-center border-4 border-[color:var(--shell-accent)] shadow-glow overflow-hidden",
           layout === "saas" ? "h-16 w-16 sm:h-24 sm:w-24 lg:h-32 lg:w-32" : "h-24 w-24 sm:h-32 sm:w-32"
         )}>
-          <User className="text-slate-500 h-8 w-8 sm:h-12 sm:w-12 lg:h-16 lg:w-16" strokeWidth={1.5} />
+          {userAvatar ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={userAvatar} alt="Avatar" className="h-full w-full object-cover" />
+          ) : (
+            <User className="text-slate-500 h-8 w-8 sm:h-12 sm:w-12 lg:h-16 lg:w-16" strokeWidth={1.5} />
+          )}
         </div>
       </div>
       
@@ -650,7 +723,9 @@ export function AccountClient({ footerData }: {
           "text-slate-400 font-medium text-pretty transition-all",
           layout === "saas" ? "text-[11px] sm:text-xs leading-relaxed max-lg:line-clamp-2" : "text-sm max-w-md"
         )}>
-          {session ? (
+          {user ? (
+            <>Welcome back! You are logged in via secure cloud authentication. {layout === 'classic' && "All your notes, todos, and favorites are synced to your browser."}</>
+          ) : session ? (
             <>Welcome back! You are logged in via secure cloud authentication. {layout === 'classic' && "All administrative dashboard and profile features are available."}</>
           ) : localUser ? (
             <>Welcome back, {localUser.name}! You are using a local account. {layout === 'classic' && "All your workspace data is stored securely in your browser."}</>
@@ -668,7 +743,7 @@ export function AccountClient({ footerData }: {
           <div className={cn(
             "flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-widest border",
             layout === "saas" ? "justify-center max-lg:justify-start max-lg:w-auto" : "",
-            session 
+            (user || session) 
               ? "bg-blue-500/10 text-blue-400 border-blue-500/20" 
               : localUser 
                 ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -676,9 +751,9 @@ export function AccountClient({ footerData }: {
           )}>
             <div className={cn(
               "h-1.5 w-1.5 rounded-full animate-pulse",
-              session ? "bg-blue-500" : localUser ? "bg-emerald-500" : "bg-amber-500"
+              (user || session) ? "bg-blue-500" : localUser ? "bg-emerald-500" : "bg-amber-500"
             )} />
-            {session ? "Cloud Connected" : localUser ? (layout === "saas" ? "Local Account" : "Local Account Active") : (layout === "saas" ? "Guest Mode" : "Guest Mode Active")}
+            {(user || session) ? "Cloud Connected" : localUser ? (layout === "saas" ? "Local Account" : "Local Account Active") : (layout === "saas" ? "Guest Mode" : "Guest Mode Active")}
           </div>
           
           <button
@@ -689,8 +764,37 @@ export function AccountClient({ footerData }: {
             )}
           >
             <LogOut size={12} />
-            {session ? "Sign Out" : localUser ? "Log Out" : "Exit Guest Mode"}
+            {(user || session) ? "Sign Out" : localUser ? "Log Out" : "Exit Guest Mode"}
           </button>
+
+          <button
+            onClick={() => setActiveTab("settings")}
+            className={cn(
+              "flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white transition-all duration-300 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest shadow-soft",
+              layout === "saas" ? "justify-center max-lg:justify-start max-lg:w-auto" : "",
+              activeTab === "settings" ? "bg-white/10 text-white" : ""
+            )}
+          >
+            <SlidersHorizontal size={12} />
+            Settings
+          </button>
+
+          {user && (
+            <button
+              onClick={handleToggleSync}
+              className={cn(
+                "flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full border transition-all duration-300 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest shadow-soft",
+                layout === "saas" ? "justify-center max-lg:justify-start max-lg:w-auto" : "",
+                isSyncEnabled 
+                  ? "bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20" 
+                  : "bg-white/5 text-slate-500 border-white/10 hover:bg-white/10"
+              )}
+              title={isSyncEnabled ? "Cloud Sync is ON. Click to disable." : "Cloud Sync is OFF. Click to enable."}
+            >
+              <ArrowUpDown size={12} className={cn(isSyncEnabled ? "animate-pulse" : "")} />
+              {isSyncEnabled ? "Syncing" : "Sync Off"}
+            </button>
+          )}
 
           <button
             onClick={toggleLayout}
@@ -1855,6 +1959,22 @@ ${rawNote}
                         );
                       })}
                     </div>
+                  )}
+                </motion.div>
+              )}
+
+              {activeTab === "settings" && (
+                <motion.div
+                  key="settings"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="space-y-8 pb-12 w-full max-w-4xl mx-auto"
+                >
+                  {user ? (
+                    <ProfileForm profile={profile || { id: user.id }} />
+                  ) : (
+                    <GuestProfileClient />
                   )}
                 </motion.div>
               )}

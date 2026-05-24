@@ -1,5 +1,15 @@
 [
   {
+    "id": "order_1779566449048",
+    "email": "demo-checkout@sky.local",
+    "productSlug": "react-portfolio-template-pack",
+    "productTitle": "React Portfolio Template Pack",
+    "totalCents": 3900,
+    "currency": "usd",
+    "status": "DEMO",
+    "createdAt": "2026-05-23T20:00:49.048Z"
+  },
+  {
     "id": "order_1779426633999",
     "email": "demo-checkout@sky.local",
     "productSlug": "slot-game-ui-pack",

@@ -19,6 +19,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sky-interactive.in"),
   title: {
     default: "SKY Interactive - Creative Developer Portfolio",
     template: "%s | SKY Interactive",

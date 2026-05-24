@@ -4,7 +4,7 @@
  */
 
 const DB_NAME = "sky_ai_local_db";
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 export interface ChatMessage {
   id: string;
@@ -109,6 +109,11 @@ export class SkyDB {
         if (!db.objectStoreNames.contains("users")) {
           db.createObjectStore("users", { keyPath: "username" });
         }
+
+        // Settings Store (key-value pairs for guest profile)
+        if (!db.objectStoreNames.contains("settings")) {
+          db.createObjectStore("settings", { keyPath: "key" });
+        }
       };
 
       request.onsuccess = (event) => {
@@ -136,7 +141,7 @@ export class SkyDB {
   // --- Messages ---
   async saveMessage(message: ChatMessage): Promise<void> {
     await this.init();
-    return this.performTransaction("messages", "readwrite", (store) => store.put(message));
+    return this.performTransaction("messages", "readwrite", (store) => store.put(message), "save", message);
   }
 
   async getAllMessages(): Promise<ChatMessage[]> {
@@ -147,13 +152,13 @@ export class SkyDB {
 
   async clearChat(): Promise<void> {
     await this.init();
-    return this.performTransaction("messages", "readwrite", (store) => store.clear());
+    return this.performTransaction("messages", "readwrite", (store) => store.clear(), "delete", { clearAll: true });
   }
 
   // --- Quick Notes ---
   async saveNote(note: QuickNote): Promise<void> {
     await this.init();
-    return this.performTransaction("notes", "readwrite", (store) => store.put(note));
+    return this.performTransaction("notes", "readwrite", (store) => store.put(note), "save", note);
   }
 
   async getAllNotes(): Promise<QuickNote[]> {
@@ -163,13 +168,13 @@ export class SkyDB {
 
   async deleteNote(id: string): Promise<void> {
     await this.init();
-    return this.performTransaction("notes", "readwrite", (store) => store.delete(id));
+    return this.performTransaction("notes", "readwrite", (store) => store.delete(id), "delete", { id });
   }
 
   // --- Project Ideas ---
   async saveIdea(idea: ProjectIdea): Promise<void> {
     await this.init();
-    return this.performTransaction("ideas", "readwrite", (store) => store.put(idea));
+    return this.performTransaction("ideas", "readwrite", (store) => store.put(idea), "save", idea);
   }
 
   async getAllIdeas(): Promise<ProjectIdea[]> {
@@ -179,13 +184,13 @@ export class SkyDB {
 
   async deleteIdea(id: string): Promise<void> {
     await this.init();
-    return this.performTransaction("ideas", "readwrite", (store) => store.delete(id));
+    return this.performTransaction("ideas", "readwrite", (store) => store.delete(id), "delete", { id });
   }
 
   // --- To-Do Items ---
   async saveTodo(todo: ToDoItem): Promise<void> {
     await this.init();
-    return this.performTransaction("todos", "readwrite", (store) => store.put(todo));
+    return this.performTransaction("todos", "readwrite", (store) => store.put(todo), "save", todo);
   }
 
   async getAllTodos(): Promise<ToDoItem[]> {
@@ -195,18 +200,18 @@ export class SkyDB {
 
   async deleteTodo(id: string): Promise<void> {
     await this.init();
-    return this.performTransaction("todos", "readwrite", (store) => store.delete(id));
+    return this.performTransaction("todos", "readwrite", (store) => store.delete(id), "delete", { id });
   }
 
   // --- Favorites ---
   async saveFavorite(fav: any): Promise<void> {
     await this.init();
-    return this.performTransaction("favorites", "readwrite", (store) => store.put(fav));
+    return this.performTransaction("favorites", "readwrite", (store) => store.put(fav), "save", fav);
   }
 
   async deleteFavorite(id: string): Promise<void> {
     await this.init();
-    return this.performTransaction("favorites", "readwrite", (store) => store.delete(id));
+    return this.performTransaction("favorites", "readwrite", (store) => store.delete(id), "delete", { id });
   }
 
   async getAllFavorites(): Promise<any[]> {
@@ -217,7 +222,7 @@ export class SkyDB {
   // --- Saved Posts ---
   async savePost(post: any): Promise<void> {
     await this.init();
-    return this.performTransaction("saved_posts", "readwrite", (store) => store.put(post));
+    return this.performTransaction("saved_posts", "readwrite", (store) => store.put(post), "save", post);
   }
 
   async getAllSavedPosts(): Promise<any[]> {
@@ -227,18 +232,18 @@ export class SkyDB {
 
   async deleteSavedPost(id: string): Promise<void> {
     await this.init();
-    return this.performTransaction("saved_posts", "readwrite", (store) => store.delete(id));
+    return this.performTransaction("saved_posts", "readwrite", (store) => store.delete(id), "delete", { id });
   }
 
   // --- Cart ---
   async addToCart(item: any): Promise<void> {
     await this.init();
-    return this.performTransaction("cart", "readwrite", (store) => store.put(item));
+    return this.performTransaction("cart", "readwrite", (store) => store.put(item), "save", item);
   }
 
   async removeFromCart(id: string): Promise<void> {
     await this.init();
-    return this.performTransaction("cart", "readwrite", (store) => store.delete(id));
+    return this.performTransaction("cart", "readwrite", (store) => store.delete(id), "delete", { id });
   }
 
   async getCart(): Promise<any[]> {
@@ -268,10 +273,32 @@ export class SkyDB {
     return this.performTransaction("attachments", "readonly", (store) => store.get(id)) as Promise<Attachment>;
   }
 
+  // --- Settings (key-value) ---
+  async saveSetting(key: string, value: any): Promise<void> {
+    await this.init();
+    return this.performTransaction("settings", "readwrite", (store) => store.put({ key, value, updatedAt: Date.now() }));
+  }
+
+  async getSetting(key: string): Promise<any> {
+    await this.init();
+    const record = await this.performTransaction("settings", "readonly", (store) => store.get(key)) as { key: string; value: any } | undefined;
+    return record?.value ?? null;
+  }
+
+  async getAllSettings(): Promise<Record<string, any>> {
+    await this.init();
+    const records = await this.performTransaction("settings", "readonly", (store) => store.getAll()) as Array<{ key: string; value: any }>;
+    const result: Record<string, any> = {};
+    for (const r of records) result[r.key] = r.value;
+    return result;
+  }
+
   private performTransaction(
     storeName: string, 
     mode: IDBTransactionMode, 
-    action: (store: IDBObjectStore) => IDBRequest
+    action: (store: IDBObjectStore) => IDBRequest,
+    actionType?: 'save' | 'delete',
+    payload?: any
   ): Promise<any> {
     return new Promise(async (resolve, reject) => {
       try {
@@ -284,7 +311,9 @@ export class SkyDB {
 
         request.onsuccess = () => {
           if (mode === "readwrite" && typeof window !== "undefined") {
-            window.dispatchEvent(new CustomEvent("sky-db-update", { detail: { store: storeName } }));
+            window.dispatchEvent(new CustomEvent("sky-db-update", { 
+              detail: { store: storeName, action: actionType, payload } 
+            }));
           }
           resolve(request.result);
         };
