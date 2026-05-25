@@ -21,6 +21,8 @@ export function money(cents: number, originalCurrency = "usd") {
   // Convert if target is different from original (and we have a rate)
   if (originalCurrency.toLowerCase() === 'usd' && targetCurrency === 'inr') {
     amount = amount * EXCHANGE_RATES.inr;
+  } else if (originalCurrency.toLowerCase() === 'inr' && targetCurrency === 'usd') {
+    amount = amount / EXCHANGE_RATES.inr;
   }
 
   return new Intl.NumberFormat(locale, { 

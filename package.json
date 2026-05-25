@@ -18,6 +18,7 @@
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.106.1",
     "ai": "^6.0.182",
+    "canvas-confetti": "^1.9.4",
     "framer-motion": "latest",
     "gray-matter": "latest",
     "lucide-react": "latest",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
