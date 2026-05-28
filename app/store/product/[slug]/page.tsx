@@ -7,7 +7,7 @@ import { Badge, Card, Eyebrow } from "@/components/ui";
 import { getAllProducts, getProductBySlug } from "@/lib/content";
 import { money } from "@/lib/utils";
 import { RecommendedProducts } from "@/components/recommended-products";
-import { ProductInteractiveActions } from "@/components/product-interactive-actions";
+import { ProductPurchaseFlow } from "@/components/product-purchase-flow";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -62,60 +62,30 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {product.category.map((category) => <Badge key={category}>{category}</Badge>)}
           </div>
 
-          <div className="mt-9 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Starting at</p>
-                <p className="mt-2 text-4xl font-black text-orbit">{money(product.priceCents, product.currency)}</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <ProductInteractiveActions product={product} />
-                <form action="/api/stripe/checkout" method="post">
-                  <input type="hidden" name="productSlug" value={product.slug} />
-                  <button className="inline-flex items-center gap-2 rounded-full bg-orbit px-6 py-3 text-sm font-black text-[#25110d] transition hover:-translate-y-0.5 hover:bg-white">
-                    Buy now <Download size={16} />
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-
-          {product.previewImages?.length > 1 ? (
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {product.previewImages.slice(1, 3).map((image, index) => (
-                <DemoImage key={image} src={image} alt={`${product.title} preview ${index + 2}`} className="h-44 rounded-3xl border border-white/10" />
-              ))}
-            </div>
-          ) : null}
-
-          {product.features?.length ? (
-            <Card className="mt-6">
-              <h2 className="text-xl font-black text-white">What you get</h2>
-              <div className="mt-5 grid gap-3">
-                {product.features.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-200/80">
-                    <Check className="mt-1 text-orbit" size={16} />
-                    <span>{feature}</span>
-                  </div>
+          <ProductPurchaseFlow product={product}>
+            {product.previewImages?.length > 1 ? (
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {product.previewImages.slice(1, 3).map((image, index) => (
+                  <DemoImage key={image} src={image} alt={`${product.title} preview ${index + 2}`} className="h-44 rounded-3xl border border-white/10" />
                 ))}
               </div>
-            </Card>
-          ) : null}
+            ) : null}
 
-          <Card className="mt-6">
-            <h2 className="text-xl font-black text-white">Licensing tiers</h2>
-            <div className="mt-5 space-y-3">
-              {product.licenseTiers.map((tier) => (
-                <div key={tier.name} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="font-bold text-white">{tier.name}</p>
-                    <p className="font-black text-orbit">{money(tier.priceCents, product.currency)}</p>
-                  </div>
-                  {tier.terms ? <p className="mt-2 text-sm leading-6 text-slate-200/70">{tier.terms}</p> : null}
+            {product.features?.length ? (
+              <Card className="mt-6">
+                <h2 className="text-xl font-black text-white">What you get</h2>
+                <div className="mt-5 grid gap-3">
+                  {product.features.map((feature) => (
+                    <div key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-200/80">
+                      <Check className="mt-1 text-orbit" size={16} />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Card>
+              </Card>
+            ) : null}
+          </ProductPurchaseFlow>
+
         </div>
       </section>
 

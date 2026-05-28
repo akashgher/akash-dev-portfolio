@@ -10,9 +10,10 @@ import { cn } from "@/lib/utils";
 
 interface ProductInteractiveActionsProps {
   product: Product;
+  selectedTier?: string | null;
 }
 
-export function ProductInteractiveActions({ product }: ProductInteractiveActionsProps) {
+export function ProductInteractiveActions({ product, selectedTier }: ProductInteractiveActionsProps) {
   const router = useRouter();
   const { data: session } = useSession();
 
@@ -84,12 +85,24 @@ export function ProductInteractiveActions({ product }: ProductInteractiveActions
         await skyDB.removeFromCart(product.id || product.slug);
         setIsInCart(false);
       } else {
+        let finalPrice = product.priceCents;
+        let finalTitle = product.title;
+
+        if (selectedTier && product.licenseTiers) {
+          const tierData = product.licenseTiers.find((t) => t.name === selectedTier);
+          if (tierData) {
+            finalPrice = tierData.priceCents;
+            finalTitle = `${product.title} - ${tierData.name} License`;
+          }
+        }
+
         await skyDB.addToCart({
           id: product.id || product.slug,
-          title: product.title,
-          priceCents: product.priceCents,
+          title: finalTitle,
+          priceCents: finalPrice,
           currency: product.currency,
           slug: product.slug,
+          tierName: selectedTier || null,
           image: product.previewImages?.[0] || "",
           timestamp: Date.now(),
         });

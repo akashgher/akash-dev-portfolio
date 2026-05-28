@@ -1,8 +1,9 @@
 import { Card } from "@/components/ui";
 import { getAllMdx, getAllProducts, getLeads, getOrders } from "@/lib/content";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function AdminPage() {
-  const [products, leads, orders, casestudies, blogs, writings] = await Promise.all([
+  const [products, localLeads, orders, casestudies, blogs, writings] = await Promise.all([
     getAllProducts(true),
     getLeads(),
     getOrders(),
@@ -11,14 +12,28 @@ export default async function AdminPage() {
     getAllMdx("writings", true),
   ]);
 
+  // Query leads count from Supabase with a fallback to local leads
+  const supabase = await createClient();
+  let leadsCount = localLeads.length;
+  let leadsSource = "Local data";
+
+  if (supabase) {
+    const { count, error } = await supabase.from("leads").select("*", { count: "exact", head: true });
+    if (!error && count !== null) {
+      leadsCount = count;
+      leadsSource = "Supabase DB";
+    }
+  }
+
   const stats = [
     ["Products", products.length, "JSON"],
-    ["Leads", leads.length, "Local data"],
+    ["Leads", leadsCount, leadsSource],
     ["Orders", orders.length, "Demo/Stripe"],
     ["Case Studies", casestudies.length, "MDX"],
     ["Blogs", blogs.length, "MDX"],
     ["Writings", writings.length, "MDX"],
   ];
+
 
   return (
     <div>

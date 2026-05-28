@@ -173,11 +173,11 @@
     "stack": [
       [
         "Game Development",
-        "PixiJS, Phaser, GSAP, HTML5, WebGL, Matter.js, R3F"
+        "PixiJS, Phaser, GSAP, HTML5, WebGL, Matter.js"
       ],
       [
         "Web Development",
-        "React, Next.js, Node.js, MongoDB, Express, TypeScript, Tailwind"
+        "React, Next.js, Node.js, MongoDB, Express, JavaScript, Tailwind"
       ],
       [
         "Cross-Platform",

@@ -42,8 +42,11 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  const isGuest = request.cookies.get('sky_guest_session')?.value === 'true'
+
   if (
     !user &&
+    !isGuest &&
     request.nextUrl.pathname.startsWith('/account')
   ) {
     // no user, potentially respond by redirecting the user to the login page

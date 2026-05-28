@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { SiteShell } from '@/components/site-shell'
 import { LoginForm } from '@/components/auth/LoginForm'
 import { Shield, Database } from 'lucide-react'
+import { GuestLoginLink } from '@/components/guest-login-link'
 
 export default async function LoginPage() {
   const supabase = await createClient()
@@ -53,12 +54,9 @@ export default async function LoginPage() {
               </li>
             </ul>
           </div>
-          <a
-            href="/"
-            className="mt-6 inline-block rounded-xl bg-white text-black px-6 py-3 font-bold hover:bg-slate-200 transition-colors"
-          >
-            Continue as Guest
-          </a>
+          <div className="mt-6">
+            <GuestLoginLink />
+          </div>
         </div>
       </SiteShell>
     )

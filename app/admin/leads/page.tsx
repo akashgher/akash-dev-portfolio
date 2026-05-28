@@ -9,7 +9,7 @@ export default async function LeadsAdmin() {
   if (supabase) {
     const { data } = await supabase.from('leads').select('*').order('created_at', { ascending: false });
     if (data) {
-      leads = data.map((l) => ({
+      leads = data.map((l: any) => ({
         id: l.id,
         name: l.name,
         email: l.email,

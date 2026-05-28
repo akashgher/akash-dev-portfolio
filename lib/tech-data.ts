@@ -9,8 +9,9 @@ export const techDetails: Record<string, string> = {
   "Next.js": "The React framework for production with SSR and edge support.",
   "Node.js": "Asynchronous event-driven JavaScript runtime for scalable backends.",
   "MongoDB": "NoSQL database for flexible and modern app architectures.",
-  "Express": "Minimalist and flexible web framework for Node.js APIs.",
+  "Express": "Express is a minimal and flexible Node.js web application framework.",
   "TypeScript": "Strongly typed superset of JavaScript for large-scale apps.",
+  "JavaScript": "The foundational dynamic scripting language powering the interactive web.",
   "Tailwind": "Utility-first CSS framework for rapid UI development.",
   "Electron.js": "Cross-platform desktop apps built with web technologies.",
   "React Native": "Real native mobile apps using React and JavaScript.",
@@ -28,6 +29,7 @@ export const techIcons: Record<string, string> = {
   "Tailwind": "tailwindcss",
   "Framer Motion": "framer",
   "TypeScript": "typescript",
+  "JavaScript": "javascript",
   "Node.js": "nodedotjs",
   "Unity": "unity",
   "Blender": "blender",
@@ -52,4 +54,41 @@ export const techOverrides: Record<string, string> = {
   "Phaser": "https://www.vectorlogo.zone/logos/phaserio/phaserio-icon.svg",
   "VS Code": "https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg",
   "R3F": "https://pmnd.rs/logo.svg",
+};
+
+export function getSimpleIconUrl(slug: string) {
+  // Brand icons that are pitch black/dark are forced to render in white for high-contrast visibility
+  const darkIcons = ["nextdotjs", "github", "express", "threedotjs", "unity"];
+  const colorPath = darkIcons.includes(slug) ? "/fff" : "";
+  return `https://cdn.simpleicons.org/${slug}${colorPath}`;
+}
+
+export const techUrls: Record<string, string> = {
+  "PixiJS": "https://pixijs.com",
+  "Phaser": "https://phaser.io",
+  "GSAP": "https://greensock.com/gsap",
+  "HTML5": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+  "WebGL": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+  "Matter.js": "https://brm.io/matter-js",
+  "React": "https://react.dev",
+  "Next.js": "https://nextjs.org",
+  "Node.js": "https://nodejs.org",
+  "MongoDB": "https://www.mongodb.com",
+  "Express": "https://expressjs.com",
+  "TypeScript": "https://www.typescriptlang.org",
+  "JavaScript": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+  "Tailwind": "https://tailwindcss.com",
+  "Electron.js": "https://www.electronjs.org",
+  "React Native": "https://reactnative.dev",
+  "Capacitor": "https://capacitorjs.com",
+  "VS Code": "https://code.visualstudio.com",
+  "GitHub": "https://github.com",
+  "GitLab": "https://about.gitlab.com",
+  "Figma": "https://www.figma.com",
+  "Docker": "https://www.docker.com",
+  "Unity": "https://unity.com",
+  "Blender": "https://www.blender.org",
+  "Three.js": "https://threejs.org",
+  "R3F": "https://docs.pmnd.rs/react-three-fiber",
+  "Framer Motion": "https://www.framer.com/motion",
 };

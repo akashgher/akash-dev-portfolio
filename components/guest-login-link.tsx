@@ -8,7 +8,8 @@ export function GuestLoginLink() {
   const handleGuestLogin = (e: React.MouseEvent) => {
     e.preventDefault();
     localStorage.setItem("sky_guest_session", "true");
-    router.push("/account");
+    document.cookie = "sky_guest_session=true; path=/";
+    window.location.href = "/account";
   };
 
   return (

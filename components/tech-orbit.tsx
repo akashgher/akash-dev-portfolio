@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LucideIcon } from "@/components/media";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { techDetails, techIcons, techOverrides } from "@/lib/tech-data";
+import { techDetails, techIcons, techOverrides, getSimpleIconUrl, techUrls } from "@/lib/tech-data";
 
 interface TechOrbitProps {
   stack: [string, string][];
@@ -24,6 +24,8 @@ import Link from "next/link";
 
 export function TechOrbit({ stack }: TechOrbitProps) {
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  const [clickedCategory, setClickedCategory] = useState<string | null>(null);
+  const [isCoreHovered, setIsCoreHovered] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const [windowWidth, setWindowWidth] = useState(typeof window !== "undefined" ? window.innerWidth : 1200);
 
@@ -97,6 +99,7 @@ export function TechOrbit({ stack }: TechOrbitProps) {
   if (isMobile) {
     const currentCategoryInfo = categories.find(c => c.name === selectedCategory) || categories[0];
     const techSlug = selectedTech ? selectedTech.toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+    const techUrl = selectedTech ? techUrls[selectedTech] : null;
 
     return (
       <div className="relative flex flex-col w-full overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#161122]/40 shadow-2xl backdrop-blur-xl p-6 min-h-[580px]">
@@ -206,12 +209,25 @@ export function TechOrbit({ stack }: TechOrbitProps) {
 
                 <div className="mt-3 flex items-center justify-between pt-2 border-t border-white/5">
                   <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">Skill Level: Advanced</span>
-                  <Link 
-                    href={`/tags/${techSlug}`} 
-                    className="inline-flex items-center gap-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 text-[9px] font-black text-white uppercase tracking-wider transition active:scale-95"
-                  >
-                    View Projects <ArrowRight size={10} />
-                  </Link>
+                  <div className="flex gap-2">
+                    {techUrl && (
+                      <a 
+                        href={techUrl} 
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[9px] font-black uppercase tracking-wider transition active:scale-95 shadow-glow"
+                        style={{ color: currentCategoryInfo.color, borderColor: `${currentCategoryInfo.color}35`, backgroundColor: `${currentCategoryInfo.color}10` }}
+                      >
+                        Launch ↗
+                      </a>
+                    )}
+                    <Link 
+                      href={`/tags/${techSlug}`} 
+                      className="inline-flex items-center gap-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 text-[9px] font-black text-white uppercase tracking-wider transition active:scale-95"
+                    >
+                      Projects <ArrowRight size={10} />
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -221,30 +237,93 @@ export function TechOrbit({ stack }: TechOrbitProps) {
     );
   }
 
+  const activeCategory = clickedCategory || hoveredCategory;
+
   return (
-    <div className="relative flex h-[500px] md:h-[740px] w-full items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#161122]/40 shadow-2xl backdrop-blur-xl">
+    <div className="relative flex h-[500px] md:h-[740px] w-full items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#161122]/40 shadow-2xl backdrop-blur-xl tech-orbit-container">
       {/* Background Orbits */}
-      <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-        <div style={{ height: 200 * scale, width: 200 * scale }} className="rounded-full border border-laser/40" />
-        <div style={{ height: 360 * scale, width: 360 * scale }} className="absolute rounded-full border border-electric/30" />
-        <div style={{ height: 520 * scale, width: 520 * scale }} className="absolute rounded-full border border-pink-400/20" />
-        <div style={{ height: 680 * scale, width: 680 * scale }} className="absolute rounded-full border border-orbit/10" />
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        {Object.entries({
+          "Game Development": { color: "#ff6b7a", radius: 100 * scale },
+          "Web Development": { color: "#35d7ff", radius: 180 * scale },
+          "Cross-Platform": { color: "#f18fff", radius: 260 * scale },
+          "Design & Tools": { color: "#ffbe3d", radius: 340 * scale },
+        }).map(([catName, config]) => {
+          const isActive = activeCategory === catName;
+          const isDimmed = !!activeCategory && activeCategory !== catName;
+          
+          return (
+            <div 
+              key={`ring-${catName}`}
+              style={{ 
+                height: config.radius * 2, 
+                width: config.radius * 2,
+                borderColor: config.color,
+                opacity: isActive ? 0.6 : isDimmed ? 0.05 : 0.15,
+                boxShadow: isActive ? `0 0 40px ${config.color}40, inset 0 0 20px ${config.color}30` : 'none',
+                borderWidth: isActive ? 2 : 1
+              }} 
+              className="absolute rounded-full border transition-all duration-700" 
+            />
+          );
+        })}
       </div>
 
       {/* Central Hub */}
-      <div className="relative z-20 flex flex-col items-center">
-        <motion.div 
-          animate={{ 
-            boxShadow: ["0 0 20px rgba(53,215,255,0.2)", "0 0 40px rgba(53,215,255,0.4)", "0 0 20px rgba(53,215,255,0.2)"] 
-          }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="flex h-20 w-20 items-center justify-center rounded-full bg-white/5 p-5 backdrop-blur-2xl border border-white/10"
-        >
-          <LucideIcon name="Cpu" className="h-10 w-10 text-white" />
-        </motion.div>
-        <div className="mt-5 text-center">
-          <h3 className="text-2xl font-black tracking-tight text-white">Interactive Stack</h3>
-          <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">4 Core Ecosystems</p>
+      <div 
+        className="absolute z-30 left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+        onMouseEnter={() => setIsCoreHovered(true)}
+        onMouseLeave={() => setIsCoreHovered(false)}
+      >
+        <div className="relative">
+          <Link href="/tags/typescript" className="block">
+            <motion.div
+              animate={{ 
+                boxShadow: ["0 0 20px rgba(49,120,198,0.3)", "0 0 50px rgba(49,120,198,0.6)", "0 0 20px rgba(49,120,198,0.3)"] 
+              }}
+              transition={{ duration: 4, repeat: Infinity }}
+              whileHover={{ scale: 1.1 }}
+              className="flex h-20 w-20 items-center justify-center rounded-full bg-white/5 p-5 backdrop-blur-2xl border border-white/10"
+            >
+              <TechIcon name="TypeScript" className="h-10 w-10 drop-shadow-[0_0_10px_rgba(49,120,198,0.8)]" />
+            </motion.div>
+          </Link>
+
+          <AnimatePresence>
+            {isCoreHovered && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, x: "-50%", scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
+                exit={{ opacity: 0, y: 10, x: "-50%", scale: 0.9 }}
+                className="absolute bottom-full mb-3 left-1/2 w-max max-w-[240px] rounded-xl border border-white/15 bg-[#1a1327]/95 p-4 shadow-2xl backdrop-blur-xl z-50 cursor-auto"
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+              >
+                <div className="flex items-center gap-3 border-b border-white/10 pb-2 mb-2">
+                  <TechIcon name="TypeScript" className="h-4 w-4" />
+                  <span className="text-[11px] font-black uppercase tracking-widest text-white whitespace-nowrap overflow-hidden text-ellipsis">TypeScript</span>
+                </div>
+                <p className="text-[10px] leading-relaxed text-slate-300 select-text whitespace-normal break-words">
+                  {techDetails["TypeScript"] || "Strongly typed superset of JavaScript for large-scale apps."}
+                </p>
+                <div className="mt-3 flex items-center justify-between gap-6">
+                  <span className="text-[8px] font-bold uppercase tracking-tighter text-slate-500">Core</span>
+                  <div className="flex items-center gap-2.5">
+                    <a
+                      href="https://www.typescriptlang.org"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[8px] font-black uppercase text-[#3178C6] hover:text-white transition-colors"
+                    >
+                      Launch ↗
+                    </a>
+                    <span className="text-[8px] font-black uppercase text-electric">Projects →</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -254,7 +333,7 @@ export function TechOrbit({ stack }: TechOrbitProps) {
           <OrbitingBadge 
             key={`${item.category}-${item.name}`} 
             item={item} 
-            isDimmed={!!hoveredCategory && hoveredCategory !== item.category}
+            isDimmed={!!activeCategory && activeCategory !== item.category}
             onHoverStart={() => setHoveredCategory(item.category)}
             onHoverEnd={() => setHoveredCategory(null)}
           />
@@ -262,23 +341,30 @@ export function TechOrbit({ stack }: TechOrbitProps) {
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-wrap justify-center gap-x-8 gap-y-4 rounded-full border border-white/5 bg-black/20 px-8 py-4 backdrop-blur-md">
+      <div className="absolute z-20 top-1/2 -translate-y-1/2 left-8 flex flex-col gap-y-4 rounded-2xl border border-white/5 bg-black/20 px-6 py-6 backdrop-blur-md">
         {Object.entries({ 
           "Game Development": "text-laser", 
           "Web Development": "text-electric", 
           "Cross-Platform": "text-pink-400",
           "Design & Tools": "text-orbit" 
         }).map(([label, colorClass]) => (
-          <div 
+          <button 
             key={label} 
+            onClick={() => setClickedCategory(clickedCategory === label ? null : label)}
             className={cn(
-              "flex items-center gap-2 transition-opacity",
-              hoveredCategory && hoveredCategory !== label ? "opacity-30" : "opacity-100"
+              "flex items-center gap-3 transition-all outline-none",
+              activeCategory && activeCategory !== label ? "opacity-20 grayscale" : "opacity-100",
+              clickedCategory === label ? "scale-105" : "hover:opacity-100"
             )}
+            onMouseEnter={() => setHoveredCategory(label)}
+            onMouseLeave={() => setHoveredCategory(null)}
           >
-            <div className={cn("h-2 w-2 rounded-full bg-current", colorClass)} />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-300">{label}</span>
-          </div>
+            <div className={cn("h-2.5 w-2.5 rounded-full bg-current transition-transform", clickedCategory === label ? "scale-125 shadow-lg" : "", colorClass)} />
+            <span className={cn(
+              "text-[10px] uppercase tracking-widest transition-colors text-left",
+              clickedCategory === label ? "font-black text-white" : "font-bold text-slate-400"
+            )}>{label}</span>
+          </button>
         ))}
       </div>
     </div>
@@ -301,7 +387,7 @@ function TechIcon({ name, className }: { name: string; className?: string }) {
   if (slug) {
     return (
       <img 
-        src={`https://cdn.simpleicons.org/${slug}`} 
+        src={getSimpleIconUrl(slug)} 
         alt={name} 
         className={cn("h-6 w-6 object-contain transition-transform duration-500 group-hover:scale-110", className)} 
       />
@@ -335,10 +421,75 @@ function OrbitingBadge({
   const [isHovered, setIsHovered] = useState(false);
 
   const slug = item.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const techUrl = techUrls[item.name] || null;
+
+  const badgeRef = useRef<HTMLDivElement>(null);
+  const [positionStyle, setPositionStyle] = useState({
+    top: "auto",
+    bottom: "100%",
+    left: "50%",
+    x: "-50%",
+    marginTop: "0px",
+    marginBottom: "12px",
+  });
+
+  const adjustPosition = () => {
+    if (!badgeRef.current) return;
+    const badgeEl = badgeRef.current;
+    const containerEl = badgeEl.closest(".tech-orbit-container");
+    if (!containerEl) return;
+
+    const badgeRect = badgeEl.getBoundingClientRect();
+    const containerRect = containerEl.getBoundingClientRect();
+
+    const spaceAbove = badgeRect.top - containerRect.top;
+    const spaceBelow = containerRect.bottom - badgeRect.bottom;
+    const spaceLeft = badgeRect.left - containerRect.left;
+    const spaceRight = containerRect.right - badgeRect.right;
+
+    let verticalProp = "bottom";
+    let verticalVal = "100%";
+    let marginProp = "marginBottom";
+    let marginVal = "12px";
+
+    if (spaceAbove < 160 && spaceBelow > spaceAbove) {
+      verticalProp = "top";
+      verticalVal = "100%";
+      marginProp = "marginTop";
+      marginVal = "12px";
+    }
+
+    let leftVal = "50%";
+    let xVal = "-50%";
+    if (spaceLeft < 130) {
+      leftVal = "0%";
+      xVal = "0%";
+    } else if (spaceRight < 130) {
+      leftVal = "100%";
+      xVal = "-100%";
+    }
+
+    setPositionStyle({
+      top: verticalProp === "top" ? verticalVal : "auto",
+      bottom: verticalProp === "bottom" ? verticalVal : "auto",
+      left: leftVal,
+      x: xVal,
+      marginTop: verticalProp === "top" ? marginVal : "0px",
+      marginBottom: verticalProp === "bottom" ? marginVal : "0px",
+    });
+  };
+
+  useEffect(() => {
+    if (isHovered) {
+      adjustPosition();
+      const interval = setInterval(adjustPosition, 100);
+      return () => clearInterval(interval);
+    }
+  }, [isHovered]);
 
   return (
     <motion.div
-      className="absolute left-1/2 top-1/2"
+      className="absolute left-1/2 top-1/2 pointer-events-none"
       initial={{ rotate: item.initialAngle }}
       animate={{
         rotate: [item.initialAngle, item.initialAngle + 360],
@@ -356,7 +507,7 @@ function OrbitingBadge({
       }}
     >
       <motion.div
-        className="absolute left-full top-1/2"
+        className="absolute left-full top-1/2 pointer-events-auto"
         style={{ x: "-50%", y: "-50%" }}
         onHoverStart={() => {
           setIsHovered(true);
@@ -367,74 +518,100 @@ function OrbitingBadge({
           onHoverEnd();
         }}
       >
-        <Link href={`/tags/${slug}`} className="block">
-          <motion.div
-            animate={{
-              rotate: [-(item.initialAngle), -(item.initialAngle + 360)],
-              scale: isDimmed ? 0.8 : 1,
-              opacity: isDimmed ? 0.4 : 1,
-            }}
-            transition={{
-              rotate: {
-                duration: 40 / item.speed,
-                repeat: Infinity,
-                ease: "linear",
-              },
-              scale: { duration: 0.3 },
-              opacity: { duration: 0.3 },
-            }}
-            whileHover={{ scale: 1.2, zIndex: 100 }}
-            className={cn(
-              "group relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/40 backdrop-blur-md transition-colors duration-300",
-              isHovered && "border-white/40 bg-white/10 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-            )}
-          >
+        <motion.div
+          ref={badgeRef}
+          animate={{
+            rotate: [-(item.initialAngle), -(item.initialAngle + 360)],
+            scale: isDimmed && !isHovered ? 0.8 : 1,
+            opacity: isDimmed && !isHovered ? 0.1 : 1,
+          }}
+          transition={{
+            rotate: {
+              duration: 40 / item.speed,
+              repeat: Infinity,
+              ease: "linear",
+            },
+            scale: { duration: 0.3 },
+            opacity: { duration: 0.3 },
+          }}
+          whileHover={{ scale: 1.2, zIndex: 100 }}
+          className={cn(
+            "group relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/40 backdrop-blur-md transition-colors duration-300",
+            isHovered && "border-white/40 bg-white/10 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+          )}
+        >
+          {/* Link wraps only the icon inside the counter-rotated container */}
+          <Link href={`/tags/${slug}`} className="absolute inset-0 flex items-center justify-center rounded-full">
             <TechIcon 
               name={item.name} 
               className={cn(
-                "transition-colors duration-300",
+                "h-4 w-4 transition-colors duration-300",
                 isHovered ? "text-white" : "text-slate-400"
               )} 
             />
-            
-            {/* Hover Card */}
-            <AnimatePresence>
-              {isHovered && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10, x: "-50%", scale: 0.9 }}
-                  animate={{ opacity: 1, y: -90, x: "-50%", scale: 1 }}
-                  exit={{ opacity: 0, y: 10, x: "-50%", scale: 0.9 }}
-                  className="absolute left-1/2 w-48 rounded-xl border border-white/15 bg-[#1a1327]/95 p-4 shadow-2xl backdrop-blur-xl pointer-events-none"
-                >
-                  <div className="flex items-center gap-3 border-b border-white/10 pb-2 mb-2">
-                    <TechIcon name={item.name} className="h-4 w-4" />
-                    <span className="text-[11px] font-black uppercase tracking-widest text-white">{item.name}</span>
+          </Link>
+          
+          {/* Hover Card is a sibling of the Link, perfectly vertical at all times */}
+          <AnimatePresence>
+            {isHovered && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, x: positionStyle.x, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, x: positionStyle.x, scale: 1 }}
+                exit={{ opacity: 0, y: 10, x: positionStyle.x, scale: 0.9 }}
+                transition={{ duration: 0.2 }}
+                className="absolute w-max max-w-[240px] rounded-xl border border-white/15 bg-[#1a1327]/95 p-4 shadow-2xl backdrop-blur-xl z-50 cursor-auto"
+                style={{
+                  top: positionStyle.top,
+                  bottom: positionStyle.bottom,
+                  left: positionStyle.left,
+                  marginTop: positionStyle.marginTop,
+                  marginBottom: positionStyle.marginBottom,
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+              >
+                <div className="flex items-center gap-3 border-b border-white/10 pb-2 mb-2">
+                  <TechIcon name={item.name} className="h-4 w-4" />
+                  <span className="text-[11px] font-black uppercase tracking-widest text-white whitespace-nowrap overflow-hidden text-ellipsis">{item.name}</span>
+                </div>
+                <p className="text-[10px] leading-relaxed text-slate-300 select-text whitespace-normal break-words">
+                  {techDetails[item.name] || "Expert proficiency in this technology and its modern ecosystem."}
+                </p>
+                <div className="mt-3 flex items-center justify-between gap-6">
+                  <span className="text-[8px] font-bold uppercase tracking-tighter text-slate-500">{item.category}</span>
+                  <div className="flex items-center gap-2.5">
+                    {techUrl && (
+                      <a
+                        href={techUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[8px] font-black uppercase hover:text-white transition-colors"
+                        style={{ color: item.color }}
+                      >
+                        Launch ↗
+                      </a>
+                    )}
+                    <span className="text-[8px] font-black uppercase text-electric">Projects →</span>
                   </div>
-                  <p className="text-[10px] leading-relaxed text-slate-300">
-                    {techDetails[item.name] || "Expert proficiency in this technology and its modern ecosystem."}
-                  </p>
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="text-[8px] font-bold uppercase tracking-tighter text-slate-500">{item.category}</span>
-                    <span className="text-[8px] font-black uppercase text-electric">View Projects →</span>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-            {/* Subtle Glow */}
-            <AnimatePresence>
-              {isHovered && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  className="absolute inset-0 -z-10 rounded-full blur-md"
-                  style={{ backgroundColor: item.color, opacity: 0.3 }}
-                />
-              )}
-            </AnimatePresence>
-          </motion.div>
-        </Link>
+          {/* Subtle Glow */}
+          <AnimatePresence>
+            {isHovered && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                className="absolute inset-0 -z-10 rounded-full blur-md"
+                style={{ backgroundColor: item.color, opacity: 0.3 }}
+              />
+            )}
+          </AnimatePresence>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

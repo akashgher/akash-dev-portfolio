@@ -532,6 +532,7 @@ export function AccountClient({ user, profile, footerData }: {
     } else {
       localStorage.removeItem("sky_local_user");
       localStorage.removeItem("sky_guest_session");
+      document.cookie = "sky_guest_session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
       router.push("/login");
     }
   };

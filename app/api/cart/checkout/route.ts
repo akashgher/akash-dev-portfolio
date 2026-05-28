@@ -16,11 +16,22 @@ export async function POST(req: Request) {
       // Look up product to verify price and metadata
       const product = await getProductBySlug(item.slug);
       if (product) {
+        let finalPrice = product.priceCents;
+        let finalTitle = product.title;
+
+        if (item.tierName && product.licenseTiers) {
+          const tier = product.licenseTiers.find((t) => t.name === item.tierName);
+          if (tier) {
+            finalPrice = tier.priceCents;
+            finalTitle = `${product.title} - ${tier.name} License`;
+          }
+        }
+
         const order = await appendOrder({
           email: resolvedEmail,
           productSlug: product.slug,
-          productTitle: product.title,
-          totalCents: product.priceCents,
+          productTitle: finalTitle,
+          totalCents: finalPrice,
           currency: product.currency,
           status: "DEMO",
         });

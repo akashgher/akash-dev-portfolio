@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { LucideIcon } from "@/components/media";
 import { cn } from "@/lib/utils";
-import { techIcons, techOverrides } from "@/lib/tech-data";
+import { techIcons, techOverrides, getSimpleIconUrl } from "@/lib/tech-data";
 
 interface TechMarqueeProps {
   stack: [string, string][];
@@ -89,7 +89,7 @@ function TechIcon({ name, className }: { name: string; className?: string }) {
   if (slug) {
     return (
       <img 
-        src={`https://cdn.simpleicons.org/${slug}`} 
+        src={getSimpleIconUrl(slug)} 
         alt={name} 
         className={cn("h-6 w-6 object-contain", className)} 
       />

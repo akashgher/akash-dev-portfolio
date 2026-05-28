@@ -280,6 +280,7 @@ export type LicenseTier = {
   name: string;
   priceCents: number;
   terms?: string;
+  stripePriceId?: string;
 };
 
 export type Product = {
@@ -401,9 +402,13 @@ async function readJsonFile<T>(relativePath: string, fallback: T): Promise<T> {
 }
 
 async function writeJsonFile<T>(relativePath: string, data: T) {
-  const filePath = path.join(contentRoot, relativePath);
-  await ensureDir(path.dirname(filePath));
-  await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  try {
+    const filePath = path.join(contentRoot, relativePath);
+    await ensureDir(path.dirname(filePath));
+    await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  } catch (error) {
+    console.error(`[FS Write Error] Failed to write to JSON file "${relativePath}":`, error);
+  }
 }
 
 export const getMdxBySlug = async (collection: MdxCollection, slug: string): Promise<MdxEntry | null> => {
@@ -467,7 +472,11 @@ export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmat
   };
 
   const file = matter.stringify(body.trim() ? body : `# ${frontmatter.title}\n`, frontmatter);
-  await fs.writeFile(filePath, file, "utf8");
+  try {
+    await fs.writeFile(filePath, file, "utf8");
+  } catch (error) {
+    console.error(`[FS Write Error] Failed to write to MDX file "${filePath}":`, error);
+  }
   return slug;
 }
 
