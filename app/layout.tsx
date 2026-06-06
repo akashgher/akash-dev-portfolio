@@ -1,6 +1,6 @@
 import "./globals.css";
 import "./mobile-portrait.css";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Outfit, Caveat } from "next/font/google";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ThemeInitScript } from "@/components/theme-init-script";
@@ -16,6 +16,12 @@ const outfit = Outfit({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-outfit",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-caveat",
 });
 
 export const metadata: Metadata = {
@@ -68,7 +74,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${outfit.variable}`}
+      className={`${inter.variable} ${outfit.variable} ${caveat.variable}`}
       data-mode={serverMode}
       style={{ colorScheme: serverMode }}
     >

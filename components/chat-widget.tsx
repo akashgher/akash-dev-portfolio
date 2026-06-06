@@ -67,21 +67,22 @@ export function ChatWidget() {
   }, [pathname]);
 
   const themeStyles = useMemo(() => {
-    const palette: Record<string, { accent: string; contrast: string }> = {
-      fiesta: { accent: "#ffbe3d", contrast: "#25110d" },
-      cosmos: { accent: "#7fd4ff", contrast: "#07111a" },
-      earth: { accent: "#79d6a1", contrast: "#082018" },
-      aurora: { accent: "#79d6a1", contrast: "#082018" },
-      doodle: { accent: "#94a3b8", contrast: "#ffffff" },
-      neon: { accent: "#3bf4fb", contrast: "#04181a" },
-      studio: { accent: "#ff9a5a", contrast: "#2b120b" },
-      market: { accent: "#ffcf70", contrast: "#2b1907" },
-      paper: { accent: "#ffd08a", contrast: "#2c1906" },
+    const palette: Record<string, { accent: string; contrast: string; bg: string }> = {
+      fiesta: { accent: "#ffbe3d", contrast: "#25110d", bg: "#140f1d" },
+      cosmos: { accent: "#7fd4ff", contrast: "#07111a", bg: "#050813" },
+      earth: { accent: "#79d6a1", contrast: "#082018", bg: "#08141a" },
+      aurora: { accent: "#79d6a1", contrast: "#082018", bg: "#0a0e17" },
+      doodle: { accent: "#94a3b8", contrast: "#ffffff", bg: "#0a0b12" },
+      neon: { accent: "#3bf4fb", contrast: "#04181a", bg: "#07090d" },
+      studio: { accent: "#ff9a5a", contrast: "#2b120b", bg: "#130b11" },
+      market: { accent: "#ffcf70", contrast: "#2b1907", bg: "#130c07" },
+      paper: { accent: "#ffd08a", contrast: "#2c1906", bg: "#110d0a" },
     };
     const colors = palette[activeTheme] || palette.fiesta;
     return {
       "--shell-accent": colors.accent,
       "--shell-accent-contrast": colors.contrast,
+      "--shell-bg": colors.bg,
     } as React.CSSProperties;
   }, [activeTheme]);
 
@@ -480,19 +481,39 @@ export function ChatWidget() {
       
       let currentText = "";
       let i = 0;
+      
+      const responseLength = response.length;
+      // Lock interval at 16ms (60 FPS refresh rate) to ensure smooth browser paints
+      const intervalSpeed = 16;
+      let charsPerTick = 1;
+
+      if (responseLength > 400) {
+        charsPerTick = 4;
+      } else if (responseLength > 200) {
+        charsPerTick = 2;
+      }
+
       const interval = setInterval(async () => {
         if (i < response.length) {
-          currentText += response[i];
-          setMessages(prev => prev.map(m => m.id === msgId ? { ...m, content: currentText } : m));
-          i++;
+          currentText += response.substring(i, i + charsPerTick);
+          setMessages((prev) => {
+            const index = prev.findIndex((m) => m.id === msgId);
+            if (index !== -1) {
+              const updated = [...prev];
+              updated[index] = { ...updated[index], content: currentText };
+              return updated;
+            }
+            return prev;
+          });
+          i += charsPerTick;
         } else {
           clearInterval(interval);
           // Save final bot message
-          await skyDB.saveMessage({ ...botMsg, content: currentText, links });
+          await skyDB.saveMessage({ ...botMsg, content: response, links });
           // TRIGGER ACTION ONLY AFTER TYPING IS FINISHED
           setTimeout(action, 400); 
         }
-      }, 25);
+      }, intervalSpeed);
     }, 1000);
   };
 
@@ -555,6 +576,23 @@ ${rawNote}
 
     if (isGreeting && tours.greeting) {
       handleCommandResponse(tours.greeting.answer, () => {}, content, tours.greeting.links);
+      return;
+    }
+
+    // Lish Keyword Match
+    const isLishKeyword = ["lish", "general purpose language", "lish compiler", "compiler", "lish programming language"].some(
+      (k) => lowerContent.includes(k)
+    );
+
+    if (isLishKeyword) {
+      const lishTopic = (chatData.topics as any).lish || {
+        answer: "Lish is a modern, plain-English general-purpose programming language designed to bridge the gap between human readability and bare-metal performance. It features dynamic, natural-English grammar that translates directly into zero-overhead x64 assembly instructions, memory cache locality optimizations (like Vector and AVX-512 integration), and native ECS thread-scheduling support without a garbage collector or virtual machine.",
+        links: [
+          { label: "Explore Lish Project", url: "/projects/lish", icon: "BookOpen" },
+          { label: "Lish GitHub Repository", url: "https://github.com/sky-dev/lish", icon: "ExternalLink" }
+        ]
+      };
+      handleCommandResponse(lishTopic.answer, () => {}, content, lishTopic.links);
       return;
     }
 
@@ -1376,7 +1414,13 @@ ${rawNote}
             </div>
           )}
           {messages.map((m) => (
-            <div key={m.id} className={cn("flex flex-col", m.role === 'user' ? "items-end" : "items-start")}>
+            <motion.div 
+              key={m.id} 
+              initial={{ opacity: 0, y: 12, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.9 }}
+              className={cn("flex flex-col", m.role === 'user' ? "items-end" : "items-start")}
+            >
               <div className={cn(
                 "inline-block rounded-2xl px-4 py-2.5 text-sm max-w-[85%] transition-all duration-300",
                 m.role === 'user' 
@@ -1421,16 +1465,21 @@ ${rawNote}
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
           {isLoading && (
-            <div className="flex items-start">
+            <motion.div 
+              initial={{ opacity: 0, y: 8, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="flex items-start"
+            >
               <div className="flex space-x-1.5 bg-white/10 rounded-2xl px-4 py-3 rounded-tl-sm animate-pulse border border-white/5">
                 <div className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
                 <div className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
                 <div className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" />
               </div>
-            </div>
+            </motion.div>
           )}
           <div ref={messagesEndRef} />
             </motion.div>

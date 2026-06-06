@@ -345,8 +345,24 @@ export type LabExperiment = {
   image?: string;
   status?: string;
   focus?: string;
+  category?: string;
   tags?: string[];
   metrics?: Metric[];
+};
+
+export type Course = {
+  slug: string;
+  title: string;
+  description: string;
+  instructor: string;
+  duration: string;
+  level: "Beginner" | "Intermediate" | "Advanced";
+  modules: number;
+  category: string;
+  image: string;
+  url: string;
+  isFree: boolean;
+  tags: string[];
 };
 
 export type Order = {
@@ -576,6 +592,15 @@ export async function appendOrder(input: Omit<Order, "id" | "createdAt">) {
 
 export const getLabs = async () => {
   return readJsonFile<LabExperiment[]>("labs.json", []);
+};
+
+export const getCourses = async (): Promise<Course[]> => {
+  return readJsonFile<Course[]>("courses.json", []);
+};
+
+export const getFreeCourses = async (): Promise<Course[]> => {
+  const courses = await getCourses();
+  return courses.filter((c) => c.isFree);
 };
 
 export const getProjectCards = async () => {

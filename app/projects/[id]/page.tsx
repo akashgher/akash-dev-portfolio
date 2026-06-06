@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/site-shell";
 import { Card } from "@/components/ui";
 import { getProjectCards } from "@/lib/content";
 import { ProjectHero } from "@/components/project-hero";
+import { LishProjectDetail } from "@/components/lish-project-detail";
 
 export async function generateStaticParams() {
   const projects = await getProjectCards();
@@ -16,6 +17,14 @@ export default async function ProjectSinglePage({ params }: { params: Promise<{ 
   const projects = await getProjectCards();
   const project = projects.find((p) => p.id === id);
   if (!project) notFound();
+
+  if (id === "lish") {
+    return (
+      <SiteShell routeKey="projects">
+        <LishProjectDetail project={project} />
+      </SiteShell>
+    );
+  }
 
   return (
     <SiteShell routeKey="projects">

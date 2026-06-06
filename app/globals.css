@@ -318,6 +318,36 @@ tr:hover td {
   scrollbar-width: none;
 }
 
+/* Labs featured card glow effect */
+.labs-glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.labs-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(127, 212, 255, 0.35),
+    rgba(188, 168, 255, 0.25),
+    rgba(121, 229, 195, 0.20),
+    rgba(127, 212, 255, 0.35)
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.labs-glow-card:hover::before {
+  opacity: 1;
+}
+
 .width-standard {
   --site-max-width: 72rem;
 }
@@ -2324,4 +2354,9 @@ html[data-mode="light"] .theme-icon-moon {
 html[data-mode="light"] .account-tab-inactive:hover {
   background-color: rgba(0, 0, 0, 0.06) !important;
   color: #0f172a !important;
+}
+
+/* Handwriting Font Utility */
+.font-handwriting {
+  font-family: var(--font-caveat), cursive !important;
 }

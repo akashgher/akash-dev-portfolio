@@ -196,5 +196,25 @@
     ],
     "liveDemoUrl": "https://react-admin-demo.vercel.app",
     "sourceCodeUrl": "https://github.com/sky-dev/react-admin"
+  },
+  {
+    "id": "lish",
+    "title": "Lish Programming Language",
+    "feature": "Plain English. Raw Metal. A modern, general-purpose programming language that reads like instructions and compiles to zero-overhead x64 machine code.",
+    "description": "Lish bridges the gap between the speed of thought and the speed of silicon. By mapping structured, human-readable instructions directly to bare-metal code with no VM and no garbage collector, it provides natural fluency without sacrificing performance. It functions as a modern general-purpose language with full compiler support for data-oriented systems and SIMD-optimized parallel processing.",
+    "role": "Creator & Language Designer",
+    "tags": ["General Purpose", "Compiler", "Natural Language Syntax", "Open Source"],
+    "techStack": ["x64 Assembly", "Rust", "LLVM", "CLI Toolchain"],
+    "featuresList": [
+      "Plain English Syntax: Loop, define entities, and process files using natural, readable grammar.",
+      "Zero-Overhead Compilation: Guaranteed translation to zero-allocation hardware instructions.",
+      "Data-Oriented & ECS: First-class native syntax for Position/Velocity components and Systems.",
+      "High-Performance Parallelism: Compiler-driven SIMD optimization and work-stealing multi-threading."
+    ],
+    "coverImage": "/lish_logo_banner.png",
+    "gallery": ["/lish_site_snapshot.png"],
+    "liveDemoUrl": "https://lish-lang.org",
+    "sourceCodeUrl": "https://github.com/sky-dev/lish",
+    "caseStudyUrl": "/casestudies/lish-systems-language"
   }
 ]

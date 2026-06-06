@@ -6,6 +6,7 @@
     "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80",
     "status": "interactive system",
     "focus": "Gravity well simulation",
+    "category": "featured",
     "tags": ["Spacetime", "UI Systems", "PixiJS", "Interactive"],
     "metrics": [
       { "label": "orbital probes", "value": "6" },
@@ -20,6 +21,7 @@
     "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80",
     "status": "theory prototype",
     "focus": "General relativity",
+    "category": "ai",
     "tags": ["Spacetime", "Signals", "Simulation", "HUD"],
     "metrics": [
       { "label": "simulated bodies", "value": "128" },
@@ -34,6 +36,7 @@
     "image": "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1600&q=80",
     "status": "sandbox",
     "focus": "Orbital resonance",
+    "category": "webapp",
     "tags": ["Particles", "Attractors", "Creative Coding"],
     "metrics": [
       { "label": "attractors", "value": "9" },
@@ -48,6 +51,7 @@
     "image": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=1600&q=80",
     "status": "visual study",
     "focus": "Gravitational lensing",
+    "category": "ai",
     "tags": ["Light Bending", "Data Viz", "Sci-Fi UI"],
     "metrics": [
       { "label": "lens presets", "value": "12" },
@@ -62,6 +66,7 @@
     "image": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80",
     "status": "motion study",
     "focus": "Tidal force",
+    "category": "webapp",
     "tags": ["Distortion", "Shaders", "Motion"],
     "metrics": [
       { "label": "warp zones", "value": "7" },
@@ -76,6 +81,7 @@
     "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80",
     "status": "experience concept",
     "focus": "Orbital mechanics",
+    "category": "webapp",
     "tags": ["Music", "Motion", "Creative Coding"],
     "metrics": [
       { "label": "tracks", "value": "8" },
@@ -90,6 +96,7 @@
     "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80",
     "status": "dashboard prototype",
     "focus": "Signal delay",
+    "category": "ai",
     "tags": ["Telemetry", "Dashboard", "Sci-Fi UX"],
     "metrics": [
       { "label": "channels", "value": "24" },

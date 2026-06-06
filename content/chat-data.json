@@ -122,6 +122,19 @@
       "followUps": [
         "Local guest profile?"
       ]
+    },
+    "lish": {
+      "keywords": ["lish", "general purpose language", "lish compiler", "compiler", "lish programming language"],
+      "answer": "Lish is a modern, plain-English general-purpose programming language designed to bridge the gap between human readability and bare-metal performance. It features dynamic, natural-English grammar that translates directly into zero-overhead x64 assembly instructions, memory cache locality optimizations (like Vector and AVX-512 integration), and native ECS thread-scheduling support without a garbage collector or virtual machine.",
+      "links": [
+        { "label": "Explore Lish Project", "url": "/projects/lish", "icon": "BookOpen" },
+        { "label": "Lish GitHub Repository", "url": "https://github.com/sky-dev/lish", "icon": "ExternalLink" }
+      ],
+      "followUps": [
+        "What is the tech stack of Lish?",
+        "Is there a demo for Lish?",
+        "Tell me about this portfolio"
+      ]
     }
   },
   "subTopics": {
