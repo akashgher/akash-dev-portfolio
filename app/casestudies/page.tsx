@@ -8,6 +8,11 @@ import { getAllMdx, getSiteConfig } from "@/lib/content";
 export default async function CaseStudiesIndexPage() {
   const [projects, siteConfig] = await Promise.all([getAllMdx("casestudies"), getSiteConfig()]);
 
+  const glassMask = {
+    maskImage: 'linear-gradient(to bottom, transparent 0%, black 18%)',
+    WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 18%)'
+  };
+
   // Slot cards into asymmetric layout positions
   const hero   = projects[0];          // row 1 — full-width cinematic
   const wide   = projects[1];          // row 2 left — 2/3 wide
@@ -22,27 +27,44 @@ export default async function CaseStudiesIndexPage() {
     return (
       <div className="relative group h-full">
         <Link href={`/casestudies/${project.slug}`} className="absolute inset-0 z-10" aria-label={project.frontmatter.title} />
-        <Card className="flex h-full flex-col overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[#ff7edb]/40 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[#ff7edb]/10">
-          <DemoImage
-            src={project.frontmatter.coverImage}
-            alt={project.frontmatter.title}
-            label={project.frontmatter.discipline || "Case study"}
-            className="aspect-[16/9] border-b border-white/10 shrink-0"
+        <Card className="relative h-full min-h-[440px] overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[color:var(--shell-accent-bg)] bg-black">
+          {/* Full-bleed cover image */}
+          <div className="absolute inset-0 z-0">
+            <DemoImage
+              src={project.frontmatter.coverImage}
+              alt={project.frontmatter.title}
+              className="h-full w-full !rounded-none"
+            />
+          </div>
+
+          {/* Frosted glass overlay — bottom 48% text area */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-[48%] backdrop-blur-2xl bg-black/30 z-[2]"
+            style={glassMask}
           />
-          <div className="flex flex-1 flex-col p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/80">
+          {/* Extra bottom gradient for text readability */}
+          <div className="absolute bottom-0 left-0 right-0 h-[38%] bg-gradient-to-t from-black/55 to-transparent z-[3]" />
+
+          {/* Top Discipline label */}
+          <div className="absolute top-4 left-4 z-20">
+            <Badge className="bg-[color:var(--shell-accent)]/80 text-white border-none text-[9px] font-bold px-2.5 py-1 backdrop-blur-md uppercase tracking-widest">{project.frontmatter.discipline || "CASE STUDY"}</Badge>
+          </div>
+
+          {/* Content pinned to bottom */}
+          <div className="relative h-full flex flex-col justify-end p-6 z-10 min-h-[440px]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/80 drop-shadow-sm">
               {project.frontmatter.discipline || "Case study"}
             </p>
-            <h3 className="mt-2 text-lg font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)]">
+            <h3 className="mt-1.5 text-lg font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)] drop-shadow-lg leading-tight line-clamp-2">
               {project.frontmatter.title}
             </h3>
-            <p className="mt-2 text-xs leading-5 text-slate-400 line-clamp-2">
+            <p className="mt-2 text-xs leading-relaxed text-slate-200/80 drop-shadow-md line-clamp-2">
               {project.frontmatter.summary}
             </p>
-            <div className="mt-auto pt-4 flex flex-wrap gap-1.5 relative z-20">
+            <div className="mt-3.5 flex flex-wrap gap-1.5 relative z-20">
               {(project.frontmatter.tags || project.frontmatter.techStack || []).slice(0, 3).map((tag) => (
                 <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                  <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-300 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
+                  <Badge className="text-[9px] bg-white/[0.12] border-white/[0.15] text-white/80 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all backdrop-blur-md font-semibold">
                     {tag}
                   </Badge>
                 </Link>
@@ -122,45 +144,61 @@ export default async function CaseStudiesIndexPage() {
         {/* ── ROW 2 — Asymmetric: 2/3 Wide + 1/3 Tall ── */}
         {(wide || tall) && (
           <div className="mb-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
-            {/* Wide card — landscape image on top */}
+            {/* Wide card — full-bleed image with bottom frosted glass */}
             {wide && (
               <div className="relative group h-full">
                 <Link href={`/casestudies/${wide.slug}`} className="absolute inset-0 z-10" aria-label={wide.frontmatter.title} />
-                <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[color:var(--shell-accent-bg)]">
-                  <DemoImage
-                    src={wide.frontmatter.coverImage}
-                    alt={wide.frontmatter.title}
-                    label={wide.frontmatter.discipline || "Case study"}
-                    className="h-56 sm:h-64 border-b border-white/10 shrink-0"
+                <Card className="relative h-full min-h-[480px] overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[color:var(--shell-accent-bg)] bg-black">
+                  {/* Full-bleed cover image */}
+                  <div className="absolute inset-0 z-0">
+                    <DemoImage
+                      src={wide.frontmatter.coverImage}
+                      alt={wide.frontmatter.title}
+                      className="h-full w-full !rounded-none"
+                    />
+                  </div>
+                  {/* Frosted glass overlay — bottom 48% text area */}
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-[48%] backdrop-blur-2xl bg-black/30 z-[2]"
+                    style={glassMask}
                   />
-                  <div className="p-8 flex flex-col">
+                  {/* Extra bottom gradient for text readability */}
+                  <div className="absolute bottom-0 left-0 right-0 h-[38%] bg-gradient-to-t from-black/55 to-transparent z-[3]" />
+
+                  {/* Top Discipline label */}
+                  <div className="absolute top-4 left-4 z-20">
+                    <Badge className="bg-[color:var(--shell-accent)]/80 text-white border-none text-[9px] font-bold px-2.5 py-1 backdrop-blur-md uppercase tracking-widest">{wide.frontmatter.discipline || "CASE STUDY"}</Badge>
+                  </div>
+
+                  {/* Content pinned to bottom */}
+                  <div className="relative h-full flex flex-col justify-end p-8 z-10 min-h-[480px]">
                     <div className="flex items-start justify-between gap-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/90">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/90 drop-shadow-sm">
                         {wide.frontmatter.discipline || "Case study"}
                       </p>
-                      <ArrowUpRight className="shrink-0 text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)]" size={20} />
+                      <ArrowUpRight className="shrink-0 text-slate-400 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)]" size={20} />
                     </div>
-                    <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)]">
+                    <h2 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)] drop-shadow-lg leading-tight line-clamp-2">
                       {wide.frontmatter.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-6 text-slate-300">
+                    <p className="mt-3 text-sm leading-6 text-slate-200/80 drop-shadow-md line-clamp-2">
                       {wide.frontmatter.summary}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2 relative z-20">
                       {(wide.frontmatter.tags || wide.frontmatter.techStack || []).slice(0, 4).map((tag) => (
                         <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                          <Badge className="bg-white/5 border-white/10 text-slate-200 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
+                          <Badge className="bg-white/[0.12] border-white/[0.15] text-white/80 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all backdrop-blur-md font-semibold">
                             {tag}
                           </Badge>
                         </Link>
                       ))}
                     </div>
                     {wide.frontmatter.metrics?.length ? (
-                      <div className="mt-6 grid grid-cols-2 gap-3">
+                      <div className="mt-5 grid grid-cols-2 gap-3 relative z-20">
                         {wide.frontmatter.metrics.slice(0, 2).map((metric) => (
-                          <div key={metric.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                          <div key={metric.label} className="rounded-2xl border border-white/[0.15] bg-black/40 backdrop-blur-md p-4">
                             <p className="text-xl font-black text-white">{metric.value}</p>
-                            <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">{metric.label}</p>
+                            <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-300">{metric.label}</p>
                           </div>
                         ))}
                       </div>
@@ -170,40 +208,54 @@ export default async function CaseStudiesIndexPage() {
               </div>
             )}
 
-            {/* Tall card — image fills top half, text below */}
+            {/* Tall card — full bleed cover image with bottom frosted glass */}
             {tall && (
               <div className="relative group h-full">
                 <Link href={`/casestudies/${tall.slug}`} className="absolute inset-0 z-10" aria-label={tall.frontmatter.title} />
-                <Card className="h-full overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-[color:var(--shell-accent-bg)]">
-                  <DemoImage
-                    src={tall.frontmatter.coverImage}
-                    alt={tall.frontmatter.title}
-                    label={tall.frontmatter.discipline || "Case study"}
-                    className="h-64 lg:h-1/2 border-b border-white/10"
+                <Card className="relative h-full min-h-[480px] overflow-hidden p-0 transition-all duration-500 group-hover:ring-2 group-hover:ring-[color:var(--shell-accent-soft)] group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[color:var(--shell-accent-bg)] bg-black">
+                  {/* Full-bleed cover image */}
+                  <div className="absolute inset-0 z-0">
+                    <DemoImage
+                      src={tall.frontmatter.coverImage}
+                      alt={tall.frontmatter.title}
+                      className="h-full w-full !rounded-none"
+                    />
+                  </div>
+                  {/* Frosted glass overlay — bottom 48% text area */}
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-[48%] backdrop-blur-2xl bg-black/30 z-[2]"
+                    style={glassMask}
                   />
-                  <div className="p-7 flex flex-col justify-between flex-1">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/80">
-                        {tall.frontmatter.discipline || "Case study"}
-                      </p>
-                      <h2 className="mt-2 text-xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)]">
-                        {tall.frontmatter.title}
-                      </h2>
-                      <p className="mt-3 text-xs leading-5 text-slate-400">
-                        {tall.frontmatter.summary}
-                      </p>
-                    </div>
-                    <div className="mt-5 flex items-end justify-between relative z-20">
+                  {/* Extra bottom gradient for text readability */}
+                  <div className="absolute bottom-0 left-0 right-0 h-[38%] bg-gradient-to-t from-black/55 to-transparent z-[3]" />
+
+                  {/* Top Discipline label */}
+                  <div className="absolute top-4 left-4 z-20">
+                    <Badge className="bg-[color:var(--shell-accent)]/80 text-white border-none text-[9px] font-bold px-2.5 py-1 backdrop-blur-md uppercase tracking-widest">{tall.frontmatter.discipline || "CASE STUDY"}</Badge>
+                  </div>
+
+                  {/* Content pinned to bottom */}
+                  <div className="relative h-full flex flex-col justify-end p-7 z-10 min-h-[480px]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--shell-accent)]/80 drop-shadow-sm">
+                      {tall.frontmatter.discipline || "Case study"}
+                    </p>
+                    <h2 className="mt-1.5 text-xl font-black tracking-tight text-white transition-colors group-hover:text-[color:var(--shell-accent)] drop-shadow-lg leading-tight line-clamp-2">
+                      {tall.frontmatter.title}
+                    </h2>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-200/80 drop-shadow-md line-clamp-2">
+                      {tall.frontmatter.summary}
+                    </p>
+                    <div className="mt-4 flex items-end justify-between relative z-20">
                       <div className="flex flex-wrap gap-1.5">
                         {(tall.frontmatter.tags || tall.frontmatter.techStack || []).slice(0, 2).map((tag) => (
                           <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-                            <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-300 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all">
+                            <Badge className="text-[9px] bg-white/[0.12] border-white/[0.15] text-white/80 hover:bg-[color:var(--shell-accent)] hover:text-white transition-all backdrop-blur-md font-semibold">
                               {tag}
                             </Badge>
                           </Link>
                         ))}
                       </div>
-                      <ArrowUpRight className="text-slate-500 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)] shrink-0" size={18} />
+                      <ArrowUpRight className="text-slate-400 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[color:var(--shell-accent)] shrink-0" size={18} />
                     </div>
                   </div>
                 </Card>

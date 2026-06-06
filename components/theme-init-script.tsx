@@ -1,12 +1,17 @@
-import Script from "next/script";
+"use client";
+
+import { useServerInsertedHTML } from "next/navigation";
 import { THEME_MODE_STORAGE_KEY } from "@/lib/theme-preference";
 
 /**
  * Runs before React hydration so light mode does not flash dark on refresh.
- * Syncs localStorage (user choice) onto <html data-mode>.
+ * Safely injects the theme initialization script into the server-rendered HTML <head>
+ * using Next.js's useServerInsertedHTML, returning null on the client to prevent
+ * React 19 script-rendering console warnings.
  */
 export function ThemeInitScript() {
-  const script = `
+  useServerInsertedHTML(() => {
+    const script = `
 (function () {
   try {
     var root = document.documentElement;
@@ -31,7 +36,15 @@ export function ThemeInitScript() {
     root.style.colorScheme = "dark";
   } catch (e) {}
 })();
-`.trim();
+    `.trim();
 
-  return <Script id="sky-theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: script }} />;
+    return (
+      <script
+        id="sky-theme-init"
+        dangerouslySetInnerHTML={{ __html: script }}
+      />
+    );
+  });
+
+  return null;
 }

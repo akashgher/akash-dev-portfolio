@@ -673,6 +673,9 @@ html[data-mode="light"] .site-bg {
   --muted: #475569;
   --shell-header: rgba(255, 255, 255, 0.72);
   --shell-bg: #fff7ed;
+  --color-orbit: #c2410c !important;
+  --color-electric: #0369a1 !important;
+  --color-laser: #e11d48 !important;
   background:
     radial-gradient(circle at 12% 10%, rgba(255, 190, 61, 0.26), transparent 24rem),
     radial-gradient(circle at 88% 8%, rgba(53, 215, 255, 0.18), transparent 26rem),
@@ -2359,4 +2362,90 @@ html[data-mode="light"] .account-tab-inactive:hover {
 /* Handwriting Font Utility */
 .font-handwriting {
   font-family: var(--font-caveat), cursive !important;
+}
+
+/* ==========================================================================
+   Light Mode Overrides for Frosted Glass Cards
+   ========================================================================== */
+
+/* 1. Frosted Glass Blur Overlay Container */
+.mode-light [class*="backdrop-blur"].bg-black\/30,
+html[data-mode="light"] [class*="backdrop-blur"].bg-black\/30 {
+  background-color: rgba(255, 255, 255, 0.22) !important; /* Low opacity lets image colors bleed through */
+  backdrop-filter: blur(32px) saturate(180%) !important;  /* High blur + saturation for premium color bleed */
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* 2. Readability Gradient Overlay */
+.mode-light [class*="bg-gradient-to-t"][class*="from-black\/"],
+html[data-mode="light"] [class*="bg-gradient-to-t"][class*="from-black\/"] {
+  background-image: linear-gradient(to top, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.1) 60%, transparent 100%) !important;
+}
+
+/* 3. Base Card background fallback when images are loading */
+.mode-light .relative.bg-black,
+html[data-mode="light"] .relative.bg-black {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* 4. Text color within the z-10 content block of the frosted glass card */
+.mode-light .relative.bg-black .z-10,
+.mode-light .project-card .z-10,
+.mode-light .relative.bg-black .z-10 h2,
+.mode-light .relative.bg-black .z-10 h3,
+.mode-light .relative.bg-black .z-10 p,
+.mode-light .relative.bg-black .z-10 span,
+.mode-light .project-card .z-10 h2,
+.mode-light .project-card .z-10 p,
+.mode-light .project-card .z-10 span,
+html[data-mode="light"] .relative.bg-black .z-10,
+html[data-mode="light"] .project-card .z-10,
+html[data-mode="light"] .relative.bg-black .z-10 h2,
+html[data-mode="light"] .relative.bg-black .z-10 h3,
+html[data-mode="light"] .relative.bg-black .z-10 p,
+html[data-mode="light"] .relative.bg-black .z-10 span,
+html[data-mode="light"] .project-card .z-10 h2,
+html[data-mode="light"] .project-card .z-10 p,
+html[data-mode="light"] .project-card .z-10 span {
+  color: #000000 !important;
+}
+
+/* Specific label colors inside card overlay */
+.mode-light .relative.bg-black .z-10 p[class*="tracking-"],
+html[data-mode="light"] .relative.bg-black .z-10 p[class*="tracking-"] {
+  color: var(--shell-accent, #c2410c) !important;
+}
+
+/* 5. Custom badges inside the frosted glass cards */
+.mode-light .relative.bg-black .z-10 [class*="bg-white/"],
+.mode-light .project-card .z-10 [class*="bg-white/"],
+html[data-mode="light"] .relative.bg-black .z-10 [class*="bg-white/"],
+html[data-mode="light"] .project-card .z-10 [class*="bg-white/"] {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #334155 !important;
+}
+
+/* 6. Custom button fixes for buttons in light mode cards */
+.mode-light .relative.bg-black .z-10 a[class*="border-white/"],
+.mode-light .project-card .z-10 a[class*="border-white/"],
+.mode-light .relative.bg-black .z-10 a[class*="bg-white/"],
+.mode-light .project-card .z-10 a[class*="bg-white/"],
+html[data-mode="light"] .relative.bg-black .z-10 a[class*="border-white/"],
+html[data-mode="light"] .project-card .z-10 a[class*="border-white/"],
+html[data-mode="light"] .relative.bg-black .z-10 a[class*="bg-white/"],
+html[data-mode="light"] .project-card .z-10 a[class*="bg-white/"] {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+  background-color: rgba(15, 23, 42, 0.05) !important;
+  color: #1e293b !important;
+}
+
+.mode-light .relative.bg-black .z-10 a[class*="border-white/"]:hover,
+.mode-light .project-card .z-10 a[class*="border-white/"]:hover,
+html[data-mode="light"] .relative.bg-black .z-10 a[class*="border-white/"]:hover,
+html[data-mode="light"] .project-card .z-10 a[class*="border-white/"]:hover {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.25) !important;
 }

@@ -339,6 +339,17 @@ export function LishProjectDetail({ project }: LishProjectDetailProps) {
             Manifesto
           </a>
           <a 
+            href="#why-lish" 
+            className={cn(
+              "transition duration-200", 
+              isDarkMode ? "hover:text-white" : "hover:text-[#1B202E]",
+              activeTabNav === "why" && cn("text-current underline underline-offset-4 decoration-2", isDarkMode ? "decoration-[#00E5FF]" : "decoration-[#5B4F10]")
+            )} 
+            onClick={() => setActiveTabNav("why")}
+          >
+            Why Lish
+          </a>
+          <a 
             href="#design" 
             className={cn(
               "transition duration-200", 
@@ -504,6 +515,97 @@ export function LishProjectDetail({ project }: LishProjectDetailProps) {
               </div>
             </div>
 
+          </div>
+        </section>
+
+        {/* WHY LISH COMPARISON SECTION */}
+        <section id="why-lish" className={cn("py-16 border-t transition-colors", isDarkMode ? "border-[#272E3F]" : "border-[#EAE9E4]")}>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <Eyebrow className={cn("mb-2 font-mono", isDarkMode ? "text-[#00E5FF]" : "text-[#5B4F10]")}>// Why Lish?</Eyebrow>
+            <h2 className={cn("font-handwriting text-4xl md:text-5xl font-semibold transition-colors duration-300", isDarkMode ? "text-white" : "text-[#1B202E]")}>
+              A New Era of General-Purpose Design
+            </h2>
+            <p className={cn("text-base mt-4 font-light transition-colors leading-relaxed", isDarkMode ? "text-slate-300" : "text-slate-600")}>
+              Lish was built because modern developers shouldn't have to choose between cognitive comfort and execution speed. Here is how Lish stacks up against standard general-purpose languages.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {/* Syntax Card */}
+            <div className={cn("rounded-2xl border p-6 shadow-sm hover:shadow-md transition relative overflow-hidden flex flex-col justify-between", isDarkMode ? "border-[#272E3F] bg-[#161D2B]" : "border-[#EAE9E4] bg-white")}>
+              <div>
+                <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mb-4", isDarkMode ? "bg-[#00E5FF]/10 text-[#00E5FF]" : "bg-[#5B4F10]/10 text-[#5B4F10]")}>
+                  <Sparkles size={20} />
+                </div>
+                <h4 className={cn("text-lg font-bold font-handwriting mb-2", isDarkMode ? "text-white" : "text-[#1B202E]")}>Intuitive Syntax</h4>
+                <p className={cn("text-xs font-light leading-relaxed mb-4", isDarkMode ? "text-slate-400" : "text-slate-600")}>
+                  No cryptic symbols, semicolons, or nested parentheses. Lish reads like plain English instructions, making the code self-documenting.
+                </p>
+              </div>
+              <div className={cn("p-3 rounded-lg border text-[11px] font-mono", isDarkMode ? "bg-black/20 border-slate-800" : "bg-[#FAF9F6] border-[#F0EFEA]")}>
+                <div className="text-slate-400 mb-1">// Lish:</div>
+                <div className={cn("font-semibold", isDarkMode ? "text-white" : "text-[#5B4F10]")}>repeat 3 times</div>
+                <div className="text-slate-400 mt-2 mb-1">// Python/JS:</div>
+                <div className="text-slate-500">for (let i = 0; i &lt; 3; i++)</div>
+              </div>
+            </div>
+
+            {/* Abstraction Card */}
+            <div className={cn("rounded-2xl border p-6 shadow-sm hover:shadow-md transition relative overflow-hidden flex flex-col justify-between", isDarkMode ? "border-[#272E3F] bg-[#161D2B]" : "border-[#EAE9E4] bg-white")}>
+              <div>
+                <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mb-4", isDarkMode ? "bg-[#00E5FF]/10 text-[#00E5FF]" : "bg-[#5B4F10]/10 text-[#5B4F10]")}>
+                  <Layers size={20} />
+                </div>
+                <h4 className={cn("text-lg font-bold font-handwriting mb-2", isDarkMode ? "text-white" : "text-[#1B202E]")}>Zero-Cost Abstractions</h4>
+                <p className={cn("text-xs font-light leading-relaxed mb-4", isDarkMode ? "text-slate-400" : "text-slate-600")}>
+                  High-level structures like entities and component systems map directly to contiguous memory arrays and flat offsets at build time.
+                </p>
+              </div>
+              <div className={cn("p-3 rounded-lg border text-[11px] font-mono", isDarkMode ? "bg-black/20 border-slate-800" : "bg-[#FAF9F6] border-[#F0EFEA]")}>
+                <div className="text-slate-400 mb-1">// Lish:</div>
+                <div className={cn("font-semibold", isDarkMode ? "text-white" : "text-[#5B4F10]")}>entity Player</div>
+                <div className="text-slate-400 mt-2 mb-1">// OOP Languages:</div>
+                <div className="text-slate-500">class Player &amp; heap pointers</div>
+              </div>
+            </div>
+
+            {/* Simplicity Card */}
+            <div className={cn("rounded-2xl border p-6 shadow-sm hover:shadow-md transition relative overflow-hidden flex flex-col justify-between", isDarkMode ? "border-[#272E3F] bg-[#161D2B]" : "border-[#EAE9E4] bg-white")}>
+              <div>
+                <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mb-4", isDarkMode ? "bg-[#00E5FF]/10 text-[#00E5FF]" : "bg-[#5B4F10]/10 text-[#5B4F10]")}>
+                  <Heart size={20} />
+                </div>
+                <h4 className={cn("text-lg font-bold font-handwriting mb-2", isDarkMode ? "text-white" : "text-[#1B202E]")}>Elegant Simplicity</h4>
+                <p className={cn("text-xs font-light leading-relaxed mb-4", isDarkMode ? "text-slate-400" : "text-slate-600")}>
+                  No heavy runtimes, no complex package config. A clean, single-binary compiler toolchain that gets out of your way and runs anywhere.
+                </p>
+              </div>
+              <div className={cn("p-3 rounded-lg border text-[11px] font-mono", isDarkMode ? "bg-black/20 border-slate-800" : "bg-[#FAF9F6] border-[#F0EFEA]")}>
+                <div className="text-slate-400 mb-1">// Dependencies:</div>
+                <div className={cn("font-semibold", isDarkMode ? "text-white" : "text-[#5B4F10]")}>Zero Runtime / VM</div>
+                <div className="text-slate-400 mt-2 mb-1">// Compiles to:</div>
+                <div className="text-slate-500">Standalone direct machine binary</div>
+              </div>
+            </div>
+
+            {/* Speed Card */}
+            <div className={cn("rounded-2xl border p-6 shadow-sm hover:shadow-md transition relative overflow-hidden flex flex-col justify-between", isDarkMode ? "border-[#272E3F] bg-[#161D2B]" : "border-[#EAE9E4] bg-white")}>
+              <div>
+                <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mb-4", isDarkMode ? "bg-[#00E5FF]/10 text-[#00E5FF]" : "bg-[#5B4F10]/10 text-[#5B4F10]")}>
+                  <Cpu size={20} />
+                </div>
+                <h4 className={cn("text-lg font-bold font-handwriting mb-2", isDarkMode ? "text-white" : "text-[#1B202E]")}>Native Machine Speed</h4>
+                <p className={cn("text-xs font-light leading-relaxed mb-4", isDarkMode ? "text-slate-400" : "text-slate-600")}>
+                  Compiles directly to zero-overhead x64 machine code with advanced CPU register mapping and vector optimizations.
+                </p>
+              </div>
+              <div className={cn("p-3 rounded-lg border text-[11px] font-mono", isDarkMode ? "bg-black/20 border-slate-800" : "bg-[#FAF9F6] border-[#F0EFEA]")}>
+                <div className="text-slate-400 mb-1">// Engine:</div>
+                <div className={cn("font-semibold", isDarkMode ? "text-white" : "text-[#5B4F10]")}>Raw x64 registers</div>
+                <div className="text-slate-400 mt-2 mb-1">// Execution:</div>
+                <div className="text-slate-500">Nanosecond scale operations</div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -778,6 +880,7 @@ export function LishProjectDetail({ project }: LishProjectDetailProps) {
           
           <div className="flex flex-wrap justify-center gap-6 text-xs font-mono uppercase tracking-widest text-slate-400">
             <a href="#manifesto" className="hover:text-white transition">Manifesto</a>
+            <a href="#why-lish" className="hover:text-white transition">Why Lish</a>
             <a href="#specification" className="hover:text-white transition">The Lexicon</a>
             <Link href="/casestudies/lish-systems-language" className="hover:text-white transition">Case Study</Link>
             <a href="#design" className="hover:text-white transition">Security</a>

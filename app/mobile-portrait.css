@@ -346,9 +346,17 @@
 
   /* Better Typography for Portrait */
   h1 {
-    font-size: 2.75rem !important;
+    font-size: 2.5rem !important;
     letter-spacing: -0.04em !important;
     line-height: 1.1 !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  h2 {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
   }
 
   .text-lg {

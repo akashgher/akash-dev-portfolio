@@ -88,22 +88,41 @@ export function ArticleListClient({
 
       {rest.length > 0 && (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {rest.map((post) => (
-            <div key={post.slug} className="relative group">
-              <Link href={`/${route}/${post.slug}`} className="absolute inset-0 z-10" aria-label={post.frontmatter.title} />
-              <Card className="h-full overflow-hidden p-0 border border-white/10 bg-white/[0.02] backdrop-blur-md transition-all hover:border-[color:var(--shell-accent-soft)]">
-                <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} tone={tone} className="aspect-[4/3] border-b border-white/10" />
-                <div className="p-6">
-                  <div className="flex items-center justify-between gap-4">
-                    <Badge className="bg-white/5 text-slate-400">{formatDate(post.frontmatter.publishedAt || "")}</Badge>
-                    {icon ? <div key={`icon-${post.slug}`}>{icon}</div> : <ArrowUpRight className="text-slate-500 group-hover:text-[color:var(--shell-accent)] transition-colors" />}
+          {rest.map((post) => {
+            const glassMask = {
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 18%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 18%)'
+            };
+            return (
+              <div key={post.slug} className="relative group h-full">
+                <Link href={`/${route}/${post.slug}`} className="absolute inset-0 z-10" aria-label={post.frontmatter.title} />
+                <Card className="relative h-full min-h-[440px] overflow-hidden p-0 border border-white/10 bg-black transition-all duration-300 hover:border-[color:var(--shell-accent-soft)] hover:shadow-glow">
+                  {/* Full-bleed cover image */}
+                  <div className="absolute inset-0 z-0">
+                    <DemoImage src={post.frontmatter.coverImage} alt={post.frontmatter.title} tone={tone} className="h-full w-full !rounded-none" />
                   </div>
-                  <h2 className="mt-5 text-2xl font-black tracking-tight text-white group-hover:text-[color:var(--shell-accent)] transition-colors line-clamp-2">{post.frontmatter.title}</h2>
-                  <p className="mt-3 text-pretty leading-7 text-slate-100/80 line-clamp-3">{post.frontmatter.excerpt}</p>
-                </div>
-              </Card>
-            </div>
-          ))}
+                  
+                  {/* Frosted glass overlay — bottom 42% text area */}
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-[42%] backdrop-blur-2xl bg-black/30 z-[2]"
+                    style={glassMask}
+                  />
+                  {/* Extra bottom gradient for text readability */}
+                  <div className="absolute bottom-0 left-0 right-0 h-[35%] bg-gradient-to-t from-black/55 to-transparent z-[3]" />
+
+                  {/* Content pinned to bottom */}
+                  <div className="relative h-full flex flex-col justify-end p-6 z-10 min-h-[440px]">
+                    <div className="flex items-center justify-between gap-4">
+                      <Badge className="bg-white/[0.12] border-white/[0.15] text-[10px] font-semibold text-white/80 backdrop-blur-md">{formatDate(post.frontmatter.publishedAt || "")}</Badge>
+                      {icon ? <div key={`icon-${post.slug}`}>{icon}</div> : <ArrowUpRight className="text-slate-400 group-hover:text-[color:var(--shell-accent)] transition-colors" />}
+                    </div>
+                    <h2 className="mt-3 text-2xl font-black tracking-tight text-white group-hover:text-[color:var(--shell-accent)] transition-colors drop-shadow-lg line-clamp-2">{post.frontmatter.title}</h2>
+                    <p className="mt-2 text-pretty text-sm leading-6 text-slate-200/80 drop-shadow-md line-clamp-3">{post.frontmatter.excerpt}</p>
+                  </div>
+                </Card>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

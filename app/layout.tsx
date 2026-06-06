@@ -3,8 +3,8 @@ import "./mobile-portrait.css";
 import { Inter, Outfit, Caveat } from "next/font/google";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ThemeInitScript } from "@/components/theme-init-script";
 import { getServerThemeMode } from "@/lib/theme-preference";
+import { ThemeInitScript } from "@/components/theme-init-script";
 
 const inter = Inter({
   subsets: ["latin"],
