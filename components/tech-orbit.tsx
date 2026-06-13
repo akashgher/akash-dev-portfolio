@@ -18,6 +18,7 @@ interface TechItem {
   radius: number;
   speed: number;
   initialAngle: number;
+  direction: number;
 }
 
 import Link from "next/link";
@@ -47,7 +48,8 @@ export function TechOrbit({ stack }: TechOrbitProps) {
     { name: "Game Development", label: "Game Dev", color: "#ff6b7a" },
     { name: "Web Development", label: "Web Dev", color: "#35d7ff" },
     { name: "Cross-Platform", label: "Cross-Platform", color: "#f18fff" },
-    { name: "Design & Tools", label: "Design", color: "#ffbe3d" }
+    { name: "Design & Tools", label: "Design", color: "#ffbe3d" },
+    { name: "Extras", label: "Extras", color: "#ffbe3d" }
   ], []);
 
   const activeTechs = useMemo(() => {
@@ -63,17 +65,18 @@ export function TechOrbit({ stack }: TechOrbitProps) {
   }, [activeTechs]);
 
   const items = useMemo(() => {
-    const categoriesMap: Record<string, { color: string; radius: number; speed: number }> = {
-      "Game Development": { color: "#ff6b7a", radius: 100 * scale, speed: 0.25 },
-      "Web Development": { color: "#35d7ff", radius: 180 * scale, speed: 0.18 },
-      "Cross-Platform": { color: "#f18fff", radius: 260 * scale, speed: 0.12 },
-      "Design & Tools": { color: "#ffbe3d", radius: 340 * scale, speed: 0.08 },
+    const categoriesMap: Record<string, { color: string; radius: number; speed: number; direction: number }> = {
+      "Game Development": { color: "#ff6b7a", radius: 100 * scale, speed: 0.25, direction: 1 },
+      "Web Development": { color: "#35d7ff", radius: 180 * scale, speed: 0.18, direction: -1 },
+      "Cross-Platform": { color: "#f18fff", radius: 260 * scale, speed: 0.12, direction: 1 },
+      "Design & Tools": { color: "#ffbe3d", radius: 340 * scale, speed: 0.08, direction: -1 },
+      "Extras": { color: "#ffbe3d", radius: 340 * scale, speed: 0.08, direction: -1 },
     };
 
     const techItems: TechItem[] = [];
 
     stack.forEach(([label, text]) => {
-      const cat = categoriesMap[label] || { color: "#fff", radius: 100, speed: 0.1 };
+      const cat = categoriesMap[label] || { color: "#fff", radius: 100, speed: 0.1, direction: 1 };
       const names = text.split(",").map((s) => s.trim());
 
       names.forEach((name, i) => {
@@ -84,6 +87,7 @@ export function TechOrbit({ stack }: TechOrbitProps) {
           radius: cat.radius,
           speed: cat.speed,
           initialAngle: (i / names.length) * 360,
+          direction: cat.direction,
         });
       });
     });
@@ -402,6 +406,7 @@ function TechIcon({ name, className }: { name: string; className?: string }) {
     "Admin workflows": "ShieldCheck",
     "Launch pages": "Rocket",
     "Content pipelines": "ListTree",
+    "RGS": "Server",
   };
 
   return <LucideIcon name={fallbackMap[name] || "Terminal"} className={cn("h-5 w-5 text-slate-400", className)} />;
@@ -492,7 +497,7 @@ function OrbitingBadge({
       className="absolute left-1/2 top-1/2 pointer-events-none"
       initial={{ rotate: item.initialAngle }}
       animate={{
-        rotate: [item.initialAngle, item.initialAngle + 360],
+        rotate: [item.initialAngle, item.initialAngle + (item.direction * 360)],
       }}
       transition={{
         duration: 40 / item.speed,
@@ -521,7 +526,7 @@ function OrbitingBadge({
         <motion.div
           ref={badgeRef}
           animate={{
-            rotate: [-(item.initialAngle), -(item.initialAngle + 360)],
+            rotate: [-(item.initialAngle), -(item.initialAngle + (item.direction * 360))],
             scale: isDimmed && !isHovered ? 0.8 : 1,
             opacity: isDimmed && !isHovered ? 0.1 : 1,
           }}
@@ -534,11 +539,8 @@ function OrbitingBadge({
             scale: { duration: 0.3 },
             opacity: { duration: 0.3 },
           }}
-          whileHover={{ scale: 1.2, zIndex: 100 }}
-          className={cn(
-            "group relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/40 backdrop-blur-md transition-colors duration-300",
-            isHovered && "border-white/40 bg-white/10 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-          )}
+          whileHover={{ scale: 1.2 }}
+          className={cn("group relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/40 backdrop-blur-md transition-colors duration-300")}
         >
           {/* Link wraps only the icon inside the counter-rotated container */}
           <Link href={`/tags/${slug}`} className="absolute inset-0 flex items-center justify-center rounded-full">
@@ -559,7 +561,7 @@ function OrbitingBadge({
                 animate={{ opacity: 1, y: 0, x: positionStyle.x, scale: 1 }}
                 exit={{ opacity: 0, y: 10, x: positionStyle.x, scale: 0.9 }}
                 transition={{ duration: 0.2 }}
-                className="absolute w-max max-w-[240px] rounded-xl border border-white/15 bg-[#1a1327]/95 p-4 shadow-2xl backdrop-blur-xl z-50 cursor-auto"
+                className="absolute w-max max-w-[240px] rounded-xl border border-white/15 bg-[#1a1327] p-4 shadow-2xl z-[999] cursor-auto"
                 style={{
                   top: positionStyle.top,
                   bottom: positionStyle.bottom,

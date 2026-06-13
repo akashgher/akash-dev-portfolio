@@ -32,13 +32,11 @@ export function CourseCard({ course }: { course: Course }) {
 
   return (
     <motion.div
-      whileHover={{ y: -6, scale: 1.015 }}
+      whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
     >
       <a
-        href={course.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/labs/course/${course.slug}`}
         className="block h-full"
       >
         <Card className="group flex h-full flex-col overflow-hidden p-0 ring-1 ring-white/[0.03] hover:ring-[color:var(--shell-accent-soft)]">
@@ -55,10 +53,14 @@ export function CourseCard({ course }: { course: Course }) {
             >
               {course.level}
             </span>
-            {/* Free badge */}
-            {course.isFree && (
-              <span className="absolute right-3 top-3 rounded-full border border-emerald-500/30 bg-emerald-500/20 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-300 backdrop-blur-md">
-                ✦ Free
+            {/* Pricing badge */}
+            {course.isFree ? (
+              <span className="absolute right-3 top-3 rounded-md bg-emerald-500 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-slate-950 shadow-md">
+                Free
+              </span>
+            ) : (
+              <span className="absolute right-3 top-3 rounded-md bg-amber-500 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-slate-950 shadow-md">
+                Paid - Preview
               </span>
             )}
           </div>

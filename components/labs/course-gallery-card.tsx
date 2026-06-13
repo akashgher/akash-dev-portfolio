@@ -16,10 +16,8 @@ export function CourseGalleryCard({ course }: { course: Course }) {
 
   return (
     <motion.a
-      href={course.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      whileHover={{ y: -4, scale: 1.015 }}
+      href={`/labs/course/${course.slug}`}
+      whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
       className="group block"
     >
@@ -44,10 +42,14 @@ export function CourseGalleryCard({ course }: { course: Course }) {
             {course.level}
           </span>
 
-          {/* Free */}
-          {course.isFree && (
-            <span className="absolute right-2 top-2 rounded-full border border-emerald-500/25 bg-emerald-500/20 px-2 py-[2px] text-[9px] font-black uppercase tracking-[0.1em] text-emerald-300 backdrop-blur-md">
+          {/* Pricing badge */}
+          {course.isFree ? (
+            <span className="absolute right-2 top-2 rounded-md bg-emerald-500 px-2 py-[2.5px] text-[8px] font-black uppercase tracking-[0.1em] text-slate-950 shadow-md">
               Free
+            </span>
+          ) : (
+            <span className="absolute right-2 top-2 rounded-md bg-amber-500 px-2 py-[2.5px] text-[8px] font-black uppercase tracking-[0.1em] text-slate-950 shadow-md">
+              Paid - Preview
             </span>
           )}
         </div>

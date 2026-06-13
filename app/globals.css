@@ -9,7 +9,10 @@
   --color-orbit: #ffbe3d;
   --shadow-glow: 0 24px 120px rgba(53, 215, 255, 0.18);
   --shadow-soft: 0 20px 70px rgba(5, 2, 12, 0.35);
+  --variant-dark: selector([data-mode="dark"]);
 }
+
+
 
 :root {
   color-scheme: dark;
@@ -782,6 +785,28 @@ html[data-mode="light"] .site-bg .mdx blockquote {
 .mode-light .mdx hr,
 html[data-mode="light"] .site-bg .mdx hr {
   background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent) !important;
+}
+
+/* Light Mode global Table resets to fix invisible text */
+html[data-mode="light"] table {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+html[data-mode="light"] th {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+  color: var(--shell-accent, #7c3aed) !important;
+}
+
+html[data-mode="light"] td {
+  color: #374151 !important;
+  border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-mode="light"] tr:hover td {
+  background: rgba(15, 23, 42, 0.02) !important;
+  color: #111827 !important;
 }
 
 .mode-light input,
@@ -2449,3 +2474,199 @@ html[data-mode="light"] .project-card .z-10 a[class*="border-white/"]:hover {
   background-color: rgba(15, 23, 42, 0.08) !important;
   border-color: rgba(15, 23, 42, 0.25) !important;
 }
+
+/* Shimmer Animation for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.015) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.015) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+html[data-mode="light"] .animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.02) 25%,
+    rgba(0, 0, 0, 0.07) 50%,
+    rgba(0, 0, 0, 0.02) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ── Admin Dashboard Light Mode Fixes ── */
+html[data-mode="light"] body:has(.admin-layout) {
+  background: #f8fafc !important;
+}
+
+html[data-mode="light"] .admin-layout {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Force solid white background for panel cards, sections and generic wrapper panels */
+html[data-mode="light"] .admin-layout .panel,
+html[data-mode="light"] .admin-layout .bg-zinc-950,
+html[data-mode="light"] .admin-layout .bg-zinc-900,
+html[data-mode="light"] .admin-layout .bg-black,
+html[data-mode="light"] .admin-layout [class*="bg-zinc-950"],
+html[data-mode="light"] .admin-layout [class*="bg-zinc-900"],
+html[data-mode="light"] .admin-layout [class*="bg-white/0.0"],
+html[data-mode="light"] .admin-layout [class*="bg-white/[0.0"],
+html[data-mode="light"] .admin-layout [class*="bg-white/5"],
+html[data-mode="light"] .admin-layout [class*="bg-white/1"],
+html[data-mode="light"] .admin-layout [class*="bg-black/"],
+html[data-mode="light"] .admin-layout aside,
+html[data-mode="light"] .admin-layout header {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+  backdrop-filter: none !important;
+}
+
+/* Standardize border colors to be clean and simple, stripping away pink, violet, cyan, electric theme colors */
+html[data-mode="light"] .admin-layout .border,
+html[data-mode="light"] .admin-layout [class*="border-zinc-"],
+html[data-mode="light"] .admin-layout [class*="border-white/"],
+html[data-mode="light"] .admin-layout [class*="border-black/"],
+html[data-mode="light"] .admin-layout [class*="border-electric"],
+html[data-mode="light"] .admin-layout [class*="border-cyan"],
+html[data-mode="light"] .admin-layout [class*="border-pink"],
+html[data-mode="light"] .admin-layout [class*="border-violet"],
+html[data-mode="light"] .admin-layout [class*="border-purple"],
+html[data-mode="light"] .admin-layout aside,
+html[data-mode="light"] .admin-layout header {
+  border-color: #e2e8f0 !important;
+}
+
+/* Input elements styling */
+html[data-mode="light"] .admin-layout input:not([type="checkbox"]),
+html[data-mode="light"] .admin-layout textarea,
+html[data-mode="light"] .admin-layout select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-mode="light"] .admin-layout input:not([type="checkbox"]):focus,
+html[data-mode="light"] .admin-layout textarea:focus,
+html[data-mode="light"] .admin-layout select:focus {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 1px #0284c7 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-mode="light"] .admin-layout input::placeholder,
+html[data-mode="light"] .admin-layout textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Solid text colors for high readability */
+html[data-mode="light"] .admin-layout .text-white,
+html[data-mode="light"] .admin-layout .text-slate-100,
+html[data-mode="light"] .admin-layout .text-slate-200,
+html[data-mode="light"] .admin-layout .text-zinc-100 {
+  color: #0f172a !important;
+}
+
+html[data-mode="light"] .admin-layout .text-slate-300,
+html[data-mode="light"] .admin-layout .text-slate-400,
+html[data-mode="light"] .admin-layout .text-zinc-400 {
+  color: #334155 !important;
+}
+
+html[data-mode="light"] .admin-layout .text-slate-500,
+html[data-mode="light"] .admin-layout .text-zinc-500 {
+  color: #64748b !important;
+}
+
+/* Strip theme colors (electric, cyan, pink, violet) from texts, headers and convert to standard blue links or neutral gray */
+html[data-mode="light"] .admin-layout .text-electric,
+html[data-mode="light"] .admin-layout .text-cyan-600,
+html[data-mode="light"] .admin-layout .text-cyan-300,
+html[data-mode="light"] .admin-layout .text-cyan-400,
+html[data-mode="light"] .admin-layout .text-pink-300,
+html[data-mode="light"] .admin-layout .text-pink-400,
+html[data-mode="light"] .admin-layout .text-violet-300,
+html[data-mode="light"] .admin-layout .text-violet-400 {
+  color: #0284c7 !important;
+}
+
+/* Make themed buttons simple slate buttons in light mode */
+html[data-mode="light"] .admin-layout .bg-electric,
+html[data-mode="light"] .admin-layout .bg-cyan-300,
+html[data-mode="light"] .admin-layout .bg-cyan-400,
+html[data-mode="light"] .admin-layout .bg-pink-300,
+html[data-mode="light"] .admin-layout .bg-pink-400,
+html[data-mode="light"] .admin-layout .bg-violet-300,
+html[data-mode="light"] .admin-layout .bg-violet-400 {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html[data-mode="light"] .admin-layout .bg-electric:hover,
+html[data-mode="light"] .admin-layout .bg-cyan-300:hover,
+html[data-mode="light"] .admin-layout .bg-cyan-400:hover,
+html[data-mode="light"] .admin-layout .bg-pink-300:hover,
+html[data-mode="light"] .admin-layout .bg-pink-400:hover,
+html[data-mode="light"] .admin-layout .bg-violet-300:hover,
+html[data-mode="light"] .admin-layout .bg-violet-400:hover {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+/* Neutralize ambient gradients inside layout (e.g. sync controller background pulses) */
+html[data-mode="light"] .admin-layout [class*="bg-gradient-to-"] {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+/* Make logo background/text and hover backgrounds simple and clean */
+html[data-mode="light"] .admin-layout .bg-cyan-50\/50,
+html[data-mode="light"] .admin-layout .bg-cyan-50,
+html[data-mode="light"] .admin-layout .bg-cyan-100 {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-mode="light"] .admin-layout [class*="hover:text-cyan-600"]:hover,
+html[data-mode="light"] .admin-layout [class*="hover:text-electric"]:hover,
+html[data-mode="light"] .admin-layout [class*="hover:text-pink"]:hover,
+html[data-mode="light"] .admin-layout [class*="hover:text-violet"]:hover {
+  color: #0284c7 !important;
+}
+
+/* Tables styling */
+html[data-mode="light"] .admin-layout table {
+  border-color: #e2e8f0 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-mode="light"] .admin-layout th {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html[data-mode="light"] .admin-layout td {
+  border-color: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+html[data-mode="light"] .admin-layout tr:hover td {
+  background-color: #f8fafc !important;
+}
+
+

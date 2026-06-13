@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { getUploadUrl } from "@/lib/s3";
+import { getUploadUrl } from "@/lib/supabase-storage";
 
 export async function POST(req: Request) {
   const session = await auth();

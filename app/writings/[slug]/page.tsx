@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
-import { readingTime, formatDate } from "@/lib/utils";
+import { readingTime, formatDate, parseMarkdownTables } from "@/lib/utils";
 import { ArticleActions } from "@/components/article-actions";
 import { Clock } from "lucide-react";
 import { RecommendedArticles } from "@/components/recommended-articles";
@@ -101,7 +101,7 @@ export default async function WritingPage({ params }: { params: Promise<{ slug: 
 
         <div className="mt-6">
           <Card className="mdx p-6 md:p-10">
-            <MDXRemote source={post.content} components={mdxComponents} />
+            <MDXRemote source={parseMarkdownTables(post.content)} components={mdxComponents} />
           </Card>
         </div>
         <TableOfContents items={tocItems} />

@@ -133,7 +133,7 @@ export function CombinedLoginClient() {
         </div>
         <div className="space-y-1.5 sm:space-y-2">
           <h1 className="login-page-title text-2xl sm:text-4xl lg:text-5xl font-bold sm:font-black text-white tracking-tight leading-tight">
-            Sky {tab === "workspace" ? <span className="text-[color:var(--shell-accent)]">Accounts</span> : <span className="text-red-500">Admin</span>}
+            Akash {tab === "workspace" ? <span className="text-[color:var(--shell-accent)]">Accounts</span> : <span className="text-red-500">Admin</span>}
           </h1>
           <p className="text-sm sm:text-base text-slate-400 font-normal sm:font-medium max-w-sm mx-auto leading-relaxed px-2">
             {tab === "workspace" 

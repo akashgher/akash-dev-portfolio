@@ -59,7 +59,7 @@ export default async function AboutPage() {
 
       {/* ── Career Journey / Timeline ─────────────────── */}
       <section id="timeline" className="site-container px-6 py-20 md:py-32">
-        <CareerTimeline />
+        <CareerTimeline timelineData={config.careerTimeline ?? []} />
       </section>
 
       <section className="site-container px-6 py-20 md:py-32">

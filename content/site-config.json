@@ -1,5 +1,5 @@
 {
-  "siteName": "Sky Dev",
+  "siteName": "Akash Gher",
   "tagline": "Web Developer & HTML5 Game Specialist",
   "footerText": "High-performance web experiences ",
   "adminNote": "MDX + JSON control center",
@@ -173,7 +173,7 @@
     "stack": [
       [
         "Game Development",
-        "PixiJS, Phaser, GSAP, HTML5, WebGL, Matter.js"
+        "PixiJS, Phaser, GSAP, HTML5, WebGL"
       ],
       [
         "Web Development",
@@ -186,6 +186,10 @@
       [
         "Design & Tools",
         "VS Code, GitHub, GitLab, Figma, Docker"
+      ],
+      [
+        "Extras",
+        "ClickHouse, Elastic DB, Kafka"
       ]
     ]
   },
@@ -244,5 +248,102 @@
       "labsCards": true,
       "studioCards": true
     }
-  }
+  },
+  "careerTimeline": [
+    {
+      "year": "2026",
+      "role": "Software Engineer",
+      "company": "GI Tech",
+      "type": "work",
+      "tags": [
+        "RGS (Remote Game Server)",
+        "HTML5 Clients",
+        "Electron Apps",
+        "Real-Time Dev"
+      ],
+      "summary": "Built a complete slot game framework, HTML5 client, Remote Game Server (RGS), custom QA tools, Chrome extensions for testing, and an Electron-based desktop app for an in-house custom slot game editor. Currently engineering a high-speed real-time RGS for operator integration designed to support millions of concurrent users using a cutting-edge backend stack.",
+      "metric": "Million+ CCU RGS"
+    },
+    {
+      "year": "2025",
+      "role": "Game Architect & Software Engineer",
+      "company": "GI Tech iGames",
+      "type": "work",
+      "tags": [
+        "Slot Architecture",
+        "Game Design",
+        "Rapid Shipping"
+      ],
+      "summary": "Designed and engineered a complete slot gaming architecture from the ground up, successfully building and shipping 5 to 6 premium slot games within a few months.",
+      "metric": "5-6 slot games"
+    },
+    {
+      "year": "2024",
+      "role": "Freelance Game Developer",
+      "company": "Contract / Freelance",
+      "type": "work",
+      "tags": [
+        "Slot Gaming",
+        "Frontend Games",
+        "PixiJS",
+        "HTML5"
+      ],
+      "summary": "Provided contract-based development for slot game client engines, interactive visual mechanics, and browser-based games.",
+      "metric": "Independent"
+    },
+    {
+      "year": "2022",
+      "role": "Software Engineer (Casino Gaming)",
+      "company": "Ivy Comptech (Entain India)",
+      "type": "work",
+      "tags": [
+        "PixiJS",
+        "Slot Architecture",
+        "Casino Gaming",
+        "Game Loop"
+      ],
+      "summary": "Specialized in PixiJS-based rendering systems, slot game configuration, math architectures, and premium real-money casino gaming modules.",
+      "metric": "PixiJS & Slots"
+    },
+    {
+      "year": "2021",
+      "role": "MERN Stack Intern",
+      "company": "Newton School",
+      "type": "work",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "summary": "Completed rigorous web development certification and built multiple end-to-end full-stack applications with state management and API integrations.",
+      "metric": "MERN Certified"
+    },
+    {
+      "year": "2021",
+      "role": "CSE Graduation",
+      "company": "University",
+      "type": "education",
+      "tags": [
+        "Computer Science",
+        "B.Tech",
+        "Engineering"
+      ],
+      "summary": "Graduated with a Bachelor's degree in Computer Science and Engineering (CSE), acquiring fundamental knowledge in systems, networks, and algorithms.",
+      "metric": "B.Tech CSE"
+    },
+    {
+      "year": "2020",
+      "role": "Full Stack Developer Intern",
+      "company": "Internship",
+      "type": "work",
+      "tags": [
+        "Full Stack",
+        "JavaScript",
+        "HTML/CSS"
+      ],
+      "summary": "Kickstarted engineering career by working on business workflows, UI integrations, and frontend features as a full-stack developer intern.",
+      "metric": "First Step"
+    }
+  ]
 }

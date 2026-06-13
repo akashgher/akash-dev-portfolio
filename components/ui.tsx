@@ -50,7 +50,7 @@ export function NavLink({ href, children, icon }: { href: string; children: Reac
 
 export function Badge({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-slate-300", className)}>
+    <span className={cn("inline-flex items-center rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/[0.06] px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300", className)}>
       {children}
     </span>
   );
@@ -67,7 +67,7 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 export function Input({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={cn("w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-electric/60 focus:bg-white/15", className)}
+      className={cn("w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/10 px-4 py-3 text-sm text-slate-900 dark:text-white outline-none transition placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-600 dark:focus:border-electric/60 focus:bg-white dark:focus:bg-white/15", className)}
       {...props}
     />
   );
@@ -76,7 +76,7 @@ export function Input({ className = "", ...props }: InputHTMLAttributes<HTMLInpu
 export function Textarea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
-      className={cn("w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-electric/60 focus:bg-white/15", className)}
+      className={cn("w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/10 px-4 py-3 text-sm text-slate-900 dark:text-white outline-none transition placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-600 dark:focus:border-electric/60 focus:bg-white dark:focus:bg-white/15", className)}
       {...props}
     />
   );

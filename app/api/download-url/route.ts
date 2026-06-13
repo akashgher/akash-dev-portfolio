@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getProductBySlug } from "@/lib/content";
-import { getDownloadUrl } from "@/lib/s3";
+import { getDownloadUrl } from "@/lib/supabase-storage";
 import { getStripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {

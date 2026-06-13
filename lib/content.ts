@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { cache } from "react";
 import { slugify } from "@/lib/utils";
+import { createClient } from "@/lib/supabase/server";
 import type { SearchItem } from "@/lib/types";
 
 export type MdxCollection = "casestudies" | "blogs" | "writings";
@@ -33,6 +35,18 @@ export type SiteIconConfig = {
     studioCards: boolean;
   };
 };
+
+export type TimelineType = "work" | "milestone" | "education";
+
+export interface TimelineEntry {
+  year: string;
+  role: string;
+  company: string;
+  type: TimelineType;
+  tags: string[];
+  summary: string;
+  metric: string;
+}
 
 export type SiteConfig = {
   siteName: string;
@@ -74,12 +88,13 @@ export type SiteConfig = {
   };
   routeThemes: Record<RouteThemeKey, SiteThemeName>;
   icons: SiteIconConfig;
+  careerTimeline?: TimelineEntry[];
 };
 
 export const defaultSiteConfig: SiteConfig = {
-  siteName: "SKY Interactive",
+  siteName: "Akash Interactive",
   tagline: "HTML5 / PixiJS game developer portfolio",
-  footerText: "SKY Interactive - HTML5 games, PixiJS interfaces, playful web experiences, and creator assets.",
+  footerText: "Akash Interactive - HTML5 games, PixiJS interfaces, playful web experiences, and creator assets.",
   adminNote: "MDX + JSON control center",
   appearance: "dark",
   navStyle: "pill",
@@ -180,9 +195,22 @@ export const defaultSiteConfig: SiteConfig = {
       }
     ],
     stack: [
-      ["Frontend", "Next.js, React, Tailwind, Framer Motion, PixiJS, R3F"],
-      ["Game craft", "PixiJS, Phaser-friendly UI, Unity, Blender, shaders, VFX"],
-      ["Systems", "Content pipelines, asset stores, admin workflows, launch pages"]
+      [
+        "Game Development",
+        "PixiJS, Phaser, GSAP, HTML5, WebGL, Matter.js, ClickHouse, Elastic DB, Kafka, RGS"
+      ],
+      [
+        "Web Development",
+        "React, Next.js, Node.js, MongoDB, Express, JavaScript, Tailwind"
+      ],
+      [
+        "Cross-Platform",
+        "Electron.js, React Native, Capacitor"
+      ],
+      [
+        "Design & Tools",
+        "VS Code, GitHub, GitLab, Figma, Docker"
+      ]
     ]
   },
   principles: [
@@ -241,6 +269,71 @@ export const defaultSiteConfig: SiteConfig = {
       studioCards: true,
     },
   },
+  careerTimeline: [
+    {
+      year: "2026",
+      role: "Software Engineer",
+      company: "GI Tech",
+      type: "work",
+      tags: ["RGS (Remote Game Server)", "HTML5 Clients", "Electron Apps", "Real-Time Dev"],
+      summary: "Built a complete slot game framework, HTML5 client, Remote Game Server (RGS), custom QA tools, Chrome extensions for testing, and an Electron-based desktop app for an in-house custom slot game editor. Currently engineering a high-speed real-time RGS for operator integration designed to support millions of concurrent users using a cutting-edge backend stack.",
+      metric: "Million+ CCU RGS"
+    },
+    {
+      year: "2025",
+      role: "Game Architect & Software Engineer",
+      company: "GI Tech iGames",
+      type: "work",
+      tags: ["Slot Architecture", "Game Design", "Rapid Shipping"],
+      summary: "Designed and engineered a complete slot gaming architecture from the ground up, successfully building and shipping 5 to 6 premium slot games within a few months.",
+      metric: "5-6 slot games"
+    },
+    {
+      year: "2024",
+      role: "Freelance Game Developer",
+      company: "Contract / Freelance",
+      type: "work",
+      tags: ["Slot Gaming", "Frontend Games", "PixiJS", "HTML5"],
+      summary: "Provided contract-based development for slot game client engines, interactive visual mechanics, and browser-based games.",
+      metric: "Independent"
+    },
+    {
+      year: "2022",
+      role: "Software Engineer (Casino Gaming)",
+      company: "Ivy Comptech (Entain India)",
+      type: "work",
+      tags: ["PixiJS", "Slot Architecture", "Casino Gaming", "Game Loop"],
+      summary: "Specialized in PixiJS-based rendering systems, slot game configuration, math architectures, and premium real-money casino gaming modules.",
+      metric: "PixiJS & Slots"
+    },
+    {
+      year: "2021",
+      role: "MERN Stack Intern",
+      company: "Newton School",
+      type: "work",
+      tags: ["React", "Node.js", "MongoDB", "Express"],
+      summary: "Completed rigorous web development certification and built multiple end-to-end full-stack applications with state management and API integrations.",
+      metric: "MERN Certified"
+    },
+    {
+      year: "2021",
+      role: "CSE Graduation",
+      company: "University",
+      type: "education",
+      tags: ["Computer Science", "B.Tech", "Engineering"],
+      summary: "Graduated with a Bachelor's degree in Computer Science and Engineering (CSE), acquiring fundamental knowledge in systems, networks, and algorithms.",
+      metric: "B.Tech CSE"
+    },
+    {
+      year: "2020",
+      role: "Full Stack Developer Intern",
+      company: "Internship",
+      type: "work",
+      tags: ["Full Stack", "JavaScript", "HTML/CSS"],
+      summary: "Kickstarted engineering career by working on business workflows, UI integrations, and frontend features as a full-stack developer intern.",
+      metric: "First Step"
+    }
+  ]
 };
 export type PublishStatus = "draft" | "published" | "archived";
 
@@ -350,7 +443,21 @@ export type LabExperiment = {
   metrics?: Metric[];
 };
 
+export type CourseLesson = {
+  title: string;
+  content: string;
+  type: "theory" | "practice" | "quiz";
+  estimatedMinutes: number;
+};
+
+export type CourseModule = {
+  title: string;
+  description: string;
+  lessons: CourseLesson[];
+};
+
 export type Course = {
+  id: string;
   slug: string;
   title: string;
   description: string;
@@ -394,6 +501,7 @@ export type ProjectCard = {
 };
 
 const contentRoot = path.join(process.cwd(), "content");
+
 const safeSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function ensureSafeSlug(slug: string) {
@@ -451,7 +559,7 @@ export const getMdxBySlug = async (collection: MdxCollection, slug: string): Pro
   }
 };
 
-export const getAllMdx = async (collection: MdxCollection, includeDrafts = false): Promise<MdxEntry[]> => {
+export const getAllMdx = cache(async (collection: MdxCollection, includeDrafts = false): Promise<MdxEntry[]> => {
   const dir = path.join(contentRoot, collection);
   await ensureDir(dir);
   const files = await fs.readdir(dir);
@@ -472,7 +580,7 @@ export const getAllMdx = async (collection: MdxCollection, includeDrafts = false
       const bDate = new Date(b.frontmatter.publishedAt || 0).getTime();
       return bDate - aDate;
     });
-};
+});
 
 export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmatter, body: string) {
   const slug = ensureSafeSlug(data.slug || data.title);
@@ -496,7 +604,7 @@ export async function writeMdxEntry(collection: MdxCollection, data: MdxFrontmat
   return slug;
 }
 
-export const getAllProducts = async (includeDrafts = false): Promise<Product[]> => {
+export const getAllProducts = cache(async (includeDrafts = false): Promise<Product[]> => {
   const dir = path.join(contentRoot, "products");
   await ensureDir(dir);
   const files = await fs.readdir(dir);
@@ -515,7 +623,7 @@ export const getAllProducts = async (includeDrafts = false): Promise<Product[]> 
       if (featured !== 0) return featured;
       return (a.sortOrder || 999) - (b.sortOrder || 999) || a.title.localeCompare(b.title);
     });
-};
+});
 
 export const getProductBySlug = async (slug: string): Promise<Product | null> => {
   let safeSlug: string;
@@ -594,8 +702,246 @@ export const getLabs = async () => {
   return readJsonFile<LabExperiment[]>("labs.json", []);
 };
 
+export function parseCourseMarkdown(markdownText: string): any {
+  const frontmatterMatch = markdownText.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!frontmatterMatch) {
+    throw new Error("Missing YAML frontmatter at the top of the file.");
+  }
+  
+  const yamlText = frontmatterMatch[1];
+  const bodyText = frontmatterMatch[2];
+  
+  const metadata: Record<string, any> = {};
+  yamlText.split(/\r?\n/).forEach((line) => {
+    const parts = line.split(":");
+    if (parts.length >= 2) {
+      const key = parts[0].trim();
+      const val = parts.slice(1).join(":").trim().replace(/^['"]|['"]$/g, "");
+      
+      if (key === "tags") {
+        metadata[key] = val.replace(/[\[\]]/g, "").split(",").map(t => t.trim()).filter(Boolean);
+      } else if (key === "isFree") {
+        metadata[key] = val === "true";
+      } else {
+        metadata[key] = val;
+      }
+    }
+  });
+
+  const chapters: any[] = [];
+  let currentChapter: any = null;
+  let currentLesson: any = null;
+
+  const lines = bodyText.split(/\r?\n/);
+  let expectingLessonTitle = false;
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    
+    if (expectingLessonTitle) {
+      if (line.startsWith("# ")) {
+        if (currentLesson) {
+          currentLesson.content += line + "\n";
+        }
+        expectingLessonTitle = false;
+        continue;
+      } else if (line.trim() !== "") {
+        expectingLessonTitle = false;
+      }
+    }
+    
+    if (line.startsWith("# ")) {
+      if (currentLesson) {
+        currentLesson.content = currentLesson.content.trim();
+        currentLesson = null;
+      }
+      
+      const title = line.substring(2).trim();
+      currentChapter = {
+        title,
+        description: "",
+        lessons: []
+      };
+      chapters.push(currentChapter);
+    }
+    else if (line.startsWith("## ")) {
+      if (!currentChapter) {
+        currentChapter = {
+          title: "Introduction",
+          description: "",
+          lessons: []
+        };
+        chapters.push(currentChapter);
+      }
+      
+      if (currentLesson) {
+        currentLesson.content = currentLesson.content.trim();
+      }
+      
+      const title = line.substring(3).trim();
+      currentLesson = {
+        title,
+        type: "theory",
+        estimatedMinutes: 10,
+        content: ""
+      };
+      currentChapter.lessons.push(currentLesson);
+      
+      let metadataLinesParsed = 0;
+      
+      for (let j = i + 1; j < lines.length; j++) {
+        const nextLine = lines[j].trim();
+        
+        if (nextLine === "---") {
+          metadataLinesParsed = (j - i);
+          break;
+        }
+        
+        if (nextLine.startsWith("#") || nextLine === "") {
+          break;
+        }
+        
+        const nextLineParts = nextLine.split(":");
+        if (nextLineParts.length >= 2) {
+          const key = nextLineParts[0].trim().toLowerCase();
+          const val = nextLineParts.slice(1).join(":").trim().replace(/^['"]|['"]$/g, "");
+          
+          if (key === "type") {
+            if (val === "theory" || val === "practice" || val === "quiz") {
+              currentLesson.type = val;
+            }
+          } else if (key === "duration" || key === "estimatedminutes" || key === "minutes") {
+            const parsed = parseInt(val, 10);
+            if (!isNaN(parsed)) {
+              currentLesson.estimatedMinutes = parsed;
+            }
+          }
+        } else {
+          break;
+        }
+      }
+      
+      if (metadataLinesParsed > 0) {
+        i += metadataLinesParsed;
+        expectingLessonTitle = true;
+      }
+    }
+    else {
+      if (currentLesson) {
+        currentLesson.content += line + "\n";
+      } else if (currentChapter) {
+        if (line.trim()) {
+          currentChapter.description = (currentChapter.description + " " + line.trim()).trim();
+        }
+      }
+    }
+  }
+  
+  if (currentLesson) {
+    currentLesson.content = currentLesson.content.trim();
+  }
+  
+  return {
+    ...metadata,
+    chapters
+  };
+}
+
+export const getLocalCourses = async (): Promise<Course[]> => {
+  try {
+    const coursesRoot = path.join(process.cwd(), "content", "courses");
+    await fs.mkdir(coursesRoot, { recursive: true });
+    
+    const scanDir = async (dir: string): Promise<string[]> => {
+      const entries = await fs.readdir(dir, { withFileTypes: true });
+      const files: string[] = [];
+      for (const entry of entries) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          const subFiles = await scanDir(fullPath);
+          files.push(...subFiles);
+        } else if (entry.isFile() && (entry.name.endsWith(".md") || entry.name.endsWith(".mdx"))) {
+          files.push(fullPath);
+        }
+      }
+      return files;
+    };
+
+    const filePaths = await scanDir(coursesRoot);
+    const courses: Course[] = [];
+
+    for (const filePath of filePaths) {
+      const file = path.basename(filePath);
+      try {
+        const fileContent = await fs.readFile(filePath, "utf8");
+        const parsedData = parseCourseMarkdown(fileContent);
+        const modulesCount = parsedData.chapters?.length || 0;
+
+        courses.push({
+          id: parsedData.id || parsedData.slug || file.replace(/\.mdx?$/, ""),
+          slug: parsedData.slug || file.replace(/\.mdx?$/, ""),
+          title: parsedData.title || file.replace(/\.mdx?$/, ""),
+          description: parsedData.description || "",
+          instructor: parsedData.instructor || "",
+          duration: parsedData.duration || "",
+          level: (parsedData.level || "Beginner") as any,
+          modules: modulesCount,
+          category: parsedData.category || "",
+          image: parsedData.image || "",
+          url: parsedData.url || "",
+          isFree: typeof parsedData.isFree === "boolean" ? parsedData.isFree : true,
+          tags: parsedData.tags || [],
+        });
+      } catch (err) {
+        console.warn(`[Local Course Load] Skipping file "${file}":`, err);
+      }
+    }
+
+    return courses;
+  } catch (error) {
+    console.error("[Local Course Load] Failed to load local courses:", error);
+    return [];
+  }
+};
+
 export const getCourses = async (): Promise<Course[]> => {
-  return readJsonFile<Course[]>("courses.json", []);
+  const localCourses = await getLocalCourses();
+  const freeCourses = localCourses.filter((c) => c.isFree);
+
+  try {
+    const supabase = await createClient();
+    if (supabase) {
+      // ONLY fetch paid courses from Supabase
+      const { data, error } = await supabase
+        .from("courses")
+        .select("*")
+        .eq("is_free", false)
+        .order("created_at", { ascending: true });
+
+      if (!error && data) {
+        const dbPaidCourses = data.map((course: any) => ({
+          id: course.id || course.slug,
+          slug: course.slug,
+          title: course.title,
+          description: course.description,
+          instructor: course.instructor,
+          duration: course.duration,
+          level: course.level,
+          category: course.category,
+          image: course.image,
+          url: course.url,
+          isFree: course.is_free,
+          tags: course.tags || [],
+        }));
+
+        // Merge free local courses and paid database courses
+        return [...freeCourses, ...dbPaidCourses];
+      }
+    }
+  } catch (error) {
+    console.error("Failed to fetch paid courses from Supabase:", error);
+  }
+  return localCourses;
 };
 
 export const getFreeCourses = async (): Promise<Course[]> => {
@@ -603,9 +949,13 @@ export const getFreeCourses = async (): Promise<Course[]> => {
   return courses.filter((c) => c.isFree);
 };
 
-export const getProjectCards = async () => {
+export const getProjectCards = cache(async () => {
   return readJsonFile<ProjectCard[]>(path.join("data", "projects.json"), []);
-};
+});
+
+export async function saveProjectCards(projects: ProjectCard[]) {
+  await writeJsonFile(path.join("data", "projects.json"), projects);
+}
 
 export async function getContentByTag(tag: string) {
   const [blogs, casestudies, writings, projects] = await Promise.all([
@@ -646,7 +996,7 @@ export async function getContentByTag(tag: string) {
 }
 
 
-export const getSiteConfig = async (): Promise<SiteConfig> => {
+export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
   const saved = await readJsonFile<Partial<SiteConfig>>("site-config.json", {});
   return {
     ...defaultSiteConfig,
@@ -670,7 +1020,7 @@ export const getSiteConfig = async (): Promise<SiteConfig> => {
       },
     },
   };
-};
+});
 
 export async function writeSiteConfig(config: SiteConfig) {
   const normalized: SiteConfig = {
@@ -699,7 +1049,7 @@ export async function writeSiteConfig(config: SiteConfig) {
   return normalized;
 }
 
-export const getGlobalSearchItems = async (): Promise<SearchItem[]> => {
+export const getGlobalSearchItems = cache(async (): Promise<SearchItem[]> => {
   const [casestudies, projects, blogs, writings, products] = await Promise.all([
     getAllMdx("casestudies"),
     getProjectCards(),
@@ -760,4 +1110,4 @@ export const getGlobalSearchItems = async (): Promise<SearchItem[]> => {
   }));
 
   return [...allItems, ...tagItems];
-};
+});

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { Card, Input, Textarea } from "@/components/ui";
+import { SaveConfigButton } from "@/components/admin/SaveConfigButton";
 import {
   defaultSiteConfig,
   getSiteConfig,
@@ -226,9 +227,7 @@ export default async function SiteAdministrationPage() {
                 Assign a separate visual identity to every major section. Example: keep Home as <code>fiesta</code>, Labs as <code>cosmos</code>, Blogs as <code>earth</code>, and Projects as <code>doodle</code>.
               </p>
             </div>
-            <button className="rounded-full bg-electric px-6 py-3 text-sm font-black text-[#041219] transition hover:bg-white">
-              Save site configuration
-            </button>
+            <SaveConfigButton />
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">

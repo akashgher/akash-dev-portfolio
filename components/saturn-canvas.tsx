@@ -42,7 +42,7 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
     <group rotation={[0.3, 0, -0.3]}> {/* Standard orbital tilt */}
       {/* Planet Sphere (Dynamic key triggers clean WebGL shader recompilation once texture loads) */}
       <mesh ref={planetRef} key={planetTexture ? "textured" : "untextured"}>
-        <sphereGeometry args={[1.25, 32, 32]} />
+        <sphereGeometry args={[1.25, 24, 24]} />
         <meshStandardMaterial 
           map={planetTexture || undefined}
           color={planetTexture ? "#ffffff" : "#f4c542"}
@@ -55,7 +55,7 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
       <group ref={ringsRef} rotation={[Math.PI / 2, 0, 0]}>
         {/* A Ring (Inner - light dusty beige) */}
         <mesh>
-          <ringGeometry args={[1.5, 1.9, 64]} />
+          <ringGeometry args={[1.5, 1.9, 48]} />
           <meshStandardMaterial 
             color="#ebd7bc" 
             side={THREE.DoubleSide} 
@@ -69,7 +69,7 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
 
         {/* B Ring (Main - warm ivory ice) */}
         <mesh>
-          <ringGeometry args={[2.05, 2.6, 64]} />
+          <ringGeometry args={[2.05, 2.6, 48]} />
           <meshStandardMaterial 
             color="#f7edd3" 
             side={THREE.DoubleSide} 
@@ -81,7 +81,7 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
 
         {/* C Ring (Outer - faint gray dust) */}
         <mesh>
-          <ringGeometry args={[2.7, 3.1, 64]} />
+          <ringGeometry args={[2.7, 3.1, 48]} />
           <meshStandardMaterial 
             color="#bda387" 
             side={THREE.DoubleSide} 
@@ -94,7 +94,7 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
 
       {/* Orbiting Satellite Moon */}
       <mesh ref={moonRef}>
-        <sphereGeometry args={[0.12, 16, 16]} />
+        <sphereGeometry args={[0.12, 12, 12]} />
         <meshStandardMaterial 
           color="#d1d5db" 
           roughness={0.8}
@@ -104,9 +104,28 @@ function Saturn3D({ planetTexture }: Saturn3DProps) {
   );
 }
 
-export default function SaturnCanvas() {
+interface SaturnCanvasProps {
+  isPaused?: boolean;
+}
+
+export default function SaturnCanvas({ isPaused = false }: SaturnCanvasProps) {
+  const [isTabVisible, setIsTabVisible] = useState(true);
+
   useEffect(() => {
     return suppressKnownThreeWarnings();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    
+    const handleVisibilityChange = () => {
+      setIsTabVisible(document.visibilityState === "visible");
+    };
+    
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   // Generate texture synchronously on client mount using useMemo
@@ -143,12 +162,15 @@ export default function SaturnCanvas() {
     return texture;
   }, []);
 
+  const shouldRender = isTabVisible && !isPaused;
+
   return (
     <div className="w-full h-full flex items-center justify-center pointer-events-none overflow-visible">
       <Canvas 
         camera={{ position: [0, 0, 8.2], fov: 45 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: "transparent", width: "100%", height: "100%" }}
+        frameloop={shouldRender ? "always" : "never"}
       >
         <ambientLight intensity={0.9} />
         <directionalLight position={[3, 3, 3]} intensity={1.8} />
@@ -158,3 +180,4 @@ export default function SaturnCanvas() {
     </div>
   );
 }
+

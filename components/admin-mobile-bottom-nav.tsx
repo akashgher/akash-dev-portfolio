@@ -12,7 +12,8 @@ import {
   LayoutGrid,
   BookOpen,
   PenLine,
-  ShoppingBag
+  ShoppingBag,
+  GraduationCap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
@@ -34,6 +35,7 @@ const extraTabs = [
   { label: "Blogs", href: "/admin/blogs", icon: BookOpen },
   { label: "Writings", href: "/admin/writings", icon: PenLine },
   { label: "Products", href: "/admin/products", icon: ShoppingBag },
+  { label: "Courses", href: "/admin/courses", icon: GraduationCap },
 ];
 
 const containerVariants = {
@@ -164,7 +166,7 @@ export function AdminMobileBottomNav() {
         {/* Sleek iOS-Style Center Handle */}
         <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-white/20" />
         
-        <div className="relative grid grid-cols-5 gap-1.5 px-2 py-4 border-b border-white/10">
+        <div className="relative grid grid-cols-3 gap-1.5 px-2 py-4 border-b border-white/10">
           {extraTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = pathname?.startsWith(tab.href);

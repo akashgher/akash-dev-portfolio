@@ -11,8 +11,6 @@
   "dependencies": {
     "@ai-sdk/openai": "^3.0.63",
     "@ai-sdk/react": "^3.0.184",
-    "@aws-sdk/client-s3": "latest",
-    "@aws-sdk/s3-request-presigner": "latest",
     "@react-three/drei": "latest",
     "@react-three/fiber": "latest",
     "@supabase/ssr": "^0.10.3",

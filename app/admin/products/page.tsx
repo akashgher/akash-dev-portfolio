@@ -73,7 +73,7 @@ export default async function ProductsAdmin() {
         <input name="previewImages" placeholder="/previews/a.jpg, /previews/b.jpg" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
         <input name="previewVideo" placeholder="Preview video URL" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
         <input name="modelPreviewUrl" placeholder="/models/preview.glb" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
-        <input name="assetFileKey" placeholder="S3 key: store-assets/product.zip" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
+        <input name="assetFileKey" placeholder="Storage path: store-assets/product.zip" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
         <input name="assetFileName" placeholder="download-name.zip" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
         <input name="licenseName" placeholder="License tier name" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />
         <input name="licenseTerms" placeholder="License terms" className="mt-4 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3" />

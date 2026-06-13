@@ -9,8 +9,14 @@ const credentialsSchema = z.object({
 
 import Google from "next-auth/providers/google";
 
+const THIRTY_DAYS = 30 * 24 * 60 * 60; // 30 days in seconds
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  session: { strategy: "jwt" },
+  trustHost: true,
+  session: {
+    strategy: "jwt",
+    maxAge: THIRTY_DAYS,
+  },
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID,
@@ -32,7 +38,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (parsed.data.email === adminEmail && parsed.data.password === adminPassword) {
           return {
             id: "admin",
-            name: "SKY Admin",
+            name: "Akash Admin",
             email: adminEmail,
             role: "ADMIN",
           };
@@ -60,3 +66,4 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   pages: { signIn: "/login" },
 });
+

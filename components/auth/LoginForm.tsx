@@ -73,9 +73,13 @@ export function LoginForm() {
 
       if (result?.error) {
         setError("Invalid secure credentials.")
-      } else {
-        router.push("/admin")
+        setIsLoading(false)
+        return
       }
+
+
+      router.push("/admin")
+      router.refresh();
     } catch {
       setError("An authentication error occurred.")
     } finally {

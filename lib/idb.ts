@@ -4,7 +4,7 @@
  */
 
 const DB_NAME = "sky_ai_local_db";
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 
 export interface ChatMessage {
   id: string;
@@ -51,6 +51,22 @@ export interface LocalUser {
   name?: string;
   avatar?: string;
   createdAt: number;
+}
+
+export interface CourseEnrollment {
+  courseSlug: string;
+  enrolledAt: number;
+  completedAt?: number;
+  userName?: string;
+  certificateId?: string;
+}
+
+export interface LessonProgress {
+  id: string; // courseSlug_moduleIdx_lessonIdx
+  courseSlug: string;
+  moduleIndex: number;
+  lessonIndex: number;
+  completedAt: number;
 }
 
 export class SkyDB {
@@ -113,6 +129,17 @@ export class SkyDB {
         // Settings Store (key-value pairs for guest profile)
         if (!db.objectStoreNames.contains("settings")) {
           db.createObjectStore("settings", { keyPath: "key" });
+        }
+
+        // Course Enrollments Store
+        if (!db.objectStoreNames.contains("course_enrollments")) {
+          db.createObjectStore("course_enrollments", { keyPath: "courseSlug" });
+        }
+
+        // Lesson Progress Store
+        if (!db.objectStoreNames.contains("lesson_progress")) {
+          const lpStore = db.createObjectStore("lesson_progress", { keyPath: "id" });
+          lpStore.createIndex("byCourse", "courseSlug", { unique: false });
         }
       };
 
@@ -291,6 +318,85 @@ export class SkyDB {
     const result: Record<string, any> = {};
     for (const r of records) result[r.key] = r.value;
     return result;
+  }
+
+  // --- Course Enrollments ---
+  async enrollInCourse(courseSlug: string, userName?: string, certificateId?: string): Promise<void> {
+    await this.init();
+    const finalCertId = certificateId || `SKY-CERT-${courseSlug.substring(0, 4).toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    const enrollment: CourseEnrollment = {
+      courseSlug,
+      enrolledAt: Date.now(),
+      userName: userName || "Student",
+      certificateId: finalCertId,
+    };
+    return this.performTransaction("course_enrollments", "readwrite", (store) => store.put(enrollment), "save", enrollment);
+  }
+
+  async getEnrollments(): Promise<CourseEnrollment[]> {
+    await this.init();
+    return this.performTransaction("course_enrollments", "readonly", (store) => store.getAll()) as Promise<CourseEnrollment[]>;
+  }
+
+  async getEnrollment(courseSlug: string): Promise<CourseEnrollment | undefined> {
+    await this.init();
+    return this.performTransaction("course_enrollments", "readonly", (store) => store.get(courseSlug)) as Promise<CourseEnrollment | undefined>;
+  }
+
+  async isEnrolled(courseSlug: string): Promise<boolean> {
+    const enrollment = await this.getEnrollment(courseSlug);
+    return Boolean(enrollment);
+  }
+
+  async markCourseCompleted(courseSlug: string): Promise<void> {
+    await this.init();
+    const enrollment = await this.getEnrollment(courseSlug);
+    if (enrollment) {
+      enrollment.completedAt = Date.now();
+      return this.performTransaction("course_enrollments", "readwrite", (store) => store.put(enrollment), "save", enrollment);
+    }
+  }
+
+  // --- Lesson Progress ---
+  async markLessonComplete(courseSlug: string, moduleIndex: number, lessonIndex: number): Promise<void> {
+    await this.init();
+    const progress: LessonProgress = {
+      id: `${courseSlug}_${moduleIndex}_${lessonIndex}`,
+      courseSlug,
+      moduleIndex,
+      lessonIndex,
+      completedAt: Date.now(),
+    };
+    return this.performTransaction("lesson_progress", "readwrite", (store) => store.put(progress), "save", progress);
+  }
+
+  async unmarkLessonComplete(courseSlug: string, moduleIndex: number, lessonIndex: number): Promise<void> {
+    await this.init();
+    const id = `${courseSlug}_${moduleIndex}_${lessonIndex}`;
+    return this.performTransaction("lesson_progress", "readwrite", (store) => store.delete(id), "delete", { id });
+  }
+
+  async getLessonProgress(courseSlug: string): Promise<LessonProgress[]> {
+    await this.init();
+    const all = await this.performTransaction("lesson_progress", "readonly", (store) => store.getAll()) as LessonProgress[];
+    return all.filter((p) => p.courseSlug === courseSlug);
+  }
+
+  async isLessonComplete(courseSlug: string, moduleIndex: number, lessonIndex: number): Promise<boolean> {
+    await this.init();
+    const id = `${courseSlug}_${moduleIndex}_${lessonIndex}`;
+    const result = await this.performTransaction("lesson_progress", "readonly", (store) => store.get(id));
+    return Boolean(result);
+  }
+
+  async getCourseCompletionStats(courseSlug: string, totalLessons: number): Promise<{ completed: number; total: number; percent: number }> {
+    const progress = await this.getLessonProgress(courseSlug);
+    const completed = progress.length;
+    return {
+      completed,
+      total: totalLessons,
+      percent: totalLessons > 0 ? Math.round((completed / totalLessons) * 100) : 0,
+    };
   }
 
   private performTransaction(

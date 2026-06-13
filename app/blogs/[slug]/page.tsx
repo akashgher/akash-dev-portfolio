@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
-import { readingTime, formatDate } from "@/lib/utils";
+import { readingTime, formatDate, parseMarkdownTables } from "@/lib/utils";
 import { ArticleActions } from "@/components/article-actions";
 import { Clock } from "lucide-react";
 import { RecommendedArticles } from "@/components/recommended-articles";
@@ -106,7 +106,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
               <p className="max-w-3xl text-3xl font-black tracking-tight text-white">{post.frontmatter.summary || "Systems thinking for sharper production workflows."}</p>
             </div>
             <div className="mdx p-6 md:p-10">
-              <MDXRemote source={post.content} components={mdxComponents} />
+              <MDXRemote source={parseMarkdownTables(post.content)} components={mdxComponents} />
             </div>
           </Card>
         </div>

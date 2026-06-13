@@ -4,8 +4,15 @@ import { SiteShell } from '@/components/site-shell'
 import { LoginForm } from '@/components/auth/LoginForm'
 import { Shield, Database } from 'lucide-react'
 import { GuestLoginLink } from '@/components/guest-login-link'
+import { auth } from '@/auth'
 
 export default async function LoginPage() {
+  // Check NextAuth session first — if admin is already signed in, redirect
+  const nextAuthSession = await auth()
+  if (nextAuthSession?.user?.role === 'ADMIN') {
+    redirect('/admin')
+  }
+
   const supabase = await createClient()
 
   let user = null

@@ -30,68 +30,7 @@ export interface TimelineEntry {
 }
 
 /* ── Data ───────────────────────────────────────────────── */
-const timelineData: TimelineEntry[] = [
-  {
-    year: "2024",
-    role: "Senior Frontend Engineer",
-    company: "Sky Labs",
-    type: "work",
-    tags: ["Next.js", "TypeScript", "AI"],
-    summary:
-      "Built Sky AI Portfolio — a cinematic command-center portfolio with an AI chat interface, 9 vibe themes, and offline fallback mode.",
-    metric: "10k+ visitors / month",
-  },
-  {
-    year: "2023",
-    role: "Full Stack Developer",
-    company: "Freelance",
-    type: "work",
-    tags: ["React", "Node.js", "PostgreSQL"],
-    summary:
-      "Delivered 6 client projects ranging from SaaS dashboards to e-commerce platforms with custom CMS integrations.",
-    metric: "6 projects shipped",
-  },
-  {
-    year: "2022",
-    role: "Open Source Contributor",
-    company: "GitHub",
-    type: "milestone",
-    tags: ["OSS", "React", "DX"],
-    summary:
-      "Merged 12 pull requests to popular open source repos including UI libraries and developer tooling.",
-    metric: "1.2k GitHub stars",
-  },
-  {
-    year: "2021",
-    role: "Frontend Developer",
-    company: "TechCorp Inc.",
-    type: "work",
-    tags: ["Vue.js", "CSS", "Figma"],
-    summary:
-      "Led redesign of the customer dashboard, reducing support tickets by 35% through improved UX and onboarding flows.",
-    metric: "35% fewer tickets",
-  },
-  {
-    year: "2020",
-    role: "CS Degree",
-    company: "University",
-    type: "education",
-    tags: ["Algorithms", "Systems", "AI"],
-    summary:
-      "Graduated with distinction. Final year project: a real-time collaborative code editor using WebSockets and OT.",
-    metric: "First class honours",
-  },
-  {
-    year: "2019",
-    role: "First Freelance Project",
-    company: "Self-employed",
-    type: "milestone",
-    tags: ["HTML", "CSS", "JS"],
-    summary:
-      "Built a local restaurant's website and booking system. Charged ₹5,000. Learned more in 2 weeks than a semester.",
-    metric: "First paid project",
-  },
-];
+
 
 /* ── Config ─────────────────────────────────────────────── */
 const typeConfig: Record<TimelineType, { color: string; light: string; label: string }> = {
@@ -186,7 +125,7 @@ function DetailCard({ item, accent }: { item: TimelineEntry; accent: typeof type
 }
 
 /* ── Main Component ─────────────────────────────────────── */
-export function CareerTimeline() {
+export function CareerTimeline({ timelineData }: { timelineData: TimelineEntry[] }) {
   const [active, setActive] = useState<number | null>(0);
   const [visible, setVisible] = useState<number[]>([]);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -196,7 +135,7 @@ export function CareerTimeline() {
   };
 
   useEffect(() => {
-    const observers = timelineData.map((_, i) => {
+    const observers = (timelineData || []).map((_, i) => {
       const obs = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
@@ -212,7 +151,7 @@ export function CareerTimeline() {
   }, []);
 
   /* Determine header accent from the currently open card (or default to work purple) */
-  const headerAccent = active !== null ? typeConfig[timelineData[active].type].color : "#7C6AF7";
+  const headerAccent = active !== null ? typeConfig[(timelineData || [])[active].type].color : "#7C6AF7";
 
   return (
     <div className={dmSans.className} style={{ color: "#E8E6F0" }}>
@@ -246,8 +185,8 @@ export function CareerTimeline() {
           style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: "#F0EEF8" }}
         >
           From first<br />
-          <span style={{ color: headerAccent, transition: "color 0.4s" }}>₹5k project</span><br />
-          to Senior Eng.
+          <span style={{ color: headerAccent, transition: "color 0.4s" }}>internship</span><br />
+          to Game Systems.
         </h2>
       </div>
 
@@ -283,7 +222,7 @@ export function CareerTimeline() {
                       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(i); }
                     }}
                   />
-                  {i < timelineData.length - 1 && (
+                  {i < (timelineData?.length ?? 0) - 1 && (
                     <div className="tl-line" style={{ flex: 1, minHeight: isActive ? 0 : 28 }} />
                   )}
                 </div>

@@ -54,13 +54,13 @@ const contentVariants = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.45, ease: [0.32, 0.72, 0, 1] },
+    transition: { duration: 0.45, ease: [0.32, 0.72, 0, 1] as const },
   },
   exit: {
     opacity: 0,
     y: -12,
     filter: "blur(4px)",
-    transition: { duration: 0.25, ease: [0.32, 0.72, 0, 1] },
+    transition: { duration: 0.25, ease: [0.32, 0.72, 0, 1] as const },
   },
 };
 

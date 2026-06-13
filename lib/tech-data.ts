@@ -4,7 +4,6 @@ export const techDetails: Record<string, string> = {
   "GSAP": "Industry standard for high-performance JavaScript animations.",
   "HTML5": "Foundation for modern web experiences and canvas interactives.",
   "WebGL": "Low-level API for 2D and 3D graphics in the browser.",
-  "Matter.js": "Lightweight 2D physics engine for web applications.",
   "React": "Declarative, component-based library for user interfaces.",
   "Next.js": "The React framework for production with SSR and edge support.",
   "Node.js": "Asynchronous event-driven JavaScript runtime for scalable backends.",
@@ -20,7 +19,10 @@ export const techDetails: Record<string, string> = {
   "GitHub": "World's leading platform for code hosting and collaboration.",
   "GitLab": "Complete DevOps platform for full lifecycle management.",
   "Figma": "The collaborative interface design tool for modern teams.",
-  "Docker": "Containerization platform for consistent application delivery."
+  "Docker": "Containerization platform for consistent application delivery.",
+  "ClickHouse": "Column-oriented database management system for real-time analytics.",
+  "Elastic DB": "Distributed search and analytics engine for near real-time search.",
+  "Kafka": "Distributed event store and stream-processing platform."
 };
 
 export const techIcons: Record<string, string> = {
@@ -46,7 +48,9 @@ export const techIcons: Record<string, string> = {
   "Docker": "docker",
   "HTML5": "html5",
   "WebGL": "webgl",
-  "Matter.js": "matterdotjs",
+  "ClickHouse": "clickhouse",
+  "Elastic DB": "elasticsearch",
+  "Kafka": "apachekafka",
 };
 
 export const techOverrides: Record<string, string> = {
@@ -91,4 +95,7 @@ export const techUrls: Record<string, string> = {
   "Three.js": "https://threejs.org",
   "R3F": "https://docs.pmnd.rs/react-three-fiber",
   "Framer Motion": "https://www.framer.com/motion",
+  "ClickHouse": "https://clickhouse.com",
+  "Elastic DB": "https://www.elastic.co",
+  "Kafka": "https://kafka.apache.org"
 };

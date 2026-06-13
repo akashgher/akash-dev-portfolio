@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/code-block";
 import { getAllMdx, getMdxBySlug, getSiteConfig } from "@/lib/content";
 import { TableOfContents } from "@/components/table-of-contents";
 import { extractTocItems } from "@/lib/toc";
-import { readingTime, formatDate } from "@/lib/utils";
+import { readingTime, formatDate, parseMarkdownTables } from "@/lib/utils";
 import { ArticleActions } from "@/components/article-actions";
 import { Clock } from "lucide-react";
 import { RecommendedArticles } from "@/components/recommended-articles";
@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <div className="mt-12">
           <div className="mdx rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-soft backdrop-blur md:p-10">
-            <MDXRemote source={project.content} components={mdxComponents} />
+            <MDXRemote source={parseMarkdownTables(project.content)} components={mdxComponents} />
           </div>
         </div>
         <TableOfContents items={tocItems} />

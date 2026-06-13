@@ -110,6 +110,12 @@ export function ChatWidget() {
   const [isMobile, setIsMobile] = useState(false);
 
   const [currentMode, setCurrentMode] = useState<"light" | "dark">("dark");
+  const [showSaturn, setShowSaturn] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSaturn(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1220,6 +1226,10 @@ ${rawNote}
   // Keep legacy function name for compatibility but not used as separate panel
   const renderSettingsSidebar = renderSettingsInline;
 
+  if (pathname && pathname.startsWith("/labs/course")) {
+    return null;
+  }
+
   return (
     <div 
       style={{
@@ -1777,7 +1787,11 @@ ${rawNote}
             className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
           >
             <div className="chat-icon-wiggle w-full h-full flex items-center justify-center overflow-visible">
-              <SaturnCanvas />
+              {showSaturn ? (
+                <SaturnCanvas isPaused={isOpen} />
+              ) : (
+                <div className="h-16 w-16 sm:h-24 sm:w-24 bg-transparent" />
+              )}
             </div>
           </motion.div>
 
