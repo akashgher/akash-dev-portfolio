@@ -15,6 +15,7 @@
     "@react-three/fiber": "latest",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.106.1",
+    "@vercel/analytics": "^2.0.1",
     "ai": "^6.0.182",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "latest",
@@ -26,6 +27,7 @@
     "react": "latest",
     "react-dom": "latest",
     "stripe": "latest",
+    "three": "^0.185.1",
     "zod": "latest"
   },
   "devDependencies": {

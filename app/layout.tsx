@@ -66,6 +66,7 @@ export const metadata: Metadata = {
 
 import { Providers } from "@/components/providers";
 import { ChatWidgetWrapper } from "@/components/ChatWidgetWrapper";
+import { Analytics } from "@vercel/analytics/next";
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const serverMode = await getServerThemeMode("dark");
@@ -84,6 +85,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           {children}
           <ChatWidgetWrapper />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
